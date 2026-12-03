@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan Calon Ayah · Barang yang kubeli</title>
+<meta name="description" content="Barang bayi yang kubeli sendiri, lengkap dengan alasannya. Dari video @catatancalonayah.">
+<meta property="og:title" content="Catatan Calon Ayah · Barang yang kubeli">
+<meta property="og:description" content="Barang bayi yang kubeli sendiri, lengkap dengan alasannya.">
+<meta property="og:image" content="img/jambul.png">
+<link rel="icon" href="img/jambul.png">
+<style>
+@font-face { font-family: Jost; src: url(fonts/Jost.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+:root {
+  --wall: #262B66; --wallD: #21255A; --night: #1D2052; --n3: #30367C; --mist: #9298D4;
+  --sun: #FFC84A; --sunD: #F2A12F; --cream: #FFF4E2; --creamD: #F0DCC0; --ink: #1D2052; --inkL: #5A5F99; --mint: #2FAE6B;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: Jost, system-ui, sans-serif; color: var(--cream); background: var(--wall);
+  background-image: radial-gradient(circle at 20% 12%, #353C84 0 1.5px, transparent 2px), radial-gradient(circle at 70% 40%, #353C84 0 1.5px, transparent 2px), radial-gradient(circle at 40% 80%, #353C84 0 1.5px, transparent 2px);
+  background-size: 140px 160px, 190px 170px, 160px 210px;
+}
+.wrap { max-width: 560px; margin: 0 auto; padding: 28px 16px 48px; }
+header { text-align: center; }
+.ava { width: 112px; height: 112px; display: block; margin: 0 auto 12px; }
+h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.5px; }
+.handle { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 8px; background: var(--night); color: var(--mist); font-size: 15px; font-weight: 500; }
+.intro { margin: 16px auto 0; max-width: 420px; font-size: 17px; line-height: 1.45; color: var(--cream); }
+.intro b { color: var(--sun); }
+.real { display: flex; gap: 10px; align-items: center; text-align: left; margin: 16px auto 0; max-width: 440px; padding: 12px 16px; border-radius: 16px; background: var(--night); border: 2px solid var(--sun); font-size: 16px; line-height: 1.4; color: var(--cream); }
+.real .ic { font-size: 26px; flex: 0 0 auto; }
+.real b { color: var(--sun); }
+.note { margin: 6px auto 0; max-width: 400px; font-size: 12.5px; line-height: 1.45; color: var(--mist); }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 22px 0 6px; }
+.filters button { font: inherit; font-size: 15px; font-weight: 600; padding: 7px 16px; border-radius: 999px; border: 0; background: var(--night); color: var(--cream); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--sun); color: var(--night); }
+.vid { margin: 26px 0 10px; display: flex; align-items: center; gap: 10px; }
+.vid span { flex: 0 0 auto; padding: 5px 12px; border-radius: 10px; background: var(--night); font-weight: 700; font-size: 17px; color: var(--sun); }
+.vid i { flex: 1; height: 2px; background: var(--n3); }
+.card { background: var(--cream); color: var(--ink); border-radius: 22px; overflow: hidden; margin-top: 14px; box-shadow: 0 6px 0 var(--night); }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--creamD); }
+.pics img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.pics.one { grid-template-columns: 1fr; }
+.pics.one img { aspect-ratio: 4 / 3; }
+.body { padding: 16px 18px 18px; }
+.cat { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--creamD); color: var(--inkL); }
+.card h2 { margin: 8px 0 6px; font-size: 21px; line-height: 1.2; font-weight: 700; }
+.kata { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.kata::before { content: '“'; color: var(--sunD); font-weight: 700; }
+.kata::after { content: '”'; color: var(--sunD); font-weight: 700; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; min-height: 50px; border-radius: 14px; background: var(--sun); color: var(--night); font-weight: 700; font-size: 18px; text-decoration: none; }
+.btn:active { transform: translateY(1px); background: var(--sunD); }
+.btn.off { background: var(--creamD); color: var(--inkL); pointer-events: none; }
+footer { margin-top: 36px; text-align: center; color: var(--mist); font-size: 14px; line-height: 1.6; }
+footer nav { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+footer nav a { color: var(--cream); text-decoration: none; padding: 6px 14px; border-radius: 999px; background: var(--night); font-weight: 600; }
+.empty { text-align: center; color: var(--mist); margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="ava" src="img/jambul.png" alt="Si Jambul, karakter Catatan Calon Ayah" width="112" height="112">
+    <h1>Catatan Calon Ayah</h1>
+    <span class="handle">@catatancalonayah</span>
+    <p class="intro">Barang yang <b>kubeli sendiri</b> buat anak kami, lengkap dengan alasannya. Yang terbaru ada di atas.</p>
+    <p class="real"><span class="ic">📷</span><span>Foto &amp; video produk di sini <b>rekaman asliku sendiri</b>, barangnya kupegang langsung.</span></p>
+  </header>
+  <div class="filters" id="filters" hidden></div>
+  <main id="list"></main>
+  <footer>
+    <nav>
+      <a href="https://www.tiktok.com/@catatancalonayah" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/catatancalonayah" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@catatancalonayah" rel="noopener">YouTube</a>
+    </nav>
+    <p class="note">Link di halaman ini link affiliate. Kalau kamu beli lewat sini, aku dapat komisi kecil, harganya buatmu tetap sama.</p>
+  </footer>
+</div>
+<script src="produk.js"></script>
+<script>
+(function () {
+  const P = window.PRODUK || [], V = window.VIDEO || {};
+  const list = document.getElementById('list'), fl = document.getElementById('filters');
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  let cur = 'Semua';
+  function draw() {
+    list.textContent = '';
+    const items = P.filter(p => cur === 'Semua' || p.kategori === cur);
+    if (!items.length) { list.appendChild(mk('p', 'empty', 'Belum ada barang di kategori ini.')); return; }
+    let lastVid = null;
+    items.forEach(p => {
+      if (p.video && p.video !== lastVid) {
+        const h = mk('div', 'vid'); h.appendChild(mk('span', '', 'Dari video: ' + (V[p.video] || p.video))); h.appendChild(mk('i'));
+        list.appendChild(h); lastVid = p.video;
+      }
+      const c = mk('article', 'card');
+      const pics = mk('div', 'pics' + (p.foto2 ? '' : ' one'));
+      [p.foto, p.foto2].filter(Boolean).forEach((src, i) => { const im = mk('img'); im.src = src; im.alt = p.nama + (i ? ' (detail)' : ''); im.loading = 'lazy'; pics.appendChild(im); });
+      c.appendChild(pics);
+      const b = mk('div', 'body');
+      if (p.kategori) b.appendChild(mk('span', 'cat', p.kategori));
+      b.appendChild(mk('h2', '', p.nama));
+      if (p.kata) b.appendChild(mk('p', 'kata', p.kata));
+      const a = mk('a', 'btn' + (p.link ? '' : ' off'), p.link ? 'Lihat di Shopee →' : 'Link segera');
+      if (p.link) { a.href = p.link; a.target = '_blank'; a.rel = 'sponsored nofollow noopener'; }
+      b.appendChild(a); c.appendChild(b); list.appendChild(c);
+    });
+  }
+  const cats = ['Semua', ...new Set(P.map(p => p.kategori).filter(Boolean))];
+  if (cats.length > 2) {
+    fl.hidden = false;
+    cats.forEach(k => {
+      const bt = mk('button', '', k); bt.type = 'button'; bt.setAttribute('aria-pressed', k === cur);
+      bt.onclick = () => { cur = k; [...fl.children].forEach(x => x.setAttribute('aria-pressed', x.textContent === k)); draw(); };
+      fl.appendChild(bt);
+    });
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
