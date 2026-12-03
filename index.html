@@ -80,6 +80,7 @@ footer nav a { color: var(--cream); text-decoration: none; padding: 6px 14px; bo
     <p class="note">Link di halaman ini link affiliate. Kalau kamu beli lewat sini, aku dapat komisi kecil, harganya buatmu tetap sama.</p>
   </footer>
 </div>
+<script data-goatcounter="https://catatancalonayah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="produk.js"></script>
 <script>
 (function () {
@@ -106,7 +107,12 @@ footer nav a { color: var(--cream); text-decoration: none; padding: 6px 14px; bo
       b.appendChild(mk('h2', '', p.nama));
       if (p.kata) b.appendChild(mk('p', 'kata', p.kata));
       const a = mk('a', 'btn' + (p.link ? '' : ' off'), p.link ? 'Lihat di Shopee →' : 'Link segera');
-      if (p.link) { a.href = p.link; a.target = '_blank'; a.rel = 'sponsored nofollow noopener'; }
+      if (p.link) {
+        a.href = p.link; a.target = '_blank'; a.rel = 'sponsored nofollow noopener';
+        a.addEventListener('click', () => {
+          try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'klik-' + p.nama.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: 'Klik: ' + p.nama, event: true }); } catch (e) {}
+        });
+      }
       b.appendChild(a); c.appendChild(b); list.appendChild(c);
     });
   }
