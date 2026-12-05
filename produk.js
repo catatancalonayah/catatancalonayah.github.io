@@ -2,9 +2,19 @@
 // Isi "link" dengan link affiliate. Kalau "link" masih kosong, tombolnya tampil "Link segera".
 // "kata" = alasan/kesan dari pemilik akun sendiri, jangan tambah klaim yang tidak pernah dia sebut.
 window.VIDEO = {
+  '17': 'Bedong kencang biar kaki lurus?',
   A01: 'Dua handuk bayi, harga sama',
 };
 window.PRODUK = [
+  {
+    nama: 'Crucil Bedong Set',
+    kategori: 'Bedong',
+    foto: 'img/crucil-bedong-set.jpg',
+    foto2: 'img/crucil-bedong-detail.jpg',
+    kata: 'Bahannya adem, halus, dan cukup tebal buat newborn. Warnanya juga banyak. Aku beli satu set.',
+    video: '17',
+    link: 'https://vt.tokopedia.com/t/ZS95fBGNVmjAs-1huUx/',
+  },
   {
     nama: 'Kuma Kuma Pineapple Luxury Premium Baby Towel',
     kategori: 'Handuk',
