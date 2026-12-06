@@ -13,7 +13,7 @@ window.PRODUK = [
     foto2: 'img/crucil-bedong-detail.jpg',
     kata: 'Bahannya adem, halus, dan cukup tebal buat newborn. Warnanya juga banyak. Aku beli satu set.',
     video: '17',
-    link: 'https://vt.tokopedia.com/t/ZS95fBGNVmjAs-1huUx/',
+    link: 'https://s.shopee.co.id/907K0NoefM?share_channel_code=1',
   },
   {
     nama: 'Kuma Kuma Pineapple Luxury Premium Baby Towel',
