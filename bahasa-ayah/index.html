@@ -38,13 +38,20 @@ details.lg{margin-bottom:8px;padding:0}details.lg summary{list-style:none;displa
 .emb{position:relative;width:100%;border:0;border-radius:12px;margin-top:8px;background:var(--line)}
 .crg{border-radius:14px;overflow:hidden;background:var(--line);margin-top:10px}.crg svg{display:block;width:100%;height:auto}
 #cetak{display:none}
-@media print{@page{size:A5;margin:10mm}body{background:#fff!important;color:#000}main,.tabbar{display:none!important}#cetak{display:block}
- .pg{page-break-after:always;break-after:page;font-family:system-ui,sans-serif}.pg:last-child{page-break-after:auto;break-after:auto}
+@media print{body{background:#fff!important;color:#000}main,.tabbar{display:none!important}#cetak{display:block}
+ .pg{page-break-after:always;break-after:page;font-family:Jost,system-ui,sans-serif}.pg:last-child{page-break-after:auto;break-after:auto}
  .pg svg{width:100%;height:auto;display:block;border-radius:6mm}.pg .kos{aspect-ratio:4/3;border:1.5px dashed #999;border-radius:6mm;display:grid;place-items:center;color:#888;font-size:11pt}
  .pg .t1{font-size:20pt;font-weight:700;line-height:1.25;margin:7mm 0 2mm}.pg .t2{font-size:11pt;color:#555;margin:0 0 1mm}.pg .t3{font-size:11pt;color:#555;font-style:italic}
  .pg .q{margin-top:6mm;border-top:1px solid #ccc;padding-top:3mm;font-size:10pt;color:#444}.pg .no{text-align:center;font-size:9pt;color:#999;margin-top:4mm}
  .pg.cov h1{font-size:28pt;text-align:center;margin:10mm 0 4mm}.pg.cov p{text-align:center;color:#555}
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  #cetakDlg{display:none!important}
+  #cetak .lb{display:grid;page-break-after:always;break-after:page;gap:0}#cetak .lb:last-child{page-break-after:auto;break-after:auto}
+  #cetak .lb .pg{page-break-after:auto;break-after:auto;outline:1px dashed #bbb;outline-offset:-1px;overflow:hidden}
+  .uk-a4-2 .lb{grid-template-columns:1fr 1fr;height:193mm}.uk-a4-2 .lb .pg{padding:8mm 10mm}
+  .uk-a4-4 .lb{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:280mm}.uk-a4-4 .lb .pg{padding:5mm 6mm}
+  .uk-a4-4 .pg .t1{font-size:13pt;margin:3mm 0 1mm}.uk-a4-4 .pg .t2,.uk-a4-4 .pg .t3{font-size:8.5pt}.uk-a4-4 .pg .q{font-size:7.5pt;margin-top:2mm;padding-top:1.5mm}.uk-a4-4 .pg .no{margin-top:1mm;font-size:7pt}.uk-a4-4 .pg.cov h1{font-size:18pt;margin:4mm 0 2mm}.uk-a4-4 .pg.cov p{font-size:8pt}.uk-a4-4 .pg svg{border-radius:3mm}
+  .uk-a4-2 .pg.cov h1{font-size:24pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--ff);overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -123,6 +130,21 @@ input[type=search]{width:100%}
 :root[data-theme=dark] .hero{background-color:var(--pri)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background-color:var(--pri)}}
 #quickLog,#jangkar{background:none;border:0;border-radius:0;padding:0}
 /* daftar & ubin */
+.rak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:6px}
+.buk{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.buk .sam{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--line);margin-bottom:6px;box-shadow:0 0 0 1px var(--line)}.buk .sam svg{display:block;width:100%;height:100%}
+.buk .sam.kos{display:grid;place-items:center;color:var(--mute)}.buk .sam.kos svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.6}
+.buk b{font-size:15px;line-height:1.2}.buk .sub{font-size:13px}
+.mgi{position:absolute;top:8px;left:8px;background:var(--sun);color:var(--pri2);font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.crt{display:flex;justify-content:space-between;align-items:center;gap:10px}.crt h1{margin:0}
+.pgdot{display:flex;gap:4px;margin:10px 0 0}.pgdot i{flex:1;height:4px;border-radius:4px;background:var(--line)}.pgdot i.ok{background:color-mix(in srgb,var(--prt) 45%,var(--line))}.pgdot i.on{background:var(--prt)}
+.crbig{margin:12px -16px 0;border-radius:0}
+@media(min-width:481px){.crbig{margin:12px 0 0;border-radius:16px}}
+.crkos{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:15px}
+.crtx{margin-top:12px}.crtx .ph .t{font-size:22px;line-height:1.3}
+.dlg{position:fixed;inset:0;z-index:30;background:rgba(10,12,30,.55);display:flex;align-items:flex-end;justify-content:center}
+.dlg-in{background:var(--bg);width:100%;max-width:480px;max-height:92svh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+
 .lst{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
 .lst .li{border:0;border-radius:0;margin:0;background:none;border-bottom:1px solid var(--line)}.lst .li:last-child{border-bottom:0}
 .lst .li:hover{background:color-mix(in srgb,var(--sun) 10%,transparent)}
@@ -171,7 +193,7 @@ input[type=search]{width:100%}
 </style>
 </head>
 <body>
-<div id="cetak"></div>
+<div id="cetak"></div><div id="cetakDlg" style="display:none"></div><style id="pgCss">@page{size:A5;margin:10mm}</style>
 <main>
 <section class="view" id="vHome">
   <div class="hero">
@@ -219,9 +241,34 @@ input[type=search]{width:100%}
 <section class="view" id="vLainnya">
   <h1 class="pt">Pengaturan</h1>
   <div id="more" style="margin-top:16px"></div>
-  <h2>Tentang</h2>
-  <div class="card sub" id="about"></div>
 </section>
+<section class="view" id="vProfil">
+  <button class="back" data-back>‹ Kembali</button>
+  <h1>Anak & kamu</h1>
+  <p class="sub">Tanggal lahir menentukan frasa dan mode cerita yang cocok dengan usia anak.</p>
+  <h2>Nama kamu</h2>
+  <div class="card"><div class="row"><span class="sub">Membedakan catatan tiap anggota keluarga</span><input id="nama" maxlength="20" style="width:130px" placeholder="Ayah"></div></div>
+  <h2>Usia anak</h2>
+  <div class="card"><div class="row"><span>Tanggal lahir</span><input type="date" id="lahir"></div><div class="sub" id="usia"></div></div>
+  <p class="sub">Belum lahir? Kosongkan saja; app memakai frasa untuk bayi baru lahir. Tanggal lahir dipakai bersama seluruh keluarga.</p>
+</section>
+<section class="view" id="vTampilan">
+  <button class="back" data-back>‹ Kembali</button>
+  <h1>Tampilan</h1>
+  <div id="tpBody" style="margin-top:12px"></div>
+</section>
+<section class="view" id="vCadangan">
+  <button class="back" data-back>‹ Kembali</button>
+  <h1>Cadangan data</h1>
+  <p class="sub">Data hanya tersimpan di HP ini. Unduh cadangan sesekali, lalu pulihkan di HP baru.</p>
+  <div class="card" style="margin-top:12px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="lnk" id="bkSave">Unduh cadangan</button><label class="lnk" style="display:inline-flex;align-items:center">Pulihkan dari file<input type="file" id="bkLoad" accept="application/json,.json" style="display:none"></label></div><div class="sub" id="bkMsg" style="margin-top:8px"></div></div>
+</section>
+<section class="view" id="vTentang">
+  <button class="back" data-back>‹ Kembali</button>
+  <h1>Tentang</h1>
+  <div class="card sub" id="about" style="margin-top:12px"></div>
+</section>
+
 
 <section class="view" id="vMulai">
   <div id="mlBody"></div>
@@ -240,10 +287,6 @@ input[type=search]{width:100%}
   <button class="back" data-back>‹ Kembali</button>
   <h1>Rencana bahasa</h1>
   <p class="sub">Paling sederhana: <b>satu orang, satu bahasa</b>. Ayah memakai bahasanya, ibu memakai bahasanya, dan masing-masing mencatat di HP-nya sendiri. <button class="pr" data-p="P4">P4</button></p>
-  <h2>Nama kamu</h2>
-  <div class="card"><div class="row"><span class="sub">Membedakan catatan tiap anggota keluarga</span><input id="nama" maxlength="20" style="width:130px" placeholder="Ayah"></div></div>
-  <h2>Usia anak (bersama keluarga)</h2>
-  <div class="card"><div class="row"><span>Tanggal lahir</span><input type="date" id="lahir"></div><div class="sub" id="usia"></div></div>
   <h2>Bahasa yang kamu pakai ke anak</h2>
   <div class="card" id="bhsList"></div>
   <h2 id="mapH">Bahasa per kegiatan</h2>
@@ -287,10 +330,10 @@ input[type=search]{width:100%}
 
 <section class="view" id="vCerita">
   <button class="back" data-back>‹ Kembali</button>
-  <h1>Baca bersama</h1>
+  <div id="crHead"><h1>Baca bersama</h1>
   <p class="sub">Bacakan sambil bertanya: kamu bertanya, anak menjawab, kamu memuji lalu menambah sedikit kata. Lebih baik lagi, cetak jadi buku kecil supaya anak melihat kertas, bukan layar. <button class="pr" data-p="P14">P14</button></p>
   <div id="crMode" style="margin-top:10px"></div>
-  <div id="crLang" style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap"></div>
+  <div id="crLang" style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap"></div></div>
   <div id="crBody"></div>
 </section>
 
@@ -639,6 +682,10 @@ tanggap:'<svg viewBox="0 0 24 24"><path class="a" d="M10 9h10.5a1 1 0 0 1 1 1v7a
 kata:'<svg viewBox="0 0 24 24"><rect class="w" x="3" y="3" width="18" height="18" rx="3"/><path class="a" d="M3 16h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15l4-9 4 9M9.5 12h5"/></svg>',
 plan:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle class="w" cx="15" cy="6" r="2.3"/><circle class="a" cx="9" cy="12" r="2.3"/><circle class="w" cx="17" cy="18" r="2.3"/><circle cx="15" cy="6" r="2.3"/><circle cx="9" cy="12" r="2.3"/><circle cx="17" cy="18" r="2.3"/></svg>',
 buku:'<svg viewBox="0 0 24 24"><path class="w" d="M12 6.5C10 5 6.5 4.5 3 5v13.5c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5z"/><path class="a" d="M12 6.5C14 5 17.5 4.5 21 5v13.5c-3.5-.5-7 0-9 1.5z"/><path d="M12 6.5C10 5 6.5 4.5 3 5v13.5c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5zM12 6.5V20"/></svg>',
+anak:'<svg viewBox="0 0 24 24"><circle class="w" cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="8"/><path d="M12 5c-1.5-2-4-1.5-4 .5M9.5 16.5c1.4 1.2 3.6 1.2 5 0"/><circle class="k" cx="9.3" cy="12.5" r="1"/><circle class="k" cx="14.7" cy="12.5" r="1"/><circle class="a" cx="7.5" cy="15" r="1.4"/><circle class="a" cx="16.5" cy="15" r="1.4"/></svg>',
+tampilan:'<svg viewBox="0 0 24 24"><path class="w" d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle class="k" cx="7.5" cy="11" r="1.3"/><circle class="k" cx="10" cy="7" r="1.3"/><circle class="k" cx="15" cy="7.5" r="1.3"/></svg>',
+cadangan:'<svg viewBox="0 0 24 24"><path class="w" d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="a" d="M2 4.5h20V8H2z"/><path d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM2 4.5h20V8H2zM12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>',
+tentang:'<svg viewBox="0 0 24 24"><circle class="w" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle class="k" cx="12" cy="7.5" r="1.3"/></svg>',
 riset:'<svg viewBox="0 0 24 24"><path class="w" d="M10 3h4v6l5 9a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18l5-9z"/><path class="a" d="M7.2 14h9.6l2.2 4a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18z"/><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.2 14h9.6"/></svg>'
 };
 const liRow=(v,ic,t,sub,c)=>`<button class="li" data-go="${v}"><span class="ic" style="background:${LANG[c].bg};color:${LANG[c].fg}">${ICON[ic]}</span><span class="tx"><b>${t}</b><span class="sub">${sub}</span></span><span class="chev">›</span></button>`;
@@ -713,7 +760,7 @@ function show(v,p){
   renderView(v,p);
   if(!p)scrollTo(0,0);
 }
-function renderView(v,p){const f={vHome:renderHome,vKegiatan:renderKegiatan,vBelajar:renderBelajar,vProgres:renderProgres,vLainnya:renderLainnya,vPlan:renderPlan,vKata:renderKata,vTanggap:renderTanggap,vLatih:mulaiLatih,vTema:renderTema,vLagu:renderLagu,vMulai:renderMulai,vCerita:renderCerita}[v];if(f)f();if(v==='vRiset')renderRiset(p)}
+function renderView(v,p){const f={vHome:renderHome,vKegiatan:renderKegiatan,vBelajar:renderBelajar,vProgres:renderProgres,vLainnya:renderLainnya,vPlan:renderPlan,vKata:renderKata,vTanggap:renderTanggap,vLatih:mulaiLatih,vTema:renderTema,vLagu:renderLagu,vMulai:renderMulai,vCerita:renderCerita,vProfil:renderProfil,vTampilan:renderTampilan,vTentang:renderTentang}[v];if(f)f();if(v==='vRiset')renderRiset(p)}
 const refreshTab=()=>{if(curView&&TABS.includes(curView))renderView(curView)};
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v===curView)return;if(stk.length>1&&stk[stk.length-2]===v)stk.pop();show(v,pendP);pendP=null});
 document.addEventListener('click',e=>{
@@ -755,7 +802,7 @@ function renderHome(){
   $('hi').textContent=(jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<18?'Selamat sore':'Selamat malam')+', '+nama;
   $('tgl').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
   $('jsay').textContent=sapaJambul();
-  $('faseChip').textContent=bl===null||bl<0?'Atur usia anak':'Anak '+(bl<24?bl+' bln':Math.floor(bl/12)+' thn'+(bl%12?' '+(bl%12)+' bln':''));
+  $('faseChip').textContent=bl===null||bl<0?'Usia belum diisi':bl+' bulan';
   $('stats').innerHTML=L.length?L.map(l=>{const f=Math.round(famMin(h0,l)),m=Math.round(myMin(h0,l)),t=tgt(l);
     return `<div><div class="ln"><span><span class="dot" style="background:${LANG[l].c}"></span>${LANG[l].nm}</span><span><b>${f}</b> / ${t} mnt</span></div><div class="tr"><i style="width:${Math.min(100,f/t*100)}%"></i></div>${m!==f?`<div class="hsub" style="margin-top:3px">dari kamu ${m} mnt</div>`:''}</div>`}).join(''):'<div class="hsub">Atur bahasa di Pengaturan → Rencana bahasa.</div>';
   const aktifHari=hs.filter(h=>Object.values(S.logs).some(d=>d.tgl===h)).length;
@@ -808,14 +855,16 @@ function renderProgres(){
   $('pgKata').innerHTML=`<div class="stats" style="margin-top:0">${L.map(l=>{const k=K[l]||{},u=Object.values(k).filter(v=>v==='ucap').length,p=Object.values(k).filter(v=>v==='paham').length;
     return `<div class="card stat" style="background:${LANG[l].bg}"><span class="sub">${LANG[l].nm}</span><div><b>${u}</b> <span class="sub">diucap · ${p+u} dipahami</span></div></div>`}).join('')}</div><div style="margin-top:10px">${liRow('vKata','kata','Buka catatan kata','Ketuk kata: belum → paham → diucap','de')}</div>`;
 }
-function renderLainnya(){
-  $('more').innerHTML='<div class="lst">'+liRow('vPlan','plan','Rencana bahasa','Bahasa per kegiatan, target, usia anak, nama','en')
+function renderLainnya(){const bl=usiaBulan(),lok=!(window.claude&&typeof claude.use==='function');
+  $('more').innerHTML='<div class="lst">'+liRow('vProfil','anak','Anak & kamu',(bl===null||bl<0?'Usia anak belum diisi':'Anak '+bl+' bulan')+' · '+esc(nama),'de')
+    +liRow('vPlan','plan','Rencana bahasa','Bahasa per kegiatan, target, jangkar','en')
     +liRow('vKata','kata','Kata pertama anak','99 kata dalam 11 kategori','de')
-    +liRow('vRiset','riset','Dasar riset','19 prinsip dan sumber jurnalnya','ar')+'</div>';
-  $('more').innerHTML+=kartuTampilan();
-  if(!(window.claude&&typeof claude.use==='function'))$('more').innerHTML+=`<div class="card" style="margin-top:4px"><b>Cadangan data</b><div class="sub" style="margin:4px 0 10px">Data hanya tersimpan di HP ini. Unduh cadangan sesekali, dan pulihkan di HP baru.</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="lnk" id="bkSave">Unduh cadangan</button><label class="lnk" style="display:inline-flex;align-items:center">Pulihkan dari file<input type="file" id="bkLoad" accept="application/json,.json" style="display:none"></label></div><div class="sub" id="bkMsg" style="margin-top:8px"></div></div>`;
-  $('about').innerHTML=`<b style="color:var(--ink)">Bahasa Ayah</b><br>Pendamping ortu untuk mengajak anak bicara bahasa Inggris, Jerman, atau Arab sejak bayi. ${esc($('sinkron').textContent)}<br><br>Frasa Jerman dan Arab sudah diperiksa AI, belum oleh penutur asli. Kalau ada yang terasa janggal, pakai versi yang menurutmu wajar.`;
+    +liRow('vRiset','riset','Dasar riset','19 prinsip dan sumber jurnalnya','ar')+'</div><div class="lst">'
+    +liRow('vTampilan','tampilan','Tampilan','Warna tema, mode gelap, Si Jambul','en')
+    +(lok?liRow('vCadangan','cadangan','Cadangan data','Unduh atau pulihkan data di HP ini','ar'):'')
+    +liRow('vTentang','tentang','Tentang Bahasa Ayah','Sinkron, catatan frasa','de')+'</div>';
+}
+function renderTentang(){$('about').innerHTML=`<b style="color:var(--ink)">Bahasa Ayah</b><br>Pendamping ortu untuk mengajak anak bicara bahasa Inggris, Jerman, atau Arab sejak bayi. ${esc($('sinkron').textContent)}<br><br>Frasa Jerman dan Arab sudah diperiksa AI, belum oleh penutur asli. Kalau ada yang terasa janggal, pakai versi yang menurutmu wajar.`;
 }
 function tambahMenit(l,delta){if(!LANG[l])return;const d=myDay(hk());d.m=Object.assign({},d.m);d.m[l]=Math.max(0,(+d.m[l]||0)+delta);saveDay(d);return d.m[l]}
 document.addEventListener('click',e=>{
@@ -945,11 +994,11 @@ function terapTema(){const r=document.documentElement,w=pref('bahasaAyah.warna')
   let mt=document.querySelector('meta[name=theme-color]');if(!mt){mt=document.createElement('meta');mt.name='theme-color';document.head.appendChild(mt)}mt.content=(WARNA.find(x=>x[0]===w)||WARNA[0])[2]}
 terapTema();
 function kartuTampilan(){const w=pref('bahasaAyah.warna')||'',m=pref('bahasaAyah.mode')||'',jb=pref('bahasaAyah.jambul')!=='0';
-  return `<h2>Tampilan</h2><div class="card"><div class="sub" style="margin-bottom:8px">Warna tema</div><div style="display:flex;gap:10px;flex-wrap:wrap">${WARNA.map(x=>`<button class="sw ${x[0]===w?'on':''}" data-warna="${x[0]}" style="background:${x[2]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join('')}</div>
+  return `<div class="card"><div class="sub" style="margin-bottom:8px">Warna tema</div><div style="display:flex;gap:10px;flex-wrap:wrap">${WARNA.map(x=>`<button class="sw ${x[0]===w?'on':''}" data-warna="${x[0]}" style="background:${x[2]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join('')}</div>
   <div class="sub" style="margin:14px 0 8px">Mode</div><div class="seg">${[['','Otomatis'],['light','Terang'],['dark','Gelap']].map(x=>`<button data-mode="${x[0]}" class="${x[0]===m?'on':''}">${x[1]}</button>`).join('')}</div>
   <label class="chk" style="border:0;margin-top:6px"><input type="checkbox" id="jbTog" ${jb?'checked':''}>Tampilkan Si Jambul</label></div>`}
-document.addEventListener('click',e=>{const w=e.target.closest('button[data-warna]');if(w){setPref('bahasaAyah.warna',w.dataset.warna);terapTema();renderLainnya();return}
-  const m=e.target.closest('button[data-mode]');if(m){setPref('bahasaAyah.mode',m.dataset.mode);terapTema();renderLainnya()}});
+document.addEventListener('click',e=>{const w=e.target.closest('button[data-warna]');if(w){setPref('bahasaAyah.warna',w.dataset.warna);terapTema();renderTampilan();return}
+  const m=e.target.closest('button[data-mode]');if(m){setPref('bahasaAyah.mode',m.dataset.mode);terapTema();renderTampilan()}});
 document.addEventListener('change',e=>{if(e.target.id==='jbTog'){setPref('bahasaAyah.jambul',e.target.checked?'1':'0');terapTema()}});
 function sapaJambul(){const L=S.plan.langs,h0=hk(),j=new Date().getHours();if(!L.length)return 'Pilih bahasa dulu di Pengaturan. Nanti aku temani tiap hari.';
   const tot=Math.round(L.reduce((a,l)=>a+myMin(h0,l),0)),kurang=L.filter(l=>famMin(h0,l)<tgt(l)),tm=TEMA[temaMinggu()];
@@ -1034,35 +1083,51 @@ function renderCerita(){
   $('crLang').innerHTML=L.map(x=>`<button class="lnk" data-crl="${x}" style="${x===crL?`background:${LANG[x].c};color:#fff;border-color:transparent`:''}">${LANG[x].nm}</button>`).join('');
   const md=crModeNow();
   $('crMode').innerHTML=`<div class="seg">${CRMODE.map(m=>`<button data-crm="${m[0]}" class="${m[0]===md?'on':''}">${m[1]}</button>`).join('')}</div><p class="sub" style="margin:6px 0 0">${CRMODE.find(m=>m[0]===md)[2]}</p>`;
+  $('crHead').style.display=crIdx===null?'':'none';
   if(crIdx===null){
-    $('crBody').innerHTML=CERITA.map((c,i)=>`<button class="li" data-cr="${i}"><span class="ic" style="background:${LANG[crL].bg};color:${LANG[crL].fg}">${ICON.buku}</span><span class="tx"><b>${c.j}</b><span class="sub">${hal(c).length} halaman${GAMBAR[c.j]?' · bergambar':''} · tema ${c.tema}${c.tema===TEMA[temaMinggu()].nm?' · minggu ini':''}</span></span><span class="chev">›</span></button>`).join('');
+    $('crBody').innerHTML=`<div class="rak">${CERITA.map((c,i)=>{const g=GAMBAR[c.j],now=c.tema===TEMA[temaMinggu()].nm;return `<button class="buk" data-cr="${i}">${g?`<span class="sam">${g[0]}</span>`:`<span class="sam kos">${ICON.buku}</span>`}<b>${c.j}</b><span class="sub">${hal(c).length} halaman · ${c.tema}</span>${now?'<span class="mgi">Minggu ini</span>':''}</button>`}).join('')}</div>`;
     return;
   }
   const c=CERITA[crIdx],H=hal(c);if(crPg>=H.length)crPg=H.length-1;const h=H[crPg],p=h.p,t=p[crL],q=p.q,qt=q[crL];
   const gb=GAMBAR[c.j];
-  $('crBody').innerHTML=`<div class="top" style="align-items:center"><b>${c.j}</b><span class="sub">Halaman ${crPg+1} dari ${H.length}</span></div>
-    ${gb&&h.gi!==null?`<div class="crg" role="img" aria-label="Gambar halaman ${crPg+1}">${gb[h.gi]}</div>`:''}
-    <div class="card" style="margin-top:10px">${baris([t[0],t[1],p.id],crL)}</div>
+  $('crBody').innerHTML=`<div class="crt"><h1>${c.j}</h1><button class="lnk" data-crcetak>Cetak</button></div>
+    <div class="sub" style="margin-top:2px">${LANG[crL].nm} · ${CRMODE.find(m=>m[0]===md)[1]} · halaman ${crPg+1} dari ${H.length}</div>
+    <div class="pgdot">${H.map((_,i)=>`<i class="${i===crPg?'on':i<crPg?'ok':''}"></i>`).join('')}</div>
+    ${gb&&h.gi!==null?`<div class="crg crbig" role="img" aria-label="Gambar halaman ${crPg+1}">${gb[h.gi]}</div>`:`<div class="crg crbig crkos">Halaman tambahan: ceritakan dengan kata-katamu sendiri</div>`}
+    <div class="crtx">${baris([t[0],t[1],p.id],crL)}</div>
     ${md==='bayi'&&h.n?`<div class="card" style="margin-top:10px;background:${LANG[crL].bg};border-color:transparent"><div class="sub" style="color:${LANG[crL].fg};font-weight:700">Tunjuk & namai · ${esc(h.n.id)} ${prBtn('P10')}</div><div class="sub">Tunjuk gambarnya atau bendanya, ucapkan pelan dan jelas, lalu tunggu anak melihat. Ulangi 2–3 kali.</div>${baris([h.n[crL][0],h.n[crL][1],''],crL)}</div>`
     :`<div class="card" style="margin-top:10px;background:${LANG[crL].bg};border-color:transparent"><div class="sub" style="color:${LANG[crL].fg};font-weight:700">Tanya anak · ${CROWD[q.k]} ${prBtn('P14')}</div><div class="sub">${q.id}</div>${baris([qt[0],qt[1],'Tunggu jawabannya, puji, lalu ulangi dengan lebih lengkap.'],crL)}</div>`}
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="lnk" data-crp="-1" ${crPg?'':'disabled'}>‹ Sebelumnya</button>${crPg<H.length-1?'<button class="lnk" data-crp="1">Berikutnya ›</button>':'<button class="lnk" data-crlist>Selesai ✓</button>'}</div>
-    <div class="card" style="margin-top:14px"><b>Cetak jadi buku kecil (A5)</b><div class="sub" style="margin:4px 0 8px">Sampul + ${H.length} halaman, teks besar bahasa ${LANG[crL].nm} dengan lafal. ${gb?'':'Cerita ini belum bergambar: ada bingkai kosong untuk digambar bersama anak.'}</div>
-    <label class="chk" style="border:0;padding:4px 0;min-height:0"><input type="checkbox" id="crId" checked>Sertakan terjemahan Indonesia</label>
-    <label class="chk" style="border:0;padding:4px 0;min-height:0"><input type="checkbox" id="crQ" checked>Sertakan ${md==='bayi'?'frasa tunjuk & namai':'pertanyaan'} untuk ortu</label>
-    <button class="lnk" data-crprint style="margin-top:6px">🖨 Cetak / simpan PDF</button><div class="sub" id="crPrMsg" style="margin-top:6px"></div></div>
-    <button class="back" data-crlist style="margin-top:6px">Daftar cerita</button>`;
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="lnk" data-crp="-1" ${crPg?'':'disabled'}>‹ Sebelumnya</button>${crPg<H.length-1?'<button class="lnk" data-crp="1">Berikutnya ›</button>':'<button class="lnk" data-crlist>Selesai ✓</button>'}</div>`;
 }
+// pop-up cetak
+let crCetak={uk:'a4-2',id:true,q:true};
+function bukaCetak(){const c=CERITA[crIdx],n=hal(c).length+1,md=crModeNow(),gb=GAMBAR[c.j];
+  const U=[['a4-2','A4, 2 halaman per lembar','Potong jadi buku A5',2],['a4-4','A4, 4 halaman per lembar','Buku mini A6, paling hemat',4],['a5','A5, 1 halaman per lembar','Untuk printer berkertas A5',1]];
+  $('cetakDlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg-in">
+    <div class="crt"><h2 id="dlgT" style="margin:0">Cetak "${esc(c.j)}"</h2><button class="lnk" data-dlgx aria-label="Tutup">✕</button></div>
+    <div class="sub" style="margin:4px 0 12px">Sampul + ${n-1} halaman, bahasa ${LANG[crL].nm}. ${gb?'':'Belum bergambar: ada bingkai kosong untuk digambar bersama anak.'}</div>
+    ${U.map(u=>`<label class="opt card ${crCetak.uk===u[0]?'on':''}" style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><input type="radio" name="ukc" value="${u[0]}" ${crCetak.uk===u[0]?'checked':''}><span style="flex:1"><b>${u[1]}</b><span class="sub" style="display:block">${u[2]}</span></span><b style="white-space:nowrap">${Math.ceil(n/u[3])} lembar</b></label>`).join('')}
+    <label class="chk" style="border:0;padding:4px 0;min-height:0"><input type="checkbox" id="crId" ${crCetak.id?'checked':''}>Sertakan terjemahan Indonesia</label>
+    <label class="chk" style="border:0;padding:4px 0;min-height:0"><input type="checkbox" id="crQ" ${crCetak.q?'checked':''}>Sertakan ${md==='bayi'?'frasa tunjuk & namai':'pertanyaan'} untuk kamu</label>
+    <button class="btn" data-crprint style="background:var(--pri);width:100%;margin-top:12px">Cetak / simpan PDF</button>
+    <div class="sub" id="crPrMsg" style="margin-top:8px">Mau PDF? Di jendela cetak, pilih tujuan "Simpan sebagai PDF". ${crCetak.uk!=='a5'?'Potong di garis putus-putus, urutkan, lalu jepret.':''}</div></div></div>`;
+  $('cetakDlg').style.display='block'}
+function tutupDlg(){$('cetakDlg').style.display='none';$('cetakDlg').innerHTML=''}
 // buka cerita = satu langkah riwayat, supaya tombol Kembali (app & HP) kembali ke daftar cerita
 let crPush=false;
 function tandaCerita(){if(crPush)return;try{history.pushState({cr:1},'',location.href);crPush=true}catch(e){}}
 function tutupCerita(){if(crPush){history.back();setTimeout(()=>{if(crIdx!==null){crPush=false;crIdx=null;renderCerita();scrollTo(0,0)}},80);return}crIdx=null;renderCerita();scrollTo(0,0)}
 addEventListener('popstate',()=>{if(crPush){crPush=false;if(curView==='vCerita'&&crIdx!==null){crIdx=null;renderCerita();scrollTo(0,0)}}});
 function cetakCerita(){
-  const c=CERITA[crIdx],gb=GAMBAR[c.j],l=crL,id=$('crId').checked,qq=$('crQ').checked,md=crModeNow();
+  const c=CERITA[crIdx],gb=GAMBAR[c.j],l=crL,id=$('crId').checked,qq=$('crQ').checked,md=crModeNow();crCetak.id=id;crCetak.q=qq;
   const pgs=hal(c).map((h,i)=>{const p=h.p,t=p[l],q=p.q;return `<section class="pg">${gb&&h.gi!==null?gb[h.gi]:'<div class="kos">Gambar bersama anak di sini</div>'}
     <div class="t1"${l==='ar'?' dir="rtl" lang="ar"':''}>${esc(t[0])}</div><div class="t2">${esc(t[1])}</div>${id?`<div class="t3">${esc(p.id)}</div>`:''}
     ${qq?(md==='bayi'&&h.n?`<div class="q"><b>Tunjuk & namai:</b> ${esc(h.n[l][0])} <span style="color:#777">· ${esc(h.n[l][1])}</span></div>`:`<div class="q"><b>Tanya anak (${CROWD[q.k]}):</b> ${esc(q[l][0])} <span style="color:#777">· ${esc(q.id)}</span></div>`):''}<div class="no">${i+1}</div></section>`}).join('');
-  $('cetak').innerHTML=`<section class="pg cov">${gb?gb[gb.length-1]:''}<h1>${esc(c.j)}</h1><p>Baca bersama · bahasa ${LANG[l].nm}</p><p style="font-size:9pt;color:#999;margin-top:20mm">Bahasa Ayah · cerita untuk dibacakan sambil bertanya (membaca dialogis)</p></section>`+pgs;
+  const all=`<section class="pg cov">${gb?gb[gb.length-1]:''}<h1>${esc(c.j)}</h1><p>Baca bersama · bahasa ${LANG[l].nm}</p><p style="font-size:9pt;color:#999;margin-top:20mm">Bahasa Ayah · cerita untuk dibacakan sambil bertanya (membaca dialogis)</p></section>`+pgs;
+  const per={'a4-2':2,'a4-4':4,a5:1}[crCetak.uk]||1,tmp=document.createElement('div');tmp.innerHTML=all;const P=[...tmp.children].map(x=>x.outerHTML);
+  let out='';for(let i=0;i<P.length;i+=per)out+=per>1?`<div class="lb">${P.slice(i,i+per).join('')}</div>`:P[i];
+  $('cetak').className='uk-'+crCetak.uk;$('cetak').innerHTML=out;
+  $('pgCss').textContent={'a4-2':'@page{size:A4 landscape;margin:8mm}','a4-4':'@page{size:A4 portrait;margin:8mm}',a5:'@page{size:A5;margin:10mm}'}[crCetak.uk];
   try{window.print()}catch(e){}
   if(window.claude&&typeof claude.use==='function')$('crPrMsg').textContent='Kalau jendela cetak tidak muncul di sini, buka versi PWA (catatancalonayah.github.io/bahasa-ayah) lalu cetak dari sana.';
 }
@@ -1072,6 +1137,8 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-crgo]');if(g){crIdx=+g.dataset.crgo;crPg=0;go('vCerita');setTimeout(tandaCerita,100);return}
   if(e.target.closest('[data-crlist]')){tutupCerita();return}
   if(e.target.closest('[data-crprint]')&&crIdx!==null){cetakCerita();return}
+  if(e.target.closest('[data-crcetak]')&&crIdx!==null){bukaCetak();return}
+  if(e.target.closest('[data-dlgx]')||e.target.classList.contains('dlg')){tutupDlg();return}
   const cm=e.target.closest('button[data-crm]');if(cm){crMode=cm.dataset.crm;ls.set('bahasaAyah.crm',crMode);crPg=0;renderCerita();return}
   const l=e.target.closest('[data-crl]');if(l){crL=l.dataset.crl;renderCerita()}
 });
@@ -1147,7 +1214,9 @@ function stop(){
   saveDay(d);setBtn();$('timer').textContent='+'+Math.round(m)+' mnt';
 }
 
-// ---- rencana ----
+// ---- rencana ----}
+function renderProfil(){$('nama').value=nama;$('lahir').value=S.setelan.lahir||'';$('usia').textContent=usiaTeks()}
+function renderTampilan(){$('tpBody').innerHTML=kartuTampilan()}
 function usiaTeks(){
   const lh=S.setelan.lahir;if(!lh)return 'Isi untuk menyesuaikan fase konten.';
   const b=new Date(lh+'T12:00'),n=new Date();if(isNaN(b))return '';
@@ -1176,7 +1245,8 @@ function syncLangs(){
   if(p.langs.length===1)ACT_IDS.forEach(id=>{p.map[id]=p.langs[0]});p.jangkar=p.jangkar.filter(id=>p.map[id]);
   let ubah=false;S.setelan.target=Object.assign({},S.setelan.target);p.langs.forEach(l=>{if(!S.setelan.target[l]){S.setelan.target[l]=30;ubah=true}});if(ubah)saveSetelan();
 }
-$('vPlan').addEventListener('change',e=>{
+document.addEventListener('change',e=>{if(e.target.name==='ukc'){crCetak.uk=e.target.value;crCetak.id=$('crId').checked;crCetak.q=$('crQ').checked;bukaCetak()}});
+document.addEventListener('change',e=>{if(!e.target.closest('#vPlan,#vProfil'))return;
   const t=e.target,p=S.plan;
   if(t.id==='nama'){nama=t.value.trim().slice(0,20)||'Ayah';ls.set('bahasaAyah.nama',nama);const k=slug(nama);if(k!==me){me=k;if(S.plans[me])S.plan=bersihPlan(S.plans[me])}savePlan();renderPlan();return}
   if(t.dataset.bhs!==undefined){const i=+t.dataset.bhs,o=p.langs[i],n=t.value;if(!LANG[n]||p.langs.includes(n))return;p.langs=p.langs.slice();p.langs[i]=n;ACT_IDS.forEach(id=>{if(p.map[id]===o)p.map[id]=n});syncLangs();savePlan();renderPlan();return}
