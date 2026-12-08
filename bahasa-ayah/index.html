@@ -19,9 +19,9 @@
    PICTURE: kartu biru "hari ini" berisi bilah menit per bahasa.
    COLOUR and TYPE: warna utama = navy malam @catatancalonayah (#353C84 → #1D2052), aksen jingga hoodie Si Jambul; bisa diganti di Pengaturan. Bahasa: biru Inggris, kuning Jerman, hijau Arab; teks sistem, judul tebal.
    LAYOUT: satu kolom 480px, tab bar tetap di bawah dengan safe-area. */
-:root{--ff:Jost,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sun:#FFC84A;--cream:#FFF4E2;--bg:#FFF8EE;--card:#fff;--ink:#1D2052;--mute:#6B6785;--line:#EEE4D3;--pri:#262B66;--pri2:#1D2052;--prt:var(--pri);--acc:#F28C38;--de:#d9a520;--de-bg:#fdf3d6;--de-fg:#7a5c08;--en:#3a7bd5;--en-bg:#e3eefc;--en-fg:#1f5bb0;--ar:#2e8b6e;--ar-bg:#dff3ea;--ar-fg:#1d6b52;--ok:#3b9b62;--warn:#fff1e6;--warn-fg:#9a4a12}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13152F;--card:#1D2047;--ink:#FFF4E2;--mute:#A6A9D6;--line:#2E3266;--prt:color-mix(in srgb,var(--pri) 45%,#fff);--de-bg:#3a3018;--de-fg:#f0cd6e;--en-bg:#1d2c44;--en-fg:#9cc2f5;--ar-bg:#163a2e;--ar-fg:#8fd9bd;--warn:#3a2617;--warn-fg:#f2b27e}}
-:root[data-theme=dark]{--bg:#13152F;--card:#1D2047;--ink:#FFF4E2;--mute:#A6A9D6;--line:#2E3266;--prt:color-mix(in srgb,var(--pri) 45%,#fff);--de-bg:#3a3018;--de-fg:#f0cd6e;--en-bg:#1d2c44;--en-fg:#9cc2f5;--ar-bg:#163a2e;--ar-fg:#8fd9bd;--warn:#3a2617;--warn-fg:#f2b27e}
+:root{--ff:Jost,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sun:#FFC84A;--cream:#FFF4E2;--bg:#FFF8EE;--card:#fff;--ink:#1D2052;--mute:#6B6785;--line:#EEE4D3;--pri:#262B66;--pri2:#1D2052;--prt:var(--pri);--acc:#F28C38;--de:#d9a520;--de-bg:#fdf3d6;--de-fg:#7a5c08;--en:#3a7bd5;--en-bg:#e3eefc;--en-fg:#1f5bb0;--ar:#1f9a6c;--ar-bg:#dff3ea;--ar-fg:#1d6b52;--ok:#3b9b62;--warn:#fff1e6;--warn-fg:#9a4a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13152F;--card:#1D2047;--ink:#FFF4E2;--mute:#A6A9D6;--line:#2E3266;--prt:color-mix(in srgb,var(--pri) 45%,#fff);--de:#bd8c14;--de-bg:#3a3018;--de-fg:#f0cd6e;--en-bg:#1d2c44;--en-fg:#9cc2f5;--ar-bg:#163a2e;--ar-fg:#8fd9bd;--warn:#3a2617;--warn-fg:#f2b27e}}
+:root[data-theme=dark]{--bg:#13152F;--card:#1D2047;--ink:#FFF4E2;--mute:#A6A9D6;--line:#2E3266;--prt:color-mix(in srgb,var(--pri) 45%,#fff);--de:#bd8c14;--de-bg:#3a3018;--de-fg:#f0cd6e;--en-bg:#1d2c44;--en-fg:#9cc2f5;--ar-bg:#163a2e;--ar-fg:#8fd9bd;--warn:#3a2617;--warn-fg:#f2b27e}
 :root[data-warna=biru]{--pri:#3a7bd5;--pri2:#2b5fae}
 :root[data-warna=hijau]{--pri:#2e8b6e;--pri2:#1b5c48}
 :root[data-warna=jingga]{--pri:#d9692a;--pri2:#9c4615}
@@ -123,6 +123,26 @@ input[type=search]{width:100%}
 :root[data-theme=dark] .hero{background-color:var(--pri)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background-color:var(--pri)}}
 #quickLog,#jangkar{background:none;border:0;border-radius:0;padding:0}
 /* daftar & ubin */
+.lst{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.lst .li{border:0;border-radius:0;margin:0;background:none;border-bottom:1px solid var(--line)}.lst .li:last-child{border-bottom:0}
+.lst .li:hover{background:color-mix(in srgb,var(--sun) 10%,transparent)}
+.fig1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.fig1 b{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fig1 .dl{font-size:15px;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;border-top:1.5px solid var(--ink)}
+.figs div{padding:10px 8px 0 0}.figs div+div{padding-left:10px;border-left:1px solid var(--line)}
+.figs b{display:block;font-size:28px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--mute);line-height:1.25;display:block}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.week{position:relative;height:150px;margin-top:22px;gap:8px}
+.day{cursor:pointer;gap:2px;position:relative}
+.day .tot{font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;min-height:15px}
+.day .stk{width:100%;max-width:34px;display:flex;flex-direction:column;gap:2px;justify-content:flex-end;flex:1}
+.day .stk i{display:block;width:100%;min-height:0}.day .stk i:first-child{border-radius:4px 4px 0 0}
+.day small{height:17px;line-height:17px;white-space:nowrap}.day.now small{color:var(--ink);font-weight:700}
+.day.on .stk{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.tgl{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mute);pointer-events:none}
+
 .li{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:64px}
 .li .tx{flex:1}.li .tx b{display:block;font-size:15px}.li .chev{color:var(--mute);font-size:20px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -166,7 +186,7 @@ input[type=search]{width:100%}
   <div class="top" style="margin-top:22px"><h2 style="margin:0">Jangkar hari ini</h2><button class="lnk" data-go="vPlan">Atur</button></div>
   <div class="card" id="jangkar" style="margin-top:8px"></div>
   <h2>Lanjutkan</h2>
-  <div id="quick"></div>
+  <div id="quick" class="lst"></div>
 </section>
 
 <section class="view" id="vKegiatan">
@@ -182,24 +202,23 @@ input[type=search]{width:100%}
 <section class="view" id="vBelajar">
   <h1 class="pt">Belajar</h1>
   <p class="sub">Bekal buat kamu dulu, baru ke anak.</p>
-  <div id="belajar" style="margin-top:12px"></div>
+  <div id="belajar" class="lst" style="margin-top:16px"></div>
 </section>
 
 <section class="view" id="vProgres">
   <h1 class="pt">Progres</h1>
-  <details class="card sub" style="margin-top:8px"><summary style="cursor:pointer;color:var(--ink);font-weight:600">Dari mana angka menit ini?</summary><div style="margin-top:8px">Menit adalah perkiraan berapa lama anak mendengar tiap bahasa darimu. Sumbernya dua: (1) durasi sesi, dari tombol <b>Mulai sesi</b> sampai <b>Selesai & catat</b> di halaman kegiatan, dicatat sebagai bahasa sesi itu; (2) <b>Catat cepat</b> di Beranda, kalau lupa menyalakan timer. Menit semua anggota keluarga dijumlahkan per bahasa per hari. Jumlah dengar per bahasa adalah penentu utama kemampuan anak. <button class="pr" data-p="P3">P3</button></div></details>
-  <div class="tiles" id="tiles"></div>
+  <div id="tiles"></div>
+  <div class="card" style="margin-top:16px"><div class="wkh"><b>7 hari terakhir</b><span class="sub" id="wkTgt"></span></div><div class="week" id="week"></div><div class="legend" id="legend"></div><div class="sub" id="wkTip" style="min-height:20px;margin-top:6px">Ketuk satu hari untuk rinciannya.</div></div>
+  <details class="sub" style="margin-top:12px"><summary style="cursor:pointer;color:var(--ink);font-weight:600">Dari mana angka menit ini?</summary><div style="margin-top:8px">Menit adalah perkiraan berapa lama anak mendengar tiap bahasa darimu. Sumbernya dua: (1) durasi sesi, dari tombol <b>Mulai sesi</b> sampai <b>Selesai & catat</b> di halaman kegiatan, dicatat sebagai bahasa sesi itu; (2) <b>Catat cepat</b> di Beranda, kalau lupa menyalakan timer. Menit semua anggota keluarga dijumlahkan per bahasa per hari. Jumlah dengar per bahasa adalah penentu utama kemampuan anak. <button class="pr" data-p="P3">P3</button></div></details>
   <h2>Catatanmu hari ini</h2>
   <div class="card" id="adjToday"></div>
-  <h2>7 hari terakhir (menit)</h2>
-  <div class="card"><div class="week" id="week"></div><div class="legend" id="legend"></div></div>
   <h2>Kata anak <button class="pr" data-p="P12">P12</button></h2>
   <div id="pgKata"></div>
 </section>
 
 <section class="view" id="vLainnya">
   <h1 class="pt">Pengaturan</h1>
-  <div id="more" style="margin-top:12px"></div>
+  <div id="more" style="margin-top:16px"></div>
   <h2>Tentang</h2>
   <div class="card sub" id="about"></div>
 </section>
@@ -777,20 +796,22 @@ function renderProgres(){
   const lalu=[...Array(7)].map((_,i)=>hkOf(13-i)).reduce((s,h)=>s+L.reduce((a,l)=>a+famMin(h,l),0),0);
   const beda=lalu>0?Math.round((tot-lalu)/lalu*100):null;
   const tm=Math.round(tot)+(beda===null?'':`<span class="sub" style="font-size:13px;margin-left:6px;color:${beda>=0?'var(--ok)':'var(--warn-fg)'}">${beda>=0?'▲':'▼'} ${Math.abs(beda)}%</span>`);
-  $('tiles').innerHTML=(tot?'':`<div class="card jbx" style="grid-column:1/-1"><div class="jb jb-big" aria-hidden="true">${SJ.stand}</div><div><b style="font-size:18px">Minggu ini masih kosong.</b><p class="sub" style="margin:4px 0 0">Catat satu sesi dulu, misalnya 5 menit saat mandi. Grafiknya terisi sendiri.</p></div></div>`)+tile(st,'hari berturut-turut')+tile(tm,'menit minggu ini'+(beda===null?'':' vs minggu lalu'))+tile(nU,'kata diucap anak')+tile(kuasai,'frasa dikuasai ortu');
+  $('tiles').innerHTML=(tot?'':`<div class="card jbx" style="grid-column:1/-1"><div class="jb jb-big" aria-hidden="true">${SJ.stand}</div><div><b style="font-size:18px">Minggu ini masih kosong.</b><p class="sub" style="margin:4px 0 0">Catat satu sesi dulu, misalnya 5 menit saat mandi. Grafiknya terisi sendiri.</p></div></div>`)+`<div class="sub" style="margin-top:6px">Menit minggu ini, semua bahasa</div><div class="fig1"><b>${Math.round(tot)}</b><span class="sub">dari target ${L.reduce((a,l)=>a+tgt(l),0)*7}</span>${beda===null?'':`<span class="dl" style="color:${beda>=0?'var(--ok)':'var(--warn-fg)'}">${beda>=0?'▲':'▼'} ${Math.abs(beda)}% vs minggu lalu</span>`}</div><div class="figs"><div><b>${st}</b><span>hari berturut-turut</span></div><div><b>${nU}</b><span>kata diucap anak</span></div><div><b>${kuasai}</b><span>frasa kamu kuasai</span></div></div>`;
   const d0=myDay(hk());
   const LH=[...S.plan.langs,...Object.keys(LANG).filter(l=>!S.plan.langs.includes(l)&&+(d0.m||{})[l]>0)];
   $('adjToday').innerHTML=LH.length?LH.map(l=>`<div class="ql"><span>${tag(l)} <b style="margin-left:6px">${Math.round(+(d0.m||{})[l]||0)}</b> <span class="sub">mnt</span></span><span class="bt"><button class="lnk" data-adj="${l}|-5" aria-label="Kurangi 5 menit">−5</button><button class="lnk" data-adj="${l}|5" aria-label="Tambah 5 menit">+5</button></span></div>`).join(''):'<span class="sub">Belum ada bahasa di rencanamu.</span>';
-  let max=10;hs.forEach(h=>{max=Math.max(max,L.reduce((s,l)=>s+famMin(h,l),0))});
-  $('week').innerHTML=hs.map(h=>`<div class="day">${L.slice().reverse().map(l=>`<div class="bar" style="height:${famMin(h,l)/max*85}%;background:${LANG[l].c}"></div>`).join('')}<small>${['Min','Sen','Sel','Rab','Kam','Jum','Sab'][new Date(h+'T12:00').getDay()]}</small></div>`).join('');
+  const tl=L.reduce((a,l)=>a+tgt(l),0),BA=104;let max=Math.max(10,tl);hs.forEach(h=>{max=Math.max(max,L.reduce((s,l)=>s+famMin(h,l),0))});
+  $('week').innerHTML=hs.map((h,i)=>{const t=Math.round(L.reduce((s,l)=>s+famMin(h,l),0));return `<div class="day${i===6?' now':''}" data-wk="${h}" role="button" tabindex="0" aria-label="${h}: ${t} menit"><span class="tot">${t||''}</span><div class="stk" style="flex:none;height:${t/max*BA}px">${L.slice().reverse().map(l=>{const m=famMin(h,l);return m?`<i style="flex:${m};background:${LANG[l].c}"></i>`:''}).join('')}</div><small>${i===6?'Hari ini':['Min','Sen','Sel','Rab','Kam','Jum','Sab'][new Date(h+'T12:00').getDay()]}</small></div>`}).join('')+(tl?`<div class="tgl" style="bottom:${19+tl/max*BA}px"></div>`:'');
+  $('wkTgt').textContent=tl?`garis putus = target ${tl} mnt/hari`:'';
+  $('wkTip').textContent='Ketuk satu hari untuk rinciannya.';
   $('legend').innerHTML=L.map(l=>{const m=hs.reduce((s,h)=>s+famMin(h,l),0);return `<span><i style="background:${LANG[l].c}"></i>${LANG[l].nm}${tot?' '+Math.round(m/tot*100)+'%':''}</span>`}).join('');
   $('pgKata').innerHTML=`<div class="stats" style="margin-top:0">${L.map(l=>{const k=K[l]||{},u=Object.values(k).filter(v=>v==='ucap').length,p=Object.values(k).filter(v=>v==='paham').length;
     return `<div class="card stat" style="background:${LANG[l].bg}"><span class="sub">${LANG[l].nm}</span><div><b>${u}</b> <span class="sub">diucap · ${p+u} dipahami</span></div></div>`}).join('')}</div><div style="margin-top:10px">${liRow('vKata','kata','Buka catatan kata','Ketuk kata: belum → paham → diucap','de')}</div>`;
 }
 function renderLainnya(){
-  $('more').innerHTML=liRow('vPlan','plan','Rencana bahasa','Bahasa per kegiatan, target, usia anak, nama','en')
+  $('more').innerHTML='<div class="lst">'+liRow('vPlan','plan','Rencana bahasa','Bahasa per kegiatan, target, usia anak, nama','en')
     +liRow('vKata','kata','Kata pertama anak','99 kata dalam 11 kategori','de')
-    +liRow('vRiset','riset','Dasar riset','19 prinsip dan sumber jurnalnya','ar');
+    +liRow('vRiset','riset','Dasar riset','19 prinsip dan sumber jurnalnya','ar')+'</div>';
   $('more').innerHTML+=kartuTampilan();
   if(!(window.claude&&typeof claude.use==='function'))$('more').innerHTML+=`<div class="card" style="margin-top:4px"><b>Cadangan data</b><div class="sub" style="margin:4px 0 10px">Data hanya tersimpan di HP ini. Unduh cadangan sesekali, dan pulihkan di HP baru.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="lnk" id="bkSave">Unduh cadangan</button><label class="lnk" style="display:inline-flex;align-items:center">Pulihkan dari file<input type="file" id="bkLoad" accept="application/json,.json" style="display:none"></label></div><div class="sub" id="bkMsg" style="margin-top:8px"></div></div>`;
@@ -801,6 +822,9 @@ document.addEventListener('click',e=>{
   const q=e.target.closest('[data-ql]');if(q){const [l,m]=q.dataset.ql.split('|');tambahMenit(l,+m);renderHome();const t=$('qlMsg');if(t)t.textContent=`Tercatat +${m} menit bahasa ${LANG[l].nm}.`;return}
   const a=e.target.closest('[data-adj]');if(a){const [l,m]=a.dataset.adj.split('|');tambahMenit(l,+m);renderProgres()}
 });
+document.addEventListener('click',e=>{const d=e.target.closest('[data-wk]');if(!d)return;const h=d.dataset.wk,L=famLangs();
+  document.querySelectorAll('.day.on').forEach(x=>x.classList.remove('on'));d.classList.add('on');
+  $('wkTip').textContent=new Date(h+'T12:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})+': '+(L.map(l=>`${LANG[l].nm} ${Math.round(famMin(h,l))} mnt`).join(' · ')||'belum ada catatan');});
 document.addEventListener('change',e=>{if(e.target.id==='vlSel'){vlMem=e.target.value;ls.set('bahasaAyah.vl',vlMem);renderKegiatan()}});
 document.addEventListener('change',e=>{const id=e.target.dataset.cek;if(id){const d=myDay(hk());d.cek=Object.assign({},d.cek,{[id]:e.target.checked});saveDay(d)}});
 
