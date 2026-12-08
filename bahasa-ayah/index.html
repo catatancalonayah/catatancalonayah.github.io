@@ -105,6 +105,8 @@ input[type=search]{width:100%}
 .howto li{counter-increment:h;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .howto li:last-child{border:0}
 .howto li::before{content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:var(--en-bg);color:var(--en-fg);display:grid;place-items:center;font-weight:700}
+.ql{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ql:last-of-type{border:0}.ql .bt{display:flex;gap:6px}.ql .bt button{min-width:52px}
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabbar .in{max-width:480px;margin:0 auto;display:flex;justify-content:space-around}
@@ -124,6 +126,8 @@ input[type=search]{width:100%}
     <div class="hfoot" id="sinkron"></div>
   </div>
   <div id="warn"></div>
+  <h2>Catat cepat <button class="pr" data-p="P3">P3</button></h2>
+  <div class="card" id="quickLog"></div>
   <h2>Jangkar hari ini</h2>
   <div class="card" id="jangkar"></div>
   <h2>Lanjutkan</h2>
@@ -148,6 +152,8 @@ input[type=search]{width:100%}
   <h1 class="pt">Progres</h1>
   <p class="sub">Menit dihitung dari semua anggota keluarga yang mencatat.</p>
   <div class="tiles" id="tiles"></div>
+  <h2>Catatanmu hari ini</h2>
+  <div class="card" id="adjToday"></div>
   <h2>7 hari terakhir (menit)</h2>
   <div class="card"><div class="week" id="week"></div><div class="legend" id="legend"></div></div>
   <h2>Kata anak <button class="pr" data-p="P12">P12</button></h2>
@@ -678,6 +684,7 @@ function renderHome(){
   const aktifHari=hs.filter(h=>Object.values(S.logs).some(d=>d.tgl===h)).length;
   $('warn').innerHTML=aktifHari<3?'':L.map(l=>{const avg=hs.reduce((s,h)=>s+famMin(h,l),0)/7,t=tgt(l);
     return avg<t*.6?`<div class="card warn">${LANG[l].nm} rata-rata ${Math.round(avg)} mnt/hari minggu ini, di bawah target ${t}. Tambah satu kegiatan atau lagu dalam bahasa ini. ${prBtn('P3')}${l!==L[0]?prBtn('P8'):''}</div>`:''}).join('');
+  $('quickLog').innerHTML=S.plan.langs.length?S.plan.langs.map(l=>`<div class="ql"><span>${tag(l)}</span><span class="bt">${[5,10,15].map(m=>`<button class="lnk" data-ql="${l}|${m}" aria-label="Tambah ${m} menit ${LANG[l].nm}">+${m}</button>`).join('')}</span></div>`).join('')+'<div class="sub" id="qlMsg" style="margin-top:6px">Lupa menyalakan timer? Tambahkan menitnya di sini. Salah catat bisa dikoreksi di Progres.</div>':'<span class="sub">Atur bahasa dulu di Lainnya → Rencana bahasa.</span>';
   const c=myDay(h0).cek||{},J=S.plan.jangkar.filter(id=>S.plan.map[id]);
   $('jangkar').innerHTML=J.length?J.map(id=>{const a=ACTS.find(x=>x.id===id);return `<label class="chk"><input type="checkbox" data-cek="${id}" ${c[id]?'checked':''}>${a.nm} dalam bahasa ${LANG[S.plan.map[id]].nm}</label>`}).join(''):'<span class="sub">Belum ada. Atur di Lainnya → Rencana bahasa.</span>';
   const nLt=antrean().length,tm=TEMA[temaMinggu()];
@@ -706,7 +713,12 @@ function renderProgres(){
   const nU=L.reduce((s,l)=>s+Object.values(K[l]||{}).filter(v=>v==='ucap').length,0);
   const C=kartuSaya(),D=dek(),kuasai=D.filter(x=>C[x.id]&&C[x.id].b>=3).length;
   const tile=(b,t)=>`<div class="tile"><b>${b}</b><span class="sub">${t}</span></div>`;
-  $('tiles').innerHTML=tile(st,'hari berturut-turut')+tile(Math.round(tot),'menit minggu ini')+tile(nU,'kata diucap anak')+tile(kuasai,'frasa dikuasai ortu');
+  const lalu=[...Array(7)].map((_,i)=>hkOf(13-i)).reduce((s,h)=>s+L.reduce((a,l)=>a+famMin(h,l),0),0);
+  const beda=lalu>0?Math.round((tot-lalu)/lalu*100):null;
+  const tm=Math.round(tot)+(beda===null?'':`<span class="sub" style="font-size:13px;margin-left:6px;color:${beda>=0?'var(--ok)':'var(--warn-fg)'}">${beda>=0?'▲':'▼'} ${Math.abs(beda)}%</span>`);
+  $('tiles').innerHTML=tile(st,'hari berturut-turut')+tile(tm,'menit minggu ini'+(beda===null?'':' vs minggu lalu'))+tile(nU,'kata diucap anak')+tile(kuasai,'frasa dikuasai ortu');
+  const d0=myDay(hk());
+  $('adjToday').innerHTML=S.plan.langs.length?S.plan.langs.map(l=>`<div class="ql"><span>${tag(l)} <b style="margin-left:6px">${Math.round(+(d0.m||{})[l]||0)}</b> <span class="sub">mnt</span></span><span class="bt"><button class="lnk" data-adj="${l}|-5" aria-label="Kurangi 5 menit">−5</button><button class="lnk" data-adj="${l}|5" aria-label="Tambah 5 menit">+5</button></span></div>`).join(''):'<span class="sub">Belum ada bahasa di rencanamu.</span>';
   let max=10;hs.forEach(h=>{max=Math.max(max,L.reduce((s,l)=>s+famMin(h,l),0))});
   $('week').innerHTML=hs.map(h=>`<div class="day">${L.slice().reverse().map(l=>`<div class="bar" style="height:${famMin(h,l)/max*85}%;background:${LANG[l].c}"></div>`).join('')}<small>${['Min','Sen','Sel','Rab','Kam','Jum','Sab'][new Date(h+'T12:00').getDay()]}</small></div>`).join('');
   $('legend').innerHTML=L.map(l=>{const m=hs.reduce((s,h)=>s+famMin(h,l),0);return `<span><i style="background:${LANG[l].c}"></i>${LANG[l].nm}${tot?' '+Math.round(m/tot*100)+'%':''}</span>`}).join('');
@@ -721,6 +733,11 @@ function renderLainnya(){
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="lnk" id="bkSave">Unduh cadangan</button><label class="lnk" style="display:inline-flex;align-items:center">Pulihkan dari file<input type="file" id="bkLoad" accept="application/json,.json" style="display:none"></label></div><div class="sub" id="bkMsg" style="margin-top:8px"></div></div>`;
   $('about').innerHTML=`<b style="color:var(--ink)">Bahasa Ayah</b><br>Pendamping ortu untuk mengajak anak bicara bahasa Inggris, Jerman, atau Arab sejak bayi. ${esc($('sinkron').textContent)}<br><br>Frasa Jerman dan Arab sudah diperiksa AI, belum oleh penutur asli. Kalau ada yang terasa janggal, pakai versi yang menurutmu wajar.`;
 }
+function tambahMenit(l,delta){if(!LANG[l])return;const d=myDay(hk());d.m=Object.assign({},d.m);d.m[l]=Math.max(0,(+d.m[l]||0)+delta);saveDay(d);return d.m[l]}
+document.addEventListener('click',e=>{
+  const q=e.target.closest('[data-ql]');if(q){const [l,m]=q.dataset.ql.split('|');tambahMenit(l,+m);renderHome();const t=$('qlMsg');if(t)t.textContent=`Tercatat +${m} menit bahasa ${LANG[l].nm}.`;return}
+  const a=e.target.closest('[data-adj]');if(a){const [l,m]=a.dataset.adj.split('|');tambahMenit(l,+m);renderProgres()}
+});
 document.addEventListener('change',e=>{const id=e.target.dataset.cek;if(id){const d=myDay(hk());d.cek=Object.assign({},d.cek,{[id]:e.target.checked});saveDay(d)}});
 
 // ---- detail & sesi ----
