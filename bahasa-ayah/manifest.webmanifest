@@ -5,8 +5,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#fbf8f3",
- "theme_color": "#3a7bd5",
+ "background_color": "#fbf6ee",
+ "theme_color": "#353C84",
  "lang": "id",
  "icons": [
   {
