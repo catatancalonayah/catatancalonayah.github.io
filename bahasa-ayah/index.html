@@ -171,7 +171,7 @@ input[type=search]{width:100%}
 
 <section class="view" id="vKegiatan">
   <h1 class="pt">Kegiatan</h1>
-  <p class="sub">Pilih kegiatan yang sedang dilakukan, ucapkan frasanya ke anak, lalu catat menitnya.</p>
+  <p class="sub">Lagi ngapain sama anak? Pilih kegiatannya, ucapkan frasanya, lalu catat menitnya.</p>
   <input type="search" id="cari" placeholder="Cara bilang…? Ketik dalam bahasa Indonesia" style="margin-top:8px">
   <div id="hasil"></div>
   <div class="row" style="margin-top:12px;border:0;padding:0"><label for="vlSel" class="sub">Tampilkan frasa dalam</label><select id="vlSel"></select></div>
@@ -181,7 +181,7 @@ input[type=search]{width:100%}
 
 <section class="view" id="vBelajar">
   <h1 class="pt">Belajar</h1>
-  <p class="sub">Bahan untuk ortu: latihan singkat, kurikulum mingguan, lagu, dan cara menanggapi anak.</p>
+  <p class="sub">Bekal buat kamu dulu, baru ke anak.</p>
   <div id="belajar" style="margin-top:12px"></div>
 </section>
 
@@ -269,7 +269,7 @@ input[type=search]{width:100%}
 <section class="view" id="vCerita">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Baca bersama</h1>
-  <p class="sub">Cerita pendek untuk dibacakan sambil bertanya. Ortu bertanya, anak menjawab, ortu memuji lalu memperluas jawabannya. Cetak ceritanya jadi buku kecil supaya anak melihat kertas, bukan layar. <button class="pr" data-p="P14">P14</button></p>
+  <p class="sub">Bacakan sambil bertanya: kamu bertanya, anak menjawab, kamu memuji lalu menambah sedikit kata. Lebih baik lagi, cetak jadi buku kecil supaya anak melihat kertas, bukan layar. <button class="pr" data-p="P14">P14</button></p>
   <div id="crMode" style="margin-top:10px"></div>
   <div id="crLang" style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap"></div>
   <div id="crBody"></div>
@@ -278,7 +278,7 @@ input[type=search]{width:100%}
 <section class="view" id="vLagu">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Lagu & sajak</h1>
-  <p class="sub">Ketuk judul untuk membuka lirik. Nyanyian ortu ke anak ikut dihitung sebagai menit paparan. <button class="pr" data-p="P3">P3</button></p>
+  <p class="sub">Ketuk judul untuk melihat liriknya. Kamu yang menyanyi ke anak, dan menitnya ikut dihitung. <button class="pr" data-p="P3">P3</button></p>
   <div id="lgFil" style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0"></div>
   <div id="lgList"></div>
   <h2>Lagu tambahanmu</h2>
@@ -293,7 +293,7 @@ input[type=search]{width:100%}
 <section class="view" id="vTanggap">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Pelatih tanggapan</h1>
-  <p class="sub">Wajar kalau anak menjawab dengan bahasa Indonesia. Cara ortu menanggapinya ikut menentukan apakah bahasa target tetap dipakai. <button class="pr" data-p="P9">P9</button></p>
+  <p class="sub">Anak menjawab pakai bahasa Indonesia? Itu wajar. Cara kamu menanggapinya ikut menentukan apakah bahasa target tetap dipakai. <button class="pr" data-p="P9">P9</button></p>
   <div id="tgLang" style="display:flex;gap:6px;margin:10px 0"></div>
   <h2>Pilihan tanggapan, dari yang paling menjaga bahasa target</h2>
   <div class="card" id="tgStrat"></div>
@@ -760,11 +760,11 @@ function renderKegiatan(){const vl=vlNow();
 function renderBelajar(){
   const L=famLangs(),nLt=antrean().length,tm=TEMA[temaMinggu()],K=S.kata||{};
   const nU=L.reduce((s,l)=>s+Object.values(K[l]||{}).filter(v=>v==='ucap').length,0);
-  $('belajar').innerHTML=liRow('vLatih','latih','Latihan Ayah',(nLt?nLt+' kartu hari ini · ':'')+'kartu ulang berjarak untuk ortu','en')
+  $('belajar').innerHTML=liRow('vLatih','latih','Latihan Ayah',(nLt?nLt+' kartu hari ini · ':'')+'5 menit sehari supaya frasa hafal','en')
     +liRow('vTema','tema','Tema minggu ini',tm.nm+' · '+tm.kata.length+' kata','de')
-    +liRow('vCerita','buku','Baca bersama',CERITA.length+' cerita pendek, satu per tema mingguan','en')
+    +liRow('vCerita','buku','Baca bersama',CERITA.length+' cerita bergambar, bisa dicetak','en')
     +liRow('vLagu','lagu','Lagu & sajak',LAGU.filter(x=>L.includes(x.l)).length+' lagu tradisional','ar')
-    +liRow('vTanggap','tanggap','Pelatih tanggapan','Saat anak menjawab dengan bahasa Indonesia','en')
+    +liRow('vTanggap','tanggap','Pelatih tanggapan','Kalau anak menjawab pakai bahasa Indonesia','en')
     +liRow('vKata','kata','Kata pertama anak',nU+' kata sudah diucap','de');
 }
 function renderProgres(){
@@ -927,11 +927,18 @@ function kartuTampilan(){const w=pref('bahasaAyah.warna')||'',m=pref('bahasaAyah
 document.addEventListener('click',e=>{const w=e.target.closest('button[data-warna]');if(w){setPref('bahasaAyah.warna',w.dataset.warna);terapTema();renderLainnya();return}
   const m=e.target.closest('button[data-mode]');if(m){setPref('bahasaAyah.mode',m.dataset.mode);terapTema();renderLainnya()}});
 document.addEventListener('change',e=>{if(e.target.id==='jbTog'){setPref('bahasaAyah.jambul',e.target.checked?'1':'0');terapTema()}});
-function sapaJambul(){const L=S.plan.langs,h0=hk();if(!L.length)return 'Pilih bahasa dulu di Pengaturan, nanti aku temani tiap hari.';
-  const tot=L.reduce((a,l)=>a+myMin(h0,l),0),kurang=L.filter(l=>famMin(h0,l)<tgt(l));
-  if(!tot)return (new Date().getHours()<12?'Pagi! ':'')+'Belum ada menit hari ini. Mulai dari satu kegiatan saja, misalnya saat mandi atau main.';
-  if(!kurang.length)return `Target hari ini tercapai. Mantap! Anak dapat ${Math.round(tot)} menit darimu.`;
-  return `Sudah ${Math.round(tot)} menit hari ini. Kurang sedikit lagi untuk bahasa ${kurang.map(l=>LANG[l].nm).join(' dan ')}.`}
+function sapaJambul(){const L=S.plan.langs,h0=hk(),j=new Date().getHours();if(!L.length)return 'Pilih bahasa dulu di Pengaturan. Nanti aku temani tiap hari.';
+  const tot=Math.round(L.reduce((a,l)=>a+myMin(h0,l),0)),kurang=L.filter(l=>famMin(h0,l)<tgt(l)),tm=TEMA[temaMinggu()];
+  const W={bangun:[5,10],mandi:[6,10],susu:[6,20],main:[9,18],jalan:[7,17],kendaraan:[7,18],kerja:[8,17],tidur:[18,23]};
+  const c=myDay(h0).cek||{},blm=S.plan.jangkar.filter(id=>S.plan.map[id]&&!c[id]);
+  const kini=blm.find(id=>W[id]&&j>=W[id][0]&&j<W[id][1])||blm[0],a=kini&&ACTS.find(x=>x.id===kini);
+  const nm=a?a.nm.toLowerCase():'mandi',bh=a?LANG[S.plan.map[kini]].nm:LANG[L[0]].nm;
+  const cr=CERITA.find(x=>x.tema===tm.nm);
+  if(!tot)return (j<11?'Pagi! ':j<15?'':j<18?'Sore! ':'Malam! ')+(a?`Mulai dari ${nm} saja. Cukup 3 frasa bahasa ${bh}.`:'Belum ada menit hari ini. Mulai dari satu kegiatan saja, misalnya saat mandi.');
+  if(!kurang.length)return `Target hari ini tercapai: ${tot} menit darimu. Besok kita ulang kata tema ${tm.nm.toLowerCase()} lagi.`;
+  if(j>=18&&cr)return `Sudah ${tot} menit. Sebelum tidur, bacakan "${cr.j}". Pas dengan tema minggu ini.`;
+  if(a)return `Sudah ${tot} menit. Nanti saat ${nm}, selipkan kata tema minggu ini (${tm.kata.slice(0,3).join(', ')}) dalam bahasa ${bh}.`;
+  return `Sudah ${tot} menit hari ini. Kurang sedikit lagi untuk bahasa ${kurang.map(l=>LANG[l].nm).join(' dan ')}.`}
 
 // ---- onboarding (pertama kali buka) ----
 let mlStep=0,mlPreset=null;
