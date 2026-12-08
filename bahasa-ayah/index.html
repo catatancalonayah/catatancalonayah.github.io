@@ -95,6 +95,16 @@ input[type=search]{width:100%}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .tile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+/* onboarding */
+.step{display:flex;gap:6px;margin:6px 0 18px}.step i{flex:1;height:4px;border-radius:4px;background:var(--line)}.step i.on{background:var(--pri)}
+.ml-h{font-size:30px;line-height:1.1;margin:10px 0 8px;text-wrap:balance}
+.ml-p{font-size:16px;color:var(--mute);margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin-bottom:10px}
+.opt.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.howto{counter-reset:h;list-style:none;padding:0;margin:0}
+.howto li{counter-increment:h;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.howto li:last-child{border:0}
+.howto li::before{content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:var(--en-bg);color:var(--en-fg);display:grid;place-items:center;font-weight:700}
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabbar .in{max-width:480px;margin:0 auto;display:flex;justify-content:space-around}
@@ -151,6 +161,10 @@ input[type=search]{width:100%}
   <div class="card sub" id="about"></div>
 </section>
 
+<section class="view" id="vMulai">
+  <div id="mlBody"></div>
+</section>
+
 <section class="view" id="vDetail">
   <button class="back" data-back>‹ Kembali</button>
   <h1 id="dJudul"></h1>
@@ -202,6 +216,14 @@ input[type=search]{width:100%}
   <h2>Lagu</h2>
   <div id="tmLagu"></div>
   <p class="sub">Urutan dan pengelompokan tema adalah praktik umum, bukan hasil riset. Dasarnya: ulangi sedikit kata yang sama di banyak kegiatan selama seminggu. <button class="pr" data-p="P13">P13</button></p>
+</section>
+
+<section class="view" id="vCerita">
+  <button class="back" data-back>‹ Kembali</button>
+  <h1>Baca bersama</h1>
+  <p class="sub">Cerita pendek untuk dibacakan sambil bertanya. Ortu bertanya, anak menjawab, ortu memuji lalu memperluas jawabannya. Tidak ada gambar: tunjuk benda di sekitar atau di buku bergambar anak. <button class="pr" data-p="P14">P14</button></p>
+  <div id="crLang" style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap"></div>
+  <div id="crBody"></div>
 </section>
 
 <section class="view" id="vLagu">
@@ -501,6 +523,9 @@ const TANGGAP=[
 ];
 const PURA={en:['Hmm? Can you say it in English?','hmm? ken yu sei it in ing-glisy'],de:['Hmm? Wie sagt man das auf Deutsch?','hmm? vii zakt man das auf doitsy'],ar:['همم؟ كيف نقول ذلك بالعربية؟',"hmm? kaifa naquulu dzaalika bil-'arabiyyah?"]};
 
+// Cerita Baca Bersama (cerita asli, membaca dialogis P14). Data JSON agar aman dari tanda petik.
+const CERITA=[{"j": "Bebek Kecil Mencari Ibu", "tema": "Hewan", "p": [{"id": "Ini Bebek Kecil. Dia tinggal di dekat kolam.", "en": ["This is Little Duck. He lives near the pond.", "dis iz li-tel dak. hii livz niir de pond"], "de": ["Das ist Entchen. Es wohnt am Teich.", "das ist ent-khen. es voont am taikh"], "ar": ["هذه بطة صغيرة. تعيش قرب البركة.", "haadzihi baththatun shoghiirah. ta'iisyu qurbal birkah"], "q": {"k": "W", "id": "Bebeknya di mana?", "en": ["Where is the duck?", "weer iz de dak"], "de": ["Wo ist die Ente?", "vo ist di en-te"], "ar": ["أين البطة؟", "ainal baththah?"]}}, {"id": "Bebek Kecil mencari ibunya. “Ibu, Ibu di mana?”", "en": ["Little Duck looks for his mommy. “Mommy, where are you?”", "li-tel dak luks for hiz mo-mi. mo-mi, weer ar yu"], "de": ["Entchen sucht seine Mama. „Mama, wo bist du?“", "ent-khen zukht zai-ne ma-ma. ma-ma, vo bist du"], "ar": ["البطة الصغيرة تبحث عن أمها: «يا ماما، أين أنتِ؟»", "al-baththatush-shoghiirah tabhatsu 'an ummihaa: yaa maamaa, aina anti?"], "q": {"k": "C", "id": "Ucapkan awal kalimat, biarkan anak melengkapi.", "en": ["Mommy, where are …?", "mo-mi, weer ar …"], "de": ["Mama, wo bist …?", "ma-ma, vo bist …"], "ar": ["يا ماما، أين …؟", "yaa maamaa, aina …?"]}}, {"id": "Dia bertemu Kucing. “Kamu lihat ibuku?” “Tidak,” kata Kucing.", "en": ["He meets Cat. “Did you see my mommy?” “No,” says Cat.", "hii miits ket. did yu sii mai mo-mi? nou, sez ket"], "de": ["Es trifft die Katze. „Hast du meine Mama gesehen?“ „Nein“, sagt die Katze.", "es trift di kat-se. hast du mai-ne ma-ma ge-zee-en? nain, zakt di kat-se"], "ar": ["تقابل القطة: «هل رأيتِ أمي؟» قالت القطة: «لا».", "tuqoobilul qiththah: hal ra'aiti ummii? qoolatil qiththah: laa"], "q": {"k": "W", "id": "Bebek bertemu siapa?", "en": ["Who does Little Duck meet?", "huu daz li-tel dak miit"], "de": ["Wen trifft Entchen?", "veen trift ent-khen"], "ar": ["من قابلت البطة؟", "man qoobalatil baththah?"]}}, {"id": "Dia bertemu Ayam. “Petok! Tidak,” kata Ayam.", "en": ["He meets Hen. “Cluck! No,” says Hen.", "hii miits hen. klak! nou, sez hen"], "de": ["Es trifft das Huhn. „Gack! Nein“, sagt das Huhn.", "es trift das huun. gak! nain, zakt das huun"], "ar": ["تقابل الدجاجة. قالت الدجاجة: «كاك! لا».", "tuqoobilud-dajaajah. qoolatid-dajaajah: kaak! laa"], "q": {"k": "O", "id": "Menurutmu Bebek Kecil merasa apa?", "en": ["How do you think Little Duck feels?", "hau du yu thingk li-tel dak fiilz"], "de": ["Wie fühlt sich Entchen wohl?", "vii fült zikh ent-khen vool"], "ar": ["كيف تشعر البطة برأيك؟", "kaifa tasy'urul baththatu bira'yik?"]}}, {"id": "Lalu… “Kwek kwek!” Itu Ibu Bebek! Bebek Kecil senang sekali.", "en": ["Then… “Quack quack!” It's Mommy Duck! Little Duck is so happy.", "den… kwek kwek! its mo-mi dak! li-tel dak iz sou he-pi"], "de": ["Dann… „Quak, quak!“ Das ist Mama Ente! Entchen ist so froh.", "dan… kvak, kvak! das ist ma-ma en-te! ent-khen ist zo fro"], "ar": ["ثم… «كواك كواك!» هذه ماما البطة! البطة الصغيرة سعيدة جدًا.", "tsumma… kwaak kwaak! haadzihi maamal baththah! al-baththatush-shoghiirah sa'iidatun jiddan"], "q": {"k": "D", "id": "Hubungkan dengan pengalaman anak.", "en": ["Did you ever look for Daddy or Mama?", "did yu e-ver luk for de-di or ma-ma"], "de": ["Hast du schon mal Papa oder Mama gesucht?", "hast du syon mal pa-pa o-da ma-ma ge-zukht"], "ar": ["هل بحثت مرة عن بابا أو ماما؟", "hal bahatsta marrotan 'an baabaa au maamaa?"]}}]}, {"j": "Hujan Turun", "tema": "Alam & cuaca", "p": [{"id": "Langit jadi gelap. Ada awan besar.", "en": ["The sky gets dark. There is a big cloud.", "de skai gets dark. deer iz e big klaud"], "de": ["Der Himmel wird dunkel. Da ist eine große Wolke.", "der hi-mel virt dung-kel. da ist ai-ne gro-se vol-ke"], "ar": ["السماء أصبحت مظلمة. هناك غيمة كبيرة.", "as-samaa'u ashbahat muzhlimah. hunaaka ghoimatun kabiirah"], "q": {"k": "W", "id": "Langitnya warna apa?", "en": ["What color is the sky?", "wot ka-ler iz de skai"], "de": ["Welche Farbe hat der Himmel?", "vel-khe far-be hat der hi-mel"], "ar": ["ما لون السماء؟", "maa launus-samaa'?"]}}, {"id": "Tik, tik, tik. Hujan turun!", "en": ["Pitter, patter. The rain is falling!", "pi-ter, pe-ter. de rein iz fo-ling"], "de": ["Plitsch, platsch. Es regnet!", "plitsy, platsy. es reek-net"], "ar": ["طق، طق، طق. المطر ينزل!", "thoq, thoq, thoq. al-matharu yanzil!"], "q": {"k": "C", "id": "Ucapkan awal kalimat, biarkan anak melengkapi.", "en": ["The rain is …", "de rein iz …"], "de": ["Plitsch, …", "plitsy, …"], "ar": ["المطر …", "al-matharu …"]}}, {"id": "Ayah membuka payung besar. Kita berdiri berdua di bawahnya.", "en": ["Daddy opens a big umbrella. We stand under it together.", "de-di ou-penz e big am-bre-la. wi stend an-der it tu-ge-der"], "de": ["Papa macht einen großen Schirm auf. Wir stehen zusammen darunter.", "pa-pa makht ai-nen gro-sen syirm auf. vir syte-en tsu-za-men da-run-ta"], "ar": ["بابا يفتح مظلة كبيرة. نقف تحتها معًا.", "baabaa yaftahu mizhollatan kabiirah. naqifu tahtahaa ma'an"], "q": {"k": "W", "id": "Ayah membuka apa?", "en": ["What does Daddy open?", "wot daz de-di ou-pen"], "de": ["Was macht Papa auf?", "vas makht pa-pa auf"], "ar": ["ماذا يفتح بابا؟", "maadzaa yaftahu baabaa?"]}}, {"id": "Ada genangan air. Byur! Sepatu kita basah.", "en": ["There is a puddle. Splash! Our shoes are wet.", "deer iz e pa-del. splesy! aur syuuz ar wet"], "de": ["Da ist eine Pfütze. Platsch! Unsere Schuhe sind nass.", "da ist ai-ne pfüt-se. platsy! un-ze-re syu-e zint nas"], "ar": ["هناك بركة ماء. طش! حذاؤنا مبلل.", "hunaaka birkatu maa'. thosy! hidzaa'unaa muballal"], "q": {"k": "O", "id": "Kalau sepatunya basah, kita harus apa?", "en": ["What should we do with wet shoes?", "wot syud wi du with wet syuuz"], "de": ["Was machen wir mit nassen Schuhen?", "vas ma-khen vir mit na-sen syu-en"], "ar": ["ماذا نفعل بالحذاء المبلل؟", "maadzaa naf'alu bil-hidzaa'il muballal?"]}}, {"id": "Hujan berhenti. Lihat, ada pelangi!", "en": ["The rain stops. Look, a rainbow!", "de rein stops. luk, e rein-bou"], "de": ["Der Regen hört auf. Schau, ein Regenbogen!", "der ree-gen hört auf. syau, ain ree-gen-bo-gen"], "ar": ["توقف المطر. انظر، قوس قزح!", "tawaqqofal mathor. unzhur, qausu quzah!"], "q": {"k": "R", "id": "Ajak anak mengingat isi cerita.", "en": ["What happened when it rained?", "wot he-pend wen it reind"], "de": ["Was ist passiert, als es geregnet hat?", "vas ist pa-siirt, als es ge-reek-net hat"], "ar": ["ماذا حدث عندما نزل المطر؟", "maadzaa hadatsa 'indamaa nazalal mathor?"]}}]}, {"j": "Mobil Merah Ayah", "tema": "Kendaraan", "p": [{"id": "Ayah punya mobil merah. Brrm, brrm!", "en": ["Daddy has a red car. Vroom, vroom!", "de-di hez e red kar. vruum, vruum"], "de": ["Papa hat ein rotes Auto. Brumm, brumm!", "pa-pa hat ain ro-tes au-to. brum, brum"], "ar": ["عند بابا سيارة حمراء. بررم، بررم!", "'inda baabaa sayyaaratun hamroo'. brrm, brrm!"], "q": {"k": "W", "id": "Mobil Ayah warna apa?", "en": ["What color is Daddy's car?", "wot ka-ler iz de-diz kar"], "de": ["Welche Farbe hat Papas Auto?", "vel-khe far-be hat pa-pas au-to"], "ar": ["ما لون سيارة بابا؟", "maa launu sayyaarati baabaa?"]}}, {"id": "Kita pergi ke pasar. Kita lihat bus kuning.", "en": ["We drive to the market. We see a yellow bus.", "wi draiv tu de mar-ket. wi sii e ye-lou bas"], "de": ["Wir fahren zum Markt. Wir sehen einen gelben Bus.", "vir fa-ren tsum markt. vir zee-en ai-nen gel-ben bus"], "ar": ["نذهب إلى السوق. نرى حافلة صفراء.", "nadzhabu ilas-suuq. naraa haafilatan shofroo'"], "q": {"k": "C", "id": "Ucapkan awal kalimat, biarkan anak melengkapi.", "en": ["We see a yellow …", "wi sii e ye-lou …"], "de": ["Wir sehen einen gelben …", "vir zee-en ai-nen gel-ben …"], "ar": ["نرى حافلة …", "naraa haafilatan …"]}}, {"id": "Lampu merah. Mobil berhenti. Kita tunggu.", "en": ["Red light. The car stops. We wait.", "red lait. de kar stops. wi weit"], "de": ["Rote Ampel. Das Auto hält. Wir warten.", "ro-te am-pel. das au-to helt. vir var-ten"], "ar": ["الإشارة حمراء. السيارة تقف. ننتظر.", "al-isyaaratu hamroo'. as-sayyaaratu taqif. nantazhir"], "q": {"k": "W", "id": "Kenapa mobilnya berhenti?", "en": ["Why does the car stop?", "wai daz de kar stop"], "de": ["Warum hält das Auto?", "va-rum helt das au-to"], "ar": ["لماذا تقف السيارة؟", "limaadzaa taqifus-sayyaarah?"]}}, {"id": "Lampu hijau. Jalan lagi! Kita sampai di pasar.", "en": ["Green light. Go! We are at the market.", "griin lait. gou! wi ar et de mar-ket"], "de": ["Grüne Ampel. Los! Wir sind am Markt.", "grü-ne am-pel. los! vir zint am markt"], "ar": ["الإشارة خضراء. هيا! وصلنا إلى السوق.", "al-isyaaratu khodhroo'. hayyaa! washolnaa ilas-suuq"], "q": {"k": "O", "id": "Di pasar kita mau beli apa?", "en": ["What should we buy at the market?", "wot syud wi bai et de mar-ket"], "de": ["Was kaufen wir auf dem Markt?", "vas kau-fen vir auf dem markt"], "ar": ["ماذا نشتري من السوق؟", "maadzaa nasytarii minas-suuq?"]}}, {"id": "Kita beli pisang dan apel. Lalu pulang naik mobil merah.", "en": ["We buy bananas and apples. Then we drive home in the red car.", "wi bai be-ne-naz end e-pelz. den wi draiv houm in de red kar"], "de": ["Wir kaufen Bananen und Äpfel. Dann fahren wir mit dem roten Auto nach Hause.", "vir kau-fen ba-na-nen unt ep-fel. dan fa-ren vir mit dem ro-ten au-to nakh hau-ze"], "ar": ["نشتري موزًا وتفاحًا. ثم نرجع إلى البيت بالسيارة الحمراء.", "nasytarii mauzan wa tuffaahan. tsumma narji'u ilal baiti bis-sayyaaratil hamroo'"], "q": {"k": "D", "id": "Hubungkan dengan pengalaman anak.", "en": ["Have you been to a market? What did you see?", "hev yu biin tu e mar-ket? wot did yu sii"], "de": ["Warst du schon mal auf dem Markt? Was hast du gesehen?", "varst du syon mal auf dem markt? vas hast du ge-zee-en"], "ar": ["هل ذهبت إلى السوق؟ ماذا رأيت هناك؟", "hal dzahabta ilas-suuq? maadzaa ra'aita hunaak?"]}}]}, {"j": "Bintang Kecil Belum Mau Tidur", "tema": "Malam & tidur", "p": [{"id": "Malam tiba. Bintang Kecil belum mau tidur.", "en": ["It is night. Little Star doesn't want to sleep.", "it iz nait. li-tel star da-zent wont tu sliip"], "de": ["Es ist Nacht. Der kleine Stern will nicht schlafen.", "es ist nakht. der klai-ne sytern vil nikht syla-fen"], "ar": ["جاء الليل. النجمة الصغيرة لا تريد أن تنام.", "jaa'al lail. an-najmatush-shoghiirah laa turiidu an tanaam"], "q": {"k": "W", "id": "Siapa yang belum mau tidur?", "en": ["Who doesn't want to sleep?", "huu da-zent wont tu sliip"], "de": ["Wer will nicht schlafen?", "veer vil nikht syla-fen"], "ar": ["من لا يريد أن ينام؟", "man laa yuriidu an yanaam?"]}}, {"id": "Bulan berkata, “Tutup matamu, Bintang Kecil.”", "en": ["Moon says, “Close your eyes, Little Star.”", "muun sez, klouz yor aiz, li-tel star"], "de": ["Der Mond sagt: „Mach die Augen zu, kleiner Stern.“", "der mont zakt: makh di au-gen tsu, klai-na sytern"], "ar": ["قال القمر: «أغمضي عينيكِ أيتها النجمة الصغيرة».", "qoolal qamar: aghmidhii 'ainaiki ayyatuhan-najmatush-shoghiirah"], "q": {"k": "C", "id": "Ucapkan awal kalimat, biarkan anak melengkapi.", "en": ["Close your …", "klouz yor …"], "de": ["Mach die Augen …", "makh di au-gen …"], "ar": ["أغمضي …", "aghmidhii …"]}}, {"id": "Angin bernyanyi pelan. Wuuush, wuuush.", "en": ["The wind sings softly. Whoosh, whoosh.", "de wind singz soft-li. wuusy, wuusy"], "de": ["Der Wind singt leise. Huiii, huiii.", "der vint zingt lai-ze. hui, hui"], "ar": ["الريح تغني بهدوء. ووش، ووش.", "ar-riihu tughannii bihuduu'. wuusy, wuusy"], "q": {"k": "O", "id": "Menurutmu kenapa Bintang Kecil belum mengantuk?", "en": ["Why do you think Little Star isn't sleepy?", "wai du yu thingk li-tel star iz-ent slii-pi"], "de": ["Warum ist der kleine Stern wohl nicht müde?", "va-rum ist der klai-ne sytern vool nikht mü-de"], "ar": ["لماذا برأيك النجمة الصغيرة ليست نعسانة؟", "limaadzaa bira'yikan-najmatush-shoghiiratu laisat na'saanah?"]}}, {"id": "Bintang Kecil menguap. Haaa… matanya mulai berat.", "en": ["Little Star yawns. Aaah… her eyes feel heavy.", "li-tel star yoonz. aaa… her aiz fiil he-vi"], "de": ["Der kleine Stern gähnt. Aaah… die Augen werden schwer.", "der klai-ne sytern geent. aaa… di au-gen veer-den syveer"], "ar": ["النجمة الصغيرة تتثاءب. آآه… عيناها ثقيلتان.", "an-najmatush-shoghiiratu tatatsaa'ab. aaah… 'ainaahaa tsaqiilataan"], "q": {"k": "R", "id": "Ajak anak mengingat isi cerita.", "en": ["Who helped Little Star?", "huu helpt li-tel star"], "de": ["Wer hat dem kleinen Stern geholfen?", "veer hat dem klai-nen sytern ge-hol-fen"], "ar": ["من ساعد النجمة الصغيرة؟", "man saa'adan-najmatash-shoghiirah?"]}}, {"id": "Selamat tidur, Bintang Kecil. Selamat tidur juga untukmu.", "en": ["Good night, Little Star. Good night to you too.", "gud nait, li-tel star. gud nait tu yu tuu"], "de": ["Gute Nacht, kleiner Stern. Gute Nacht, du auch.", "gu-te nakht, klai-na sytern. gu-te nakht, du aukh"], "ar": ["تصبحين على خير أيتها النجمة الصغيرة. وتصبح على خير أنت أيضًا.", "tushbihiina 'alaa khoir ayyatuhan-najmatush-shoghiirah. wa tushbihu 'alaa khoir anta aidhon"], "q": {"k": "D", "id": "Hubungkan dengan pengalaman anak.", "en": ["What do you do before you sleep?", "wot du yu du bi-for yu sliip"], "de": ["Was machst du, bevor du schläfst?", "vas makhst du, be-for du syleefst"], "ar": ["ماذا تفعل قبل أن تنام؟", "maadzaa taf'alu qobla an tanaam?"]}}]}];
+const CROWD={C:'Melengkapi',R:'Mengingat',O:'Pertanyaan terbuka',W:'Tanya apa/siapa/kenapa',D:'Hubungkan dengan pengalaman anak'};
 // lafal ala Indonesia untuk frasa Inggris (P5). "de/dis/det" = bunyi th: ujung lidah di antara gigi.
 const LAFAL_EN={
 'Bath time!':'baath taim',"Let's take off your clothes.":'lets teik of yor klouz','The water is warm.':'de wo-ter iz worm','Splish, splash!':'splisy, splesy',"Let's wash your hair.":'lets wosy yor heer','… your face':'yor feis','… your tummy':'yor ta-mi','… your arms, your legs':'yor arms, yor legs','… your hands, your feet':'yor hens, yor fiit','All done!':'ol dan','Into the towel!':'in-tu de tau-el',"Let's dry you off.":'lets drai yu of',
@@ -533,6 +558,7 @@ lagu:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18"
 tanggap:'<svg viewBox="0 0 24 24"><path d="M3 4h12v9H7l-4 3zM9 16h8l4 3V8h-3"/></svg>',
 kata:'<svg viewBox="0 0 24 24"><path d="M3 19l4-13 4 13M4.5 15h5M14 6h3.5a3 3 0 0 1 0 6H14zm0 6h4a3.5 3.5 0 0 1 0 7h-4z"/></svg>',
 plan:'<svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+buku:'<svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></svg>',
 riset:'<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10"/></svg>'
 };
 const liRow=(v,ic,t,sub,c)=>`<button class="li" data-go="${v}"><span class="ic" style="background:${LANG[c].bg};color:${LANG[c].fg}">${ICON[ic]}</span><span class="tx"><b>${t}</b><span class="sub">${sub}</span></span><span class="chev">›</span></button>`;
@@ -598,13 +624,13 @@ function show(v,p){
   curView=v;if(TABS.includes(v))lastTab=v;
   document.querySelectorAll('.view').forEach(x=>{const on=x.id===v;x.style.display=on?'block':'none';x.classList.toggle('in',on)});
   $('sesi').style.display=v==='vDetail'?'block':'none';
-  $('tabbar').style.display=v==='vDetail'?'none':'block';
+  $('tabbar').style.display=(v==='vDetail'||v==='vMulai')?'none':'block';
   const t=TABS.includes(v)?v:lastTab;
   document.querySelectorAll('[data-tab]').forEach(x=>{const on=x.dataset.tab===t;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
   renderView(v,p);
   if(!p)scrollTo(0,0);
 }
-function renderView(v,p){const f={vHome:renderHome,vKegiatan:renderKegiatan,vBelajar:renderBelajar,vProgres:renderProgres,vLainnya:renderLainnya,vPlan:renderPlan,vKata:renderKata,vTanggap:renderTanggap,vLatih:mulaiLatih,vTema:renderTema,vLagu:renderLagu}[v];if(f)f();if(v==='vRiset')renderRiset(p)}
+function renderView(v,p){const f={vHome:renderHome,vKegiatan:renderKegiatan,vBelajar:renderBelajar,vProgres:renderProgres,vLainnya:renderLainnya,vPlan:renderPlan,vKata:renderKata,vTanggap:renderTanggap,vLatih:mulaiLatih,vTema:renderTema,vLagu:renderLagu,vMulai:renderMulai,vCerita:renderCerita}[v];if(f)f();if(v==='vRiset')renderRiset(p)}
 const refreshTab=()=>{if(curView&&TABS.includes(curView))renderView(curView)};
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(stk.length>1&&stk[stk.length-2]===v)stk.pop();show(v,pendP);pendP=null});
 document.addEventListener('click',e=>{
@@ -666,6 +692,7 @@ function renderBelajar(){
   const nU=L.reduce((s,l)=>s+Object.values(K[l]||{}).filter(v=>v==='ucap').length,0);
   $('belajar').innerHTML=liRow('vLatih','latih','Latihan Ayah',(nLt?nLt+' kartu hari ini · ':'')+'kartu ulang berjarak untuk ortu','en')
     +liRow('vTema','tema','Tema minggu ini',tm.nm+' · '+tm.kata.length+' kata','de')
+    +liRow('vCerita','buku','Baca bersama',CERITA.length+' cerita pendek dengan pertanyaan untuk anak','en')
     +liRow('vLagu','lagu','Lagu & sajak',LAGU.filter(x=>L.includes(x.l)).length+' lagu tradisional','ar')
     +liRow('vTanggap','tanggap','Pelatih tanggapan','Saat anak menjawab dengan bahasa Indonesia','en')
     +liRow('vKata','kata','Kata pertama anak',nU+' kata sudah diucap','de');
@@ -688,6 +715,8 @@ function renderLainnya(){
   $('more').innerHTML=liRow('vPlan','plan','Rencana bahasa','Bahasa per kegiatan, target, usia anak, nama','en')
     +liRow('vKata','kata','Kata pertama anak','99 kata dalam 11 kategori','de')
     +liRow('vRiset','riset','Dasar riset','19 prinsip dan sumber jurnalnya','ar');
+  if(!(window.claude&&typeof claude.use==='function'))$('more').innerHTML+=`<div class="card" style="margin-top:4px"><b>Cadangan data</b><div class="sub" style="margin:4px 0 10px">Data hanya tersimpan di HP ini. Unduh cadangan sesekali, dan pulihkan di HP baru.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="lnk" id="bkSave">Unduh cadangan</button><label class="lnk" style="display:inline-flex;align-items:center">Pulihkan dari file<input type="file" id="bkLoad" accept="application/json,.json" style="display:none"></label></div><div class="sub" id="bkMsg" style="margin-top:8px"></div></div>`;
   $('about').innerHTML=`<b style="color:var(--ink)">Bahasa Ayah</b><br>Pendamping ortu untuk mengajak anak bicara bahasa Inggris, Jerman, atau Arab sejak bayi. ${esc($('sinkron').textContent)}<br><br>Frasa Jerman dan Arab sudah diperiksa AI, belum oleh penutur asli. Kalau ada yang terasa janggal, pakai versi yang menurutmu wajar.`;
 }
 document.addEventListener('change',e=>{const id=e.target.dataset.cek;if(id){const d=myDay(hk());d.cek=Object.assign({},d.cek,{[id]:e.target.checked});saveDay(d)}});
@@ -770,6 +799,89 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b
 // ---- lagu ----
 const kartuLagu=s=>`<div class="card" style="margin-bottom:10px"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b>${s.j}</b>${tag(s.l)}</div><p class="sub">${s.a}</p>${s.b.map(r=>baris([r[0],r[1],''],s.l)).join('')}</div>`;
 function renderLagu(){const L=famLangs();$('lgList').innerHTML=LAGU.filter(s=>L.includes(s.l)).map(kartuLagu).join('')}
+
+
+// ---- onboarding (pertama kali buka) ----
+let mlStep=0,mlPreset=null;
+function setNama(v){nama=(v||'').trim().slice(0,20)||'Ayah';ls.set('bahasaAyah.nama',nama);const k=slug(nama);if(k!==me){me=k;if(S.plans[me])S.plan=bersihPlan(S.plans[me])}savePlan()}
+function renderMulai(){
+  const st=`<div class="step">${[0,1,2,3].map(i=>`<i class="${i<=mlStep?'on':''}"></i>`).join('')}</div>`;
+  let h='';
+  if(mlStep===0)h=`<h1 class="ml-h">Ajak anak bicara bahasa asing, walau kamu belum fasih.</h1>
+    <p class="ml-p">Bahasa Ayah memberi frasa siap ucap untuk kegiatan sehari-hari: mandi, makan, main, tidur. Kamu yang bicara ke anak; app hanya contekan dan pencatat.</p>
+    <div class="card" style="margin-bottom:14px"><b>Kenapa bukan video untuk anak?</b><div class="sub" style="margin-top:4px">Bayi belajar bunyi bahasa dari orang yang bicara langsung, bukan dari layar. ${prBtn('P1')}</div></div>
+    <button class="btn" style="background:var(--pri);width:100%" data-ml="1">Mulai</button>`;
+  if(mlStep===1)h=`<h1 class="ml-h">Kenalan dulu</h1><p class="ml-p">Nama dipakai untuk membedakan catatan tiap orang di keluarga. Tanggal lahir anak menentukan frasa yang cocok dengan usianya.</p>
+    <div class="card"><div class="row"><label for="mlNama">Panggilan kamu</label><input id="mlNama" maxlength="20" style="width:150px" value="${esc(nama)}"></div>
+    <div class="row"><label for="mlLahir">Tanggal lahir anak</label><input type="date" id="mlLahir" value="${esc(S.setelan.lahir||'')}"></div></div>
+    <p class="sub">Belum lahir? Kosongkan saja; app memakai frasa untuk bayi baru lahir.</p>
+    <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="2">Lanjut</button>`;
+  if(mlStep===2)h=`<h1 class="ml-h">Bahasa apa yang mau dibiasakan?</h1><p class="ml-p">Mulai dari satu pilihan. Pembagiannya bisa diubah kapan saja di Lainnya → Rencana bahasa. ${prBtn('P4')}</p>
+    ${[['en','Inggris saja','Semua kegiatan dalam bahasa Inggris. Paling mudah untuk mulai.'],['de','Inggris + Jerman','Jerman saat mandi, popok, dan tidur. Inggris di kegiatan lain.'],['ar','Inggris + Arab','Arab saat bangun, makan, tidur, dan frasa umum. Inggris di kegiatan lain.']].map(o=>`<button class="card opt ${mlPreset===o[0]?'on':''}" data-mlp="${o[0]}"><b>${o[1]}</b><div class="sub">${o[2]}</div></button>`).join('')}
+    <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="3" ${mlPreset?'':'disabled'}>Lanjut</button>`;
+  if(mlStep===3)h=`<h1 class="ml-h">Cara pakai setiap hari</h1>
+    <ol class="howto card"><li><span>Saat mandi, makan, atau main, buka <b>Kegiatan</b>, pilih kegiatannya, lalu tekan <b>Mulai sesi</b>.</span></li>
+    <li><span>Ucapkan frasanya langsung ke anak sambil menatapnya. Tekan ▶ kalau ingin mendengar contoh lafalnya dulu.</span></li>
+    <li><span>Selesai, tekan <b>Selesai & catat</b>. Menitnya masuk ke Beranda dan Progres. ${prBtn('P3')}</span></li>
+    <li><span>Luangkan 5 menit untuk <b>Latihan Ayah</b> supaya frasa makin hafal. ${prBtn('P16')}</span></li></ol>
+    <div class="card" style="margin-top:12px"><b>Pasang di layar HP</b><div class="sub" style="margin-top:4px">Android (Chrome): menu ⋮ → Tambahkan ke layar utama. iPhone (Safari): tombol Bagikan → Tambah ke Layar Utama. Setelah itu app bisa dibuka tanpa internet.</div></div>
+    <button class="btn" style="background:var(--pri);width:100%;margin-top:14px" data-ml="done">Masuk ke Beranda</button>`;
+  $('mlBody').innerHTML=st+h;
+}
+document.addEventListener('click',e=>{
+  const pr=e.target.closest('[data-mlp]');if(pr){mlPreset=pr.dataset.mlp;renderMulai();return}
+  const b=e.target.closest('[data-ml]');if(!b)return;const v=b.dataset.ml;
+  if(mlStep===1){setNama($('mlNama').value);const lh=$('mlLahir').value;S.setelan=Object.assign({},S.setelan,{lahir:lh});saveSetelan()}
+  if(mlStep===2&&mlPreset)pakaiPreset(mlPreset);
+  if(v==='done'){ls.set('bahasaAyah.onb','1');go('vHome');return}
+  mlStep=+v;renderMulai();scrollTo(0,0);
+});
+
+// ---- cadangan & pemulihan (untuk versi tanpa sinkron) ----
+function unduhCadangan(){
+  const blob=new Blob([JSON.stringify({app:'bahasa-ayah',versi:2,dibuat:new Date().toISOString(),nama,data:S},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bahasa-ayah-'+hk()+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function pulihkan(teks){
+  const x=JSON.parse(teks);if(!x||x.app!=='bahasa-ayah'||!x.data||typeof x.data!=='object')throw new Error('bukan file cadangan Bahasa Ayah');
+  const d=x.data,logs={},kata={},latih={},tgt={};
+  Object.entries(d.logs||{}).forEach(([k,v])=>{if(v&&typeof v.tgl==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.tgl)&&v.m&&typeof v.m==='object'){const m={};Object.keys(LANG).forEach(l=>{if(+v.m[l]>0)m[l]=+v.m[l]});const c={};Object.keys(v.cek||{}).forEach(a=>{if(ACT_IDS.includes(a))c[a]=!!v.cek[a]});const w=slug(String(v.who||'ayah'));logs[v.tgl+'_'+w]={tgl:v.tgl,who:w,m,cek:c}}});
+  Object.keys(LANG).forEach(l=>{const src=(d.kata||{})[l];if(src&&typeof src==='object'){kata[l]={};KATA.forEach(w=>{const v=src[w[0]];if(v==='paham'||v==='ucap')kata[l][w[0]]=v})}});
+  Object.entries(d.latih||{}).forEach(([who,cards])=>{if(cards&&typeof cards==='object'){const C={};Object.entries(cards).forEach(([id,v])=>{if(v&&Number.isInteger(v.b)&&v.b>=0&&v.b<6&&typeof v.n==='string'&&typeof v.d==='string')C[id]={b:v.b,n:v.n,d:v.d}});latih[slug(who)]=C}});
+  Object.keys(LANG).forEach(l=>{const t=+((d.setelan||{}).target||{})[l];if(t>0)tgt[l]=Math.min(600,Math.max(5,t))});
+  if(typeof x.nama==='string'&&x.nama.trim()){nama=x.nama.trim().slice(0,20);ls.set('bahasaAyah.nama',nama);me=slug(nama)}
+  S.plan=bersihPlan(d.plan);S.plans={};S.plans[me]=S.plan;S.logs=logs;S.kata=kata;S.latih=latih;
+  S.setelan={target:Object.keys(tgt).length?tgt:S.setelan.target,lahir:typeof (d.setelan||{}).lahir==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.setelan.lahir)?d.setelan.lahir:''};
+  simpanLokal();ls.set('bahasaAyah.onb','1');
+}
+document.addEventListener('click',e=>{if(e.target.closest('#bkSave'))unduhCadangan()});
+document.addEventListener('change',e=>{if(e.target.id!=='bkLoad'||!e.target.files[0])return;
+  e.target.files[0].text().then(t=>{pulihkan(t);refreshTab();const m=$('bkMsg');if(m)m.textContent='Data berhasil dipulihkan.'}).catch(err=>{$('bkMsg').textContent='Gagal: '+(err&&err.message||'file tidak bisa dibaca')+'.'});e.target.value=''});
+
+
+// ---- baca bersama ----
+let crIdx=null,crPg=0,crL=null;
+function renderCerita(){
+  const L=famLangs();if(!L.includes(crL))crL=L[0]||'en';
+  $('crLang').innerHTML=L.map(x=>`<button class="lnk" data-crl="${x}" style="${x===crL?`background:${LANG[x].c};color:#fff;border-color:transparent`:''}">${LANG[x].nm}</button>`).join('');
+  if(crIdx===null){
+    $('crBody').innerHTML=CERITA.map((c,i)=>`<button class="li" data-cr="${i}"><span class="ic" style="background:${LANG[crL].bg};color:${LANG[crL].fg}">${ICON.buku}</span><span class="tx"><b>${c.j}</b><span class="sub">5 halaman · tema ${c.tema}</span></span><span class="chev">›</span></button>`).join('');
+    return;
+  }
+  const c=CERITA[crIdx],p=c.p[crPg],t=p[crL],q=p.q,qt=q[crL];
+  $('crBody').innerHTML=`<div class="top" style="align-items:center"><b>${c.j}</b><span class="sub">Halaman ${crPg+1} dari ${c.p.length}</span></div>
+    <div class="card" style="margin-top:10px">${baris([t[0],t[1],p.id],crL)}</div>
+    <div class="card" style="margin-top:10px;background:${LANG[crL].bg};border-color:transparent"><div class="sub" style="color:${LANG[crL].fg};font-weight:700">Tanya anak · ${CROWD[q.k]} ${prBtn('P14')}</div><div class="sub">${q.id}</div>${baris([qt[0],qt[1],'Tunggu jawabannya, puji, lalu ulangi dengan lebih lengkap.'],crL)}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="lnk" data-crp="-1" ${crPg?'':'disabled'}>‹ Sebelumnya</button>${crPg<c.p.length-1?'<button class="lnk" data-crp="1">Berikutnya ›</button>':'<button class="lnk" data-crlist>Selesai ✓</button>'}</div>
+    <button class="back" data-crlist style="margin-top:6px">Daftar cerita</button>`;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-cr]');if(a){crIdx=+a.dataset.cr;crPg=0;renderCerita();scrollTo(0,0);return}
+  const b=e.target.closest('[data-crp]');if(b&&crIdx!==null){crPg=Math.max(0,Math.min(CERITA[crIdx].p.length-1,crPg+ +b.dataset.crp));renderCerita();return}
+  if(e.target.closest('[data-crlist]')){crIdx=null;renderCerita();scrollTo(0,0);return}
+  const l=e.target.closest('[data-crl]');if(l){crL=l.dataset.crl;renderCerita()}
+});
 
 // ---- pelatih tanggapan ----
 let tgL=null;
@@ -959,7 +1071,7 @@ async function sambung(){
 }
 
 if('speechSynthesis' in window)speechSynthesis.getVoices();
-{const h=location.hash.slice(1),v0=VIEWS.has(h)&&h!=='vDetail'?h:(baru?'vPlan':'vHome');stk=[location.hash?h:v0];show(v0)}
+{const h=location.hash.slice(1),v0=(baru&&!ls.get('bahasaAyah.onb'))?'vMulai':(VIEWS.has(h)&&h!=='vDetail'&&h!=='vMulai'?h:'vHome');if(!baru)ls.set('bahasaAyah.onb','1');stk=[location.hash?h:v0];show(v0)}
 sambung();
 if(window.claude&&typeof claude.use==='function')claude.use('tts').then(t=>{TTS=t}).catch(()=>{});
 }
