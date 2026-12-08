@@ -688,6 +688,7 @@ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v===curView
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
   const tb=e.target.closest('[data-tab]');if(tb)go(tb.dataset.tab);
+  if(e.target.closest('[data-back]')&&curView==='vCerita'&&crIdx!==null){tutupCerita();return}
   if(e.target.closest('[data-back]')){const was=curView;if(stk.length>1){history.back();setTimeout(()=>{if(curView===was){stk.pop();show(lastTab)}},80)}else go(lastTab)}
   const p=e.target.closest('[data-p]');if(p)go('vRiset',p.dataset.p);
   const a=e.target.closest('[data-act]');if(a)buka(a.dataset.act,a.dataset.al);
@@ -1001,6 +1002,11 @@ function renderCerita(){
     <button class="lnk" data-crprint style="margin-top:6px">🖨 Cetak / simpan PDF</button><div class="sub" id="crPrMsg" style="margin-top:6px"></div></div>
     <button class="back" data-crlist style="margin-top:6px">Daftar cerita</button>`;
 }
+// buka cerita = satu langkah riwayat, supaya tombol Kembali (app & HP) kembali ke daftar cerita
+let crPush=false;
+function tandaCerita(){if(crPush)return;try{history.pushState({cr:1},'',location.href);crPush=true}catch(e){}}
+function tutupCerita(){if(crPush){history.back();setTimeout(()=>{if(crIdx!==null){crPush=false;crIdx=null;renderCerita();scrollTo(0,0)}},80);return}crIdx=null;renderCerita();scrollTo(0,0)}
+addEventListener('popstate',()=>{if(crPush){crPush=false;if(curView==='vCerita'&&crIdx!==null){crIdx=null;renderCerita();scrollTo(0,0)}}});
 function cetakCerita(){
   const c=CERITA[crIdx],gb=GAMBAR[c.j],l=crL,id=$('crId').checked,qq=$('crQ').checked;
   const pgs=c.p.map((p,i)=>{const t=p[l],q=p.q;return `<section class="pg">${gb?gb[i]:'<div class="kos">Gambar bersama anak di sini</div>'}
@@ -1011,10 +1017,10 @@ function cetakCerita(){
   if(window.claude&&typeof claude.use==='function')$('crPrMsg').textContent='Kalau jendela cetak tidak muncul di sini, buka versi PWA (catatancalonayah.github.io/bahasa-ayah) lalu cetak dari sana.';
 }
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-cr]');if(a){crIdx=+a.dataset.cr;crPg=0;renderCerita();scrollTo(0,0);return}
+  const a=e.target.closest('[data-cr]');if(a){crIdx=+a.dataset.cr;crPg=0;tandaCerita();renderCerita();scrollTo(0,0);return}
   const b=e.target.closest('[data-crp]');if(b&&crIdx!==null){crPg=Math.max(0,Math.min(CERITA[crIdx].p.length-1,crPg+ +b.dataset.crp));renderCerita();return}
-  const g=e.target.closest('[data-crgo]');if(g){crIdx=+g.dataset.crgo;crPg=0;go('vCerita');return}
-  if(e.target.closest('[data-crlist]')){crIdx=null;renderCerita();scrollTo(0,0);return}
+  const g=e.target.closest('[data-crgo]');if(g){crIdx=+g.dataset.crgo;crPg=0;go('vCerita');setTimeout(tandaCerita,100);return}
+  if(e.target.closest('[data-crlist]')){tutupCerita();return}
   if(e.target.closest('[data-crprint]')&&crIdx!==null){cetakCerita();return}
   const l=e.target.closest('[data-crl]');if(l){crL=l.dataset.crl;renderCerita()}
 });
