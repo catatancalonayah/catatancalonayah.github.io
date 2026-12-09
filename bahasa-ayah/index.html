@@ -791,7 +791,7 @@ document.addEventListener('click',e=>{
   const tb=e.target.closest('[data-tab]');if(tb)go(tb.dataset.tab);
   if(e.target.closest('[data-back]')&&curView==='vCerita'&&crIdx!==null){tutupCerita();return}
   if(e.target.closest('[data-back]')){const was=curView;if(stk.length>1){history.back();setTimeout(()=>{if(curView===was){stk.pop();show(lastTab)}},80)}else go(lastTab)}
-  const p=e.target.closest('[data-p]');if(p)go('vRiset',p.dataset.p);
+  const p=e.target.closest('[data-p]');if(p){if(curView==='vMulai')bukaPrinsip(p.dataset.p);else go('vRiset',p.dataset.p)}
   const a=e.target.closest('[data-act]');if(a)buka(a.dataset.act,a.dataset.al);
 });
 
@@ -1125,7 +1125,12 @@ function sapaJambul(){const L=S.plan.langs,h0=hk(),j=new Date().getHours();if(!L
   return `Sudah ${tot} menit hari ini. Kurang sedikit lagi untuk bahasa ${kurang.map(l=>LANG[l].nm).join(' dan ')}.`}
 
 // ---- onboarding (pertama kali buka) ----
-let mlStep=0,mlPreset=null;
+let mlStep=0,mlLangs=null;
+const SLOT=[['mandi','popok','tidur'],['bangun','susu']];
+function rencanaDari(L){const k=Object.keys(PRESET).find(k=>PRESET[k].langs.join()===L.join());if(k)return clone(PRESET[k]);
+  const map={};ACT_IDS.forEach(id=>map[id]=L[0]);L.slice(1).forEach((l,i)=>(SLOT[i]||[]).forEach(id=>{if(id in map)map[id]=l}));
+  const j=['main',...L.slice(1).map((l,i)=>(SLOT[i]||[])[0]).filter(Boolean)],t={};L.forEach((l,i)=>t[l]=i?30:60);
+  return {langs:L.slice(),map,jangkar:L.length>1?j:['main','tidur'],target:t}}
 function setNama(v){nama=(v||'').trim().slice(0,20)||'Ayah';ls.set('bahasaAyah.nama',nama);const k=slug(nama);if(k!==me){me=k;if(S.plans[me])S.plan=bersihPlan(S.plans[me])}savePlan()}
 function renderMulai(){
   const st=`<div class="step">${[0,1,2,3,4].map(i=>`<i class="${i<=mlStep?'on':''}"></i>`).join('')}</div>`;
@@ -1143,9 +1148,14 @@ function renderMulai(){
     ${[['nol','Belum bisa sama sekali','Langsung praktik: 3 frasa seminggu, diucapkan ke anak saat main.'],['dasar','Bisa kalimat sederhana','Langsung pakai frasa siap ucap, latihan 5 menit sehari.'],['lancar','Lancar','Frasa jadi ide; tambah obrolan bebas sebanyak mungkin.']].map(o=>`<button class="card opt ${S.plan.lv===o[0]?'on':''}" data-mll="${o[0]}"><b>${o[1]}</b><div class="sub">${o[2]}</div></button>`).join('')}
     ${S.plan.lv==='nol'?`<div class="card sub" style="margin-bottom:10px"><b style="color:var(--ink)">Yang realistis:</b> dengan beberapa menit sehari yang rutin, anak mulai paham kalimat rutin di rumah dan menyebut nama benda serta kegiatan sederhana. Makin banyak menit, makin jauh hasilnya. ${prBtn('P3')}${prBtn('P5')} Ngobrol hangat dalam bahasa Indonesia tetap penting. ${prBtn('P19')}</div>`:''}
     <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="3" ${S.plan.lv?'':'disabled'}>Lanjut</button>`;
-  if(mlStep===3)h=`<h1 class="ml-h">Bahasa apa yang mau dibiasakan?</h1><p class="ml-p">${S.plan.lv==='nol'?'Untuk pemula, mulai dari satu bahasa dulu. Bahasa kedua bisa ditambah nanti di Pengaturan → Rencana bahasa.':'Mulai dari satu pilihan. Pembagiannya bisa diubah kapan saja di Pengaturan → Rencana bahasa.'} ${prBtn('P4')}</p>
-    ${[['en','Inggris saja','Semua kegiatan dalam bahasa Inggris. Paling mudah untuk mulai.'],['de','Inggris + Jerman','Jerman saat mandi, popok, dan tidur. Inggris di kegiatan lain.'],['ar','Inggris + Arab','Arab saat bangun, makan, tidur, dan frasa umum. Inggris di kegiatan lain.']].map(o=>`<button class="card opt ${mlPreset===o[0]?'on':''}" data-mlp="${o[0]}"><b>${o[1]}</b><div class="sub">${o[2]}</div></button>`).join('')}
-    <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="4" ${mlPreset?'':'disabled'}>Lanjut</button>`;
+  if(mlStep===3){if(!mlLangs)mlLangs=S.plan.langs.length?S.plan.langs.slice():['en'];if(S.plan.lv==='nol'&&!S.plan.langs.length)mlLangs=['en']}
+  if(mlStep===3)h=`<h1 class="ml-h">Bahasa apa yang mau dibiasakan?</h1><p class="ml-p">${S.plan.lv==='nol'?'Untuk pemula, mulai dari satu bahasa dulu. Bahasa kedua bisa ditambah nanti di Pengaturan → Rencana bahasa.':'Pilih bahasanya, tekan Tambah bahasa kalau lebih dari satu. Pembagian per kegiatan bisa diubah kapan saja di Pengaturan → Rencana bahasa.'} ${prBtn('P4')}</p>
+    <div class="card">${mlLangs.map((l,i)=>`<div class="row"><span class="sub">Bahasa ${i+1}</span><span style="display:flex;gap:6px;align-items:center"><select data-mlb="${i}" aria-label="Bahasa ${i+1}">${Object.keys(LANG).filter(x=>x===l||!mlLangs.includes(x)).map(x=>`<option value="${x}" ${x===l?'selected':''}>${LANG[x].nm}</option>`).join('')}</select>${mlLangs.length>1?`<button class="lnk" data-mlbdel="${i}" aria-label="Hapus bahasa ${LANG[l].nm}">✕</button>`:''}</span></div>`).join('')}
+    ${mlLangs.length<Object.keys(LANG).length?`<button class="lnk" id="mlbAdd" style="margin-top:10px">+ Tambah bahasa</button>`:''}</div>
+    <p class="sub">${(()=>{const pr=rencanaDari(mlLangs),nm=l=>ACT_IDS.filter(id=>pr.map[id]===l).map(id=>ACTS.find(a=>a.id===id).nm.toLowerCase());return mlLangs.length>1?mlLangs.slice(1).map(l=>`${LANG[l].nm}: ${nm(l).join(', ')}.`).join(' ')+` ${LANG[mlLangs[0]].nm}: kegiatan lainnya.`:`Semua kegiatan dalam bahasa ${LANG[mlLangs[0]].nm}.`})()}</p>
+    ${S.plan.lv==='nol'&&mlLangs.length>1?`<p class="sub" style="color:var(--warn-fg)">Untuk pemula, satu bahasa dulu lebih ringan. Bahasa kedua bisa ditambah nanti.</p>`:''}
+    ${mlLangs.length>=3?`<p class="sub" style="color:var(--warn-fg)">Tiga bahasa membuat porsi tiap bahasa makin kecil. Bahasa yang jarang didengar mudah jadi pasif. ${prBtn('P3')}${prBtn('P8')}</p>`:''}
+    <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="4">Lanjut</button>`;
   if(mlStep===4)h=`<h1 class="ml-h">Cara pakai setiap hari</h1>
     ${S.plan.lv==='nol'?`<ol class="howto card"><li><span>Tiap minggu ada <b>3 frasa</b> di Beranda. Dengar sekali sebelum main, lalu langsung ucapkan ke anak.</span></li>
     <li><span>Salah lafal tidak apa-apa. Ulangi frasa yang sama sepanjang minggu. ${prBtn('P6')}</span></li>
@@ -1159,17 +1169,20 @@ function renderMulai(){
   $('mlBody').innerHTML=st+h;
 }
 document.addEventListener('click',e=>{
-  const ml=e.target.closest('[data-mll]');if(ml){S.plan.lv=ml.dataset.mll;if(S.plan.lv==='nol'&&!mlPreset)mlPreset='en';renderMulai();return}
-  const pr=e.target.closest('[data-mlp]');if(pr){mlPreset=pr.dataset.mlp;renderMulai();return}
+  const ml=e.target.closest('[data-mll]');if(ml){S.plan.lv=ml.dataset.mll;renderMulai();return}
+  if(e.target.closest('#mlbAdd')){const n=Object.keys(LANG).find(l=>!mlLangs.includes(l));if(n){mlLangs=[...mlLangs,n];renderMulai()}return}
+  const bd=e.target.closest('[data-mlbdel]');if(bd){mlLangs=mlLangs.filter((_,i)=>i!==+bd.dataset.mlbdel);renderMulai();return}
   const b=e.target.closest('[data-ml]');if(!b)return;const v=b.dataset.ml;
   if(mlStep===1){setNama($('mlNama').value);const lh=$('mlLahir').value;S.setelan=Object.assign({},S.setelan,{lahir:lh});saveSetelan()}
   if(mlStep===2){if(S.plan.lv==='nol')S.plan.lvMulai=hk();savePlan()}
-  if(mlStep===3&&mlPreset){pakaiPreset(mlPreset);if(S.plan.lv==='nol')aturPemula()}
+  if(mlStep===3&&mlLangs&&mlLangs.length){pakaiPreset(rencanaDari(mlLangs));if(S.plan.lv==='nol')aturPemula()}
   if(v==='done'){ls.set('bahasaAyah.onb','1');go('vHome');return}
   mlStep=+v;renderMulai();scrollTo(0,0);
 });
 
-document.addEventListener('click',e=>{if(!e.target.closest('#ulangMulai'))return;mlStep=0;mlPreset=null;go('vMulai')});
+document.addEventListener('click',e=>{if(!e.target.closest('#ulangMulai'))return;mlStep=0;mlLangs=null;go('vMulai')});
+
+document.addEventListener('change',e=>{const t=e.target.closest('[data-mlb]');if(!t||!mlLangs)return;mlLangs[+t.dataset.mlb]=t.value;renderMulai()});
 
 // ---- cadangan & pemulihan (untuk versi tanpa sinkron) ----
 function unduhCadangan(){
@@ -1233,6 +1246,12 @@ function bukaCetak(){const c=CERITA[crIdx],n=hal(c).length+1,md=crModeNow(),gb=G
     <label class="chk" style="border:0;padding:4px 0;min-height:0"><input type="checkbox" id="crQ" ${crCetak.q?'checked':''}>Sertakan ${md==='bayi'?'frasa tunjuk & namai':'pertanyaan'} untuk kamu</label>
     <button class="btn" data-crprint style="background:var(--pri);width:100%;margin-top:12px">Cetak / simpan PDF</button>
     <div class="sub" id="crPrMsg" style="margin-top:8px">Mau PDF? Di jendela cetak, pilih tujuan "Simpan sebagai PDF". ${crCetak.uk!=='a5'?'Potong di garis putus-putus, urutkan, lalu jepret.':''}</div></div></div>`;
+  $('cetakDlg').style.display='block'}
+function bukaPrinsip(id){const r=PRIN.find(x=>x[0]===id);if(!r)return;
+  $('cetakDlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg-in">
+    <div class="crt"><h2 id="dlgT" style="margin:0">${r[0]} · ${esc(r[1])}</h2><button class="lnk" data-dlgx aria-label="Tutup">✕</button></div>
+    <p style="margin:10px 0">${r[2]}</p><p class="sub">Sumber: ${r[3].map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}</p>
+    <button class="btn" style="background:var(--pri);width:100%;margin-top:8px" data-dlgx>Kembali ke panduan</button></div></div>`;
   $('cetakDlg').style.display='block'}
 function tutupDlg(){$('cetakDlg').style.display='none';$('cetakDlg').innerHTML=''}
 // buka cerita = satu langkah riwayat, supaya tombol Kembali (app & HP) kembali ke daftar cerita
@@ -1384,7 +1403,7 @@ $('vPlan').addEventListener('click',e=>{const p=S.plan;
   const d=e.target.closest('[data-bhsdel]');if(d&&p.langs.length>1){p.langs=p.langs.filter((_,i)=>i!==+d.dataset.bhsdel);syncLangs();savePlan();renderPlan()}
 });
 function aturPemula(){const p=S.plan;p.jangkar=['main'].filter(id=>p.map[id]);const t={};p.langs.forEach((l,i)=>t[l]=i?10:15);S.setelan=Object.assign({},S.setelan,{target:t});savePlan();saveSetelan()}
-function pakaiPreset(k){const pr=clone(PRESET[k]);S.plan=bersihPlan(Object.assign(pr,{lv:S.plan.lv,lvMulai:S.plan.lvMulai,jl:S.plan.jl}));S.setelan=Object.assign({},S.setelan,{target:Object.assign({},pr.target,S.setelan.target)});savePlan();saveSetelan();renderPlan()}
+function pakaiPreset(k){const pr=typeof k==='string'?clone(PRESET[k]):k;S.plan=bersihPlan(Object.assign(pr,{lv:S.plan.lv,lvMulai:S.plan.lvMulai,jl:S.plan.jl}));S.setelan=Object.assign({},S.setelan,{target:Object.assign({},pr.target,S.setelan.target)});savePlan();saveSetelan();renderPlan()}
 $('preEn').onclick=()=>pakaiPreset('en');$('preDe').onclick=()=>pakaiPreset('de');$('preAr').onclick=()=>pakaiPreset('ar');
 
 // ---- riset ----
