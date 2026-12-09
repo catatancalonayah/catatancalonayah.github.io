@@ -216,6 +216,7 @@ input[type=search]{width:100%}
   <p class="sub">Lagi ngapain sama anak? Pilih kegiatannya, ucapkan frasanya, lalu catat menitnya.</p>
   <input type="search" id="cari" placeholder="Cara bilang…? Ketik dalam bahasa Indonesia" style="margin-top:8px">
   <div id="hasil"></div>
+  <button class="lnk" data-go="vCari" style="margin-top:8px">Anak menunjuk benda yang kamu belum tahu namanya? Cari tahu bareng ›</button>
   <div class="row" style="margin-top:12px;border:0;padding:0"><label for="vlSel" class="sub">Tampilkan frasa dalam</label><select id="vlSel"></select></div>
   <p class="sub" id="vlInfo" style="margin:6px 0 0"></p>
   <div class="grid" id="acts" style="margin-top:12px"></div>
@@ -256,10 +257,20 @@ input[type=search]{width:100%}
 </section>
 <section class="view" id="vJalur">
   <button class="back" data-back>‹ Kembali</button>
-  <h1>Belajar dulu, baru ke anak</h1>
+  <h1>3 frasa minggu ini</h1>
   <p class="sub" id="jlSub"></p>
   <div class="step" id="jlBar" style="gap:4px"></div>
   <div id="jlBody"></div>
+</section>
+<section class="view" id="vCari">
+  <button class="back" data-back>‹ Kembali</button>
+  <h1>Cari tahu bareng</h1>
+  <p class="sub">Belum tahu nama sesuatu dalam bahasa asing? Wajar. Jadikan kesempatan mencari tahu bersama anak.</p>
+  <div class="row" style="border:0;padding:0;margin-top:8px"><label for="ctL" class="sub">Bahasa</label><select id="ctL"></select></div>
+  <div class="card" id="ctLangkah" style="margin-top:10px"></div>
+  <h2>Cari kata</h2>
+  <input type="search" id="ctQ" placeholder="Ketik dalam bahasa Indonesia, misal: sendok">
+  <div id="ctHasil"></div>
 </section>
 <section class="view" id="vTampilan">
   <button class="back" data-back>‹ Kembali</button>
@@ -276,6 +287,8 @@ input[type=search]{width:100%}
   <button class="back" data-back>‹ Kembali</button>
   <h1>Tentang</h1>
   <div class="card sub" id="about" style="margin-top:12px"></div>
+  <h2>Panduan awal</h2>
+  <div class="card"><button class="btn" style="background:var(--pri);width:100%" id="ulangMulai">Ulangi panduan awal</button><p class="sub" style="margin:8px 0 0">Pilihan bahasa, kemampuan, dan kegiatan rutin diganti sesuai jawabanmu. Catatan menit, kata, dan latihan tetap aman.</p></div>
 </section>
 
 
@@ -770,7 +783,7 @@ function show(v,p){
   renderView(v,p);
   if(!p)scrollTo(0,0);
 }
-function renderView(v,p){const f={vHome:renderHome,vKegiatan:renderKegiatan,vBelajar:renderBelajar,vProgres:renderProgres,vLainnya:renderLainnya,vPlan:renderPlan,vKata:renderKata,vTanggap:renderTanggap,vLatih:mulaiLatih,vTema:renderTema,vLagu:renderLagu,vMulai:renderMulai,vCerita:renderCerita,vProfil:renderProfil,vJalur:renderJalur,vTampilan:renderTampilan,vTentang:renderTentang}[v];if(f)f();if(v==='vRiset')renderRiset(p)}
+function renderView(v,p){const f={vHome:renderHome,vKegiatan:renderKegiatan,vBelajar:renderBelajar,vProgres:renderProgres,vLainnya:renderLainnya,vPlan:renderPlan,vKata:renderKata,vTanggap:renderTanggap,vLatih:mulaiLatih,vTema:renderTema,vLagu:renderLagu,vMulai:renderMulai,vCerita:renderCerita,vProfil:renderProfil,vJalur:renderJalur,vCari:renderCari,vTampilan:renderTampilan,vTentang:renderTentang}[v];if(f)f();if(v==='vRiset')renderRiset(p)}
 const refreshTab=()=>{if(curView&&TABS.includes(curView))renderView(curView)};
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v===curView)return;if(stk.length>1&&stk[stk.length-2]===v)stk.pop();show(v,pendP);pendP=null});
 document.addEventListener('click',e=>{
@@ -822,8 +835,8 @@ function renderHome(){
   const c=myDay(h0).cek||{},J=S.plan.jangkar.filter(id=>S.plan.map[id]);
   $('jangkar').innerHTML=J.length?J.map(id=>{const a=ACTS.find(x=>x.id===id);return `<label class="chk"><input type="checkbox" data-cek="${id}" ${c[id]?'checked':''}><span style="flex:1">${a.nm}</span>${tag(S.plan.map[id])}</label>`}).join('')+'<div class="sub" style="margin-top:6px">Kegiatan rutin pilihanmu. Tercentang sendiri setelah sesinya dicatat.</div>':'<span class="sub">Belum ada. Tekan Atur lalu pilih 2–4 kegiatan yang pasti terjadi tiap hari.</span>';
   const nLt=antrean().length,tm=TEMA[temaMinggu()];
-  const jd=jalurHari();
-  $('quick').innerHTML=(jd?liRow('vJalur','latih',`Belajar dulu: hari ${jd} dari ${JL_HARI}`,jlOk()?'Selesai hari ini ✓':'3 frasa, 5 menit','de'):'')+liRow('vKegiatan','umum','Mulai sesi','Pilih kegiatan, ucapkan frasanya, catat menitnya','ar')
+  const jw=jalurMg();
+  $('quick').innerHTML=(jw!==null?liRow('vJalur','latih','3 frasa minggu ini',jlOk()?'Sudah diucapkan hari ini ✓':`Minggu ke-${jw+1} · ucapkan ke anak saat ${(ACTS.find(x=>x.id===jalurAct())||{nm:'main'}).nm.toLowerCase()}`,'de'):'')+liRow('vKegiatan','umum','Mulai sesi','Pilih kegiatan, ucapkan frasanya, catat menitnya','ar')
     +liRow('vLatih','latih','Latihan Ayah',nLt?nLt+' kartu menunggu hari ini':'Selesai hari ini ✓','en')
     +liRow('vTema','tema','Tema minggu ini: '+tm.nm,tm.kata.length+' kata untuk diulang seminggu','de');
 }
@@ -841,6 +854,7 @@ function renderBelajar(){
     +liRow('vTema','tema','Tema minggu ini',tm.nm+' · '+tm.kata.length+' kata','de')
     +liRow('vCerita','buku','Baca bersama',CERITA.length+' cerita bergambar, bisa dicetak','en')
     +liRow('vLagu','lagu','Lagu & sajak',LAGU.filter(x=>L.includes(x.l)).length+' lagu tradisional','ar')
+    +liRow('vCari','kata','Cari tahu bareng','Saat kamu belum tahu nama sesuatu','ar')
     +liRow('vTanggap','tanggap','Pelatih tanggapan','Kalau anak menjawab pakai bahasa Indonesia','en')
     +liRow('vKata','kata','Kata pertama anak',nU+' kata sudah diucap','de');
 }
@@ -873,7 +887,7 @@ function renderLainnya(){const bl=usiaBulan(),lok=!(window.claude&&typeof claude
     +liRow('vRiset','riset','Dasar riset','19 prinsip dan sumber jurnalnya','ar')+'</div><div class="lst">'
     +liRow('vTampilan','tampilan','Tampilan','Warna tema, mode gelap, Si Jambul','en')
     +(lok?liRow('vCadangan','cadangan','Cadangan data','Unduh atau pulihkan data di HP ini','ar'):'')
-    +liRow('vTentang','tentang','Tentang Bahasa Ayah','Sinkron, catatan frasa','de')+'</div>';
+    +liRow('vTentang','tentang','Tentang Bahasa Ayah','Sinkron, catatan frasa, ulangi panduan awal','de')+'</div>';
 }
 function renderTentang(){$('about').innerHTML=`<b style="color:var(--ink)">Bahasa Ayah</b><br>Pendamping ortu untuk mengajak anak bicara bahasa Inggris, Jerman, atau Arab sejak bayi. ${esc($('sinkron').textContent)}<br><br>Frasa Jerman dan Arab sudah diperiksa AI, belum oleh penutur asli. Kalau ada yang terasa janggal, pakai versi yang menurutmu wajar.`;
 }
@@ -951,39 +965,40 @@ document.addEventListener('click',e=>{
   buka2=false;simpanLokal();clearTimeout(tLatih);tLatih=setTimeout(()=>tulis('latih/'+me,{cards:kartuSaya()}),2000);renderLatih();
 });
 
-// ---- jalur belajar ortu pemula: 14 hari, 3 frasa per minggu (P5, P16; panjang jalur = praktik umum) ----
-const JL_HARI=14;
-function jalurHari(){const p=S.plan;if(p.lv!=='nol'||!p.lvMulai)return null;
-  const d=Math.floor((new Date(hk()+'T12:00')-new Date(p.lvMulai+'T12:00'))/864e5)+1;return d>=1&&d<=JL_HARI?d:null}
+// ---- pemula: langsung praktik, 3 frasa per minggu ke anak (P5, P6; jumlah & urutan = praktik umum) ----
+function jalurMg(){const p=S.plan;if(p.lv!=='nol')return null;const m=p.lvMulai||hk();
+  return Math.max(0,Math.floor((new Date(hk()+'T12:00')-new Date(m+'T12:00'))/864e5/7))}
 function jalurAct(){const J=S.plan.jangkar.filter(id=>S.plan.map[id]);return J.includes('main')?'main':(J[0]||ACT_IDS.find(id=>S.plan.map[id])||'main')}
-function jalurFrasa(){const id=jalurAct(),l=S.plan.map[id]||S.plan.langs[0]||'en',f=FASE[faseNow()-1].data;
-  let ps=((f[id]||{})[l]||[]).filter(p=>p[1]!=='lagu rakyat');if(ps.length<6)ps=ps.concat(((f.umum||{})[l]||[]).filter(p=>p[1]!=='lagu rakyat'));
-  return {id,l,ps:ps.slice().sort((a,b)=>a[0].length-b[0].length).slice(0,6)}}
+function jalurFrasa(){const id=jalurAct(),l=S.plan.map[id]||S.plan.langs[0]||'en',f=FASE[faseNow()-1].data,ok=p=>p[1]!=='lagu rakyat',seen=new Set();
+  const ps=[...((f[id]||{})[l]||[]).filter(ok).sort((a,b)=>a[0].length-b[0].length),...((f.umum||{})[l]||[]).filter(ok).sort((a,b)=>a[0].length-b[0].length)].filter(p=>!seen.has(p[0])&&seen.add(p[0]));
+  const w=jalurMg()||0,ambil=k=>ps.length?[0,1,2].map(i=>ps[(k*3+i)%ps.length]):[];
+  return {id,l,w,ini:ambil(w),lalu:w?ambil(w-1):[]}}
 const jlOk=()=>(S.plan.jl||[]).includes(hk());
 const rek={mr:null,i:null,url:{}};
 function renderJalur(){
-  const d=jalurHari(),p=S.plan;
-  if(!d){$('jlSub').textContent='';$('jlBar').innerHTML='';
-    $('jlBody').innerHTML=`<div class="card jbx"><div class="jb jb-big" aria-hidden="true">${SJ.wave}</div><div><b style="font-size:18px">${p.lv==='nol'?'Dua minggu belajar sudah lewat.':'Jalur ini untuk yang mulai dari nol.'}</b><p class="sub" style="margin:4px 0 0">${p.lv==='nol'?'Lanjutkan dengan Latihan Ayah 5 menit sehari dan pakai frasanya saat main.':'Ubah kemampuan bahasamu di Pengaturan → Anak & kamu kalau ingin memakainya.'}</p></div></div>`;return}
-  const {id,l,ps}=jalurFrasa(),mg=d<=7?0:1,dw=(d-1)%7+1,ini=ps.slice(mg*3,mg*3+3),a=ACTS.find(x=>x.id===id),ok=jlOk();
-  $('jlSub').textContent=`Hari ke-${d} dari ${JL_HARI} · minggu ${mg+1} · bahasa ${LANG[l].nm}`;
-  $('jlBar').innerHTML=[...Array(JL_HARI)].map((_,i)=>`<i class="${i<d?'on':''}"></i>`).join('');
-  const row=(x,i)=>baris(x,l)+`<div class="bt" style="display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px 46px">
+  const w=jalurMg(),p=S.plan;
+  if(w===null){$('jlSub').textContent='';$('jlBar').innerHTML='';
+    $('jlBody').innerHTML=`<div class="card jbx"><div class="jb jb-big" aria-hidden="true">${SJ.wave}</div><div><b style="font-size:18px">Halaman ini untuk yang mulai dari nol.</b><p class="sub" style="margin:4px 0 0">Ubah kemampuan bahasamu di Pengaturan → Anak & kamu kalau ingin memakainya.</p></div></div>`;return}
+  const {id,l,ini,lalu}=jalurFrasa(),a=ACTS.find(x=>x.id===id),nm=a?a.nm.toLowerCase():'main',ok=jlOk(),jl=p.jl||[];
+  $('jlSub').textContent=`Minggu ke-${w+1} · bahasa ${LANG[l].nm} · dipakai saat ${nm}`;
+  $('jlBar').innerHTML=[...Array(7)].map((_,i)=>{const h=hkOf(6-i);return `<i class="${jl.includes(h)?'on':''}" title="${h}"></i>`}).join('');
+  const row=(x,i)=>baris(x,l)+`<div style="display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 12px 46px">
     <button class="lnk" data-say="${esc(x[0])}" data-l="${l}" data-r=".55">Dengar pelan</button>
     <button class="lnk" data-rek="${i}">${rek.i===i?'■ Berhenti':'Rekam suaraku'}</button>
     ${rek.url[i]?`<button class="lnk" data-rekp="${i}">Putar suaraku</button>`:''}</div>`;
-  $('jlBody').innerHTML=`<div class="card" style="margin-top:4px"><b>${dw<=3?'Hari ini: latih sendiri dulu':'Hari ini: latih, lalu coba ke anak'}</b>
-    <p class="sub" style="margin:4px 0 0">${dw<=3?'Belum perlu ke anak. Cukup 5 menit untuk tiga frasa di bawah.':`Setelah latihan, ucapkan satu frasa ke anak saat ${a?a.nm.toLowerCase():'main'}, sambil menatapnya. Salah lafal tidak apa-apa. ${prBtn('P6')}`}</p>
-    <ol class="sub" style="margin:8px 0 0;padding-left:18px"><li>Dengar contohnya, lalu versi pelan.</li><li>Tirukan keras-keras tiga kali.</li><li>Rekam suaramu, putar, bandingkan dengan contoh.</li></ol></div>
-    <h2>Frasa minggu ini ${prBtn('P5')}</h2><div class="card">${ini.map((x,i)=>row(x,mg*3+i)).join('')}<div class="sub" id="jlMsg"></div></div>
-    ${mg?`<h2>Ulangi dari minggu lalu</h2><div class="card">${ps.slice(0,3).map(x=>baris(x,l)).join('')}</div>`:''}
-    <button class="btn" style="background:${ok?'var(--ok)':'var(--pri)'};width:100%;margin-top:14px" data-jlok ${ok?'disabled':''}>${ok?'✓ Selesai hari ini. Besok lanjut.':'Selesai latihan hari ini'}</button>
-    <h2>Yang realistis</h2><div class="card sub">Kalau mulai dari nol, hasil yang wajar adalah anak akrab dengan bunyinya dan paham kata sehari-hari. Untuk sampai fasih, anak butuh paparan jauh lebih banyak, biasanya juga dari orang yang lancar. ${prBtn('P3')}${prBtn('P5')}</div>
-    <div class="card sub" style="margin-top:10px"><b style="color:var(--ink)">Bahasa Indonesia tetap penting.</b> Banyak ngobrol hangat dengan anak (bertanya, menunggu jawaban, menanggapi) membantu perkembangan bahasanya, dalam bahasa apa pun. Tips di setiap kegiatan bisa kamu pakai dalam bahasa Indonesia juga. ${prBtn('P6')}${prBtn('P19')}</div>
-    <p class="sub" style="margin-top:10px">Panjang jalur 2 minggu dan 3 frasa per minggu: ${prBtn('')}</p>`;
+  $('jlBody').innerHTML=`<div class="card" style="margin-top:4px"><b>Langsung pakai hari ini</b>
+    <ol class="sub" style="margin:8px 0 0;padding-left:18px"><li>Tepat sebelum ${nm}, tekan ▶ sekali (atau Dengar pelan).</li><li>Langsung ucapkan ke anak sambil menatapnya. Salah lafal tidak apa-apa. ${prBtn('P6')}</li><li>Ulangi tiga frasa yang sama sepanjang minggu. Minggu depan ganti tiga frasa baru.</li></ol></div>
+    <h2>Frasa minggu ini ${prBtn('P5')}</h2><div class="card">${ini.map((x,i)=>row(x,i)).join('')}<div class="sub" id="jlMsg">Rekam suaramu kalau sempat, lalu bandingkan dengan contohnya.</div></div>
+    <button class="btn" style="background:${ok?'var(--ok)':'var(--pri)'};width:100%;margin-top:14px" data-jlok ${ok?'disabled':''}>${ok?'✓ Sudah diucapkan ke anak hari ini':'Sudah kuucapkan ke anak hari ini'}</button>
+    <p class="sub" style="margin-top:6px">Titik di atas = hari kamu mengucapkannya, 7 hari terakhir.</p>
+    ${lalu.length?`<h2>Tetap pakai dari minggu lalu</h2><div class="card">${lalu.map(x=>baris(x,l)).join('')}</div>`:''}
+    <div class="card" style="margin-top:14px"><b>Ketemu benda yang kamu belum tahu namanya?</b><p class="sub" style="margin:4px 0 8px">Jadikan kesempatan mencari tahu bareng anak.</p><button class="lnk" data-go="vCari">Buka Cari tahu bareng</button></div>
+    <h2>Yang realistis</h2><div class="card sub">Dengan beberapa menit sehari yang rutin, wajar kalau anak mulai paham kalimat rutin di rumah dan menyebut nama benda serta kegiatan sederhana. Makin banyak menit dan makin jauh kamu ikut belajar, makin jauh hasilnya. ${prBtn('P3')}${prBtn('P5')}</div>
+    <div class="card sub" style="margin-top:10px"><b style="color:var(--ink)">Bahasa Indonesia tetap penting.</b> Banyak ngobrol hangat dengan anak (bertanya, menunggu jawaban, menanggapi) membantu perkembangan bahasanya, dalam bahasa apa pun. ${prBtn('P6')}${prBtn('P19')}</div>
+    <p class="sub" style="margin-top:10px">Tiga frasa per minggu, dipilih dari yang terpendek: ${prBtn('')}</p>`;
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('[data-jlok]')){S.plan.jl=[...new Set([...(S.plan.jl||[]),hk()])].slice(-30);savePlan();renderJalur();return}
+  if(e.target.closest('[data-jlok]')){S.plan.jl=[...new Set([...(S.plan.jl||[]),hk()])].slice(-30);const d=myDay(hk());d.cek=Object.assign({},d.cek,{[jalurAct()]:true});saveDay(d);savePlan();renderJalur();return}
   const pp=e.target.closest('[data-rekp]');if(pp){const u=rek.url[+pp.dataset.rekp];if(u)new Audio(u).play().catch(()=>{});return}
   const b=e.target.closest('[data-rek]');if(!b)return;const i=+b.dataset.rek;
   if(rek.mr&&rek.mr.state==='recording'){rek.mr.stop();return}
@@ -993,6 +1008,46 @@ document.addEventListener('click',e=>{
     mr.ondataavailable=ev=>ch.push(ev.data);
     mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(rek.url[i])URL.revokeObjectURL(rek.url[i]);rek.url[i]=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));rek.mr=null;rek.i=null;renderJalur();new Audio(rek.url[i]).play().catch(()=>{})};
     mr.start();renderJalur();setTimeout(()=>{if(mr.state==='recording')mr.stop()},6000)}).catch(gagal);
+});
+
+// ---- cari tahu bareng: ortu tidak tahu kata -> cari bersama anak (P10 menamai yang diperhatikan anak; alurnya praktik umum) ----
+const CARI={
+ en:[["Hmm, I don't know.",'hem, ai dont nou','Hmm, aku belum tahu.'],["What is it called? Let's find out!",'wot is it kold? lets faind aut','Apa ya namanya? Ayo cari tahu!'],["Oh, it's a ___!",'ou, its e ___','Oh, ini ___!'],['Can you say it with me?','ken yu sei it wid mi','Bisa bilang bareng aku?']],
+ de:[['Hmm, das weiß ich nicht.','hem, das vais ikh nikht','Hmm, aku belum tahu.'],['Wie heißt das? Schauen wir nach!','vi haist das? syau-en vir nakh','Apa ya namanya? Ayo kita cari!'],['Ah, das heißt ___!','a, das haist ___','Oh, namanya ___!'],['Sag es mit mir!','zaak es mit mir','Ucapkan bareng aku!']],
+ ar:[['لا أعرف.','laa a‘rif','Aku belum tahu.'],['ما اسمه؟ هيا نبحث معًا!','maa ismuhu? hayyaa nabhats ma‘an','Apa namanya? Ayo cari bareng!'],['آه، هذا ___!','aah, haadzaa ___','Oh, ini ___!'],['قل معي!','qul ma‘ii','Ucapkan bareng aku!']]};
+let ctL=null;
+function renderCari(){const L=famLangs().length?famLangs():['en'];if(!L.includes(ctL))ctL=S.plan.langs[0]||L[0];
+  $('ctL').innerHTML=L.map(l=>`<option value="${l}" ${l===ctL?'selected':''}>${LANG[l].nm}</option>`).join('');
+  const P=CARI[ctL],st=(n,t,p)=>`<div style="margin-top:${n>1?14:0}px"><b>${n}. ${t}</b></div>${p?baris(p,ctL):''}`;
+  $('ctLangkah').innerHTML=st(1,'Akui dengan santai',P[0])+st(2,'Ajak bertanya bersama',P[1])
+    +`<div style="margin-top:14px"><b>3. Cari bareng</b></div><p class="sub" style="margin:4px 0 0">Ketik di kolom bawah sambil tetap menunjuk bendanya. Biarkan anak melihat kamu mencari, lalu kembali menatap bendanya, bukan layarnya. ${prBtn('P1')}</p>`
+    +st(4,'Sebut sambil menunjuk',P[2])+st(5,'Ajak anak menirukan',P[3])
+    +`<p class="sub" style="margin:10px 0 0">Pakai kata barunya lagi hari ini dan besok, setiap kali anak melihat benda itu. ${prBtn('P10')}${ctL==='de'?' Kata benda Jerman punya der/die/das; kalau ragu, sebut kata bendanya saja dulu.':''}</p>`;
+  cariKata();
+}
+function cariKata(){const q=$('ctQ').value.trim(),ql=q.toLowerCase(),l=ctL;if(q.length<2){$('ctHasil').innerHTML='';return}
+  const r=KATA.filter(w=>w[1].toLowerCase().includes(ql)).slice(0,6);
+  const gt=`https://translate.google.com/?sl=id&tl=${l}&text=${encodeURIComponent(q)}&op=translate`;
+  $('ctHasil').innerHTML=(r.length?`<div class="card" style="margin-top:8px">${r.map(w=>{const x=kataL(w,l);return x?`<div class="row"><span>${esc(w[1])}</span><button class="lnk" data-say="${esc(x)}" data-l="${l}" style="background:${LANG[l].bg};color:${LANG[l].fg};border-color:transparent">▶ ${esc(x)}</button></div>`:''}).join('')}</div>`:'<p class="sub">Belum ada di daftar 99 kata.</p>')
+    +(AI!==false?`<button class="lnk" id="ctAI" style="margin-top:8px">Tanya AI: "${esc(q)}" dalam bahasa ${LANG[l].nm}</button><div id="ctAIh"></div>`:'')
+    +`<p class="sub" style="margin-top:8px"><a href="${gt}" target="_blank" rel="noopener">Buka di Google Terjemahan ›</a> (teks yang kamu ketik dikirim ke Google)</p>`;
+}
+document.addEventListener('input',e=>{if(e.target.id==='ctQ')cariKata()});
+document.addEventListener('change',e=>{if(e.target.id==='ctL'){ctL=e.target.value;renderCari()}});
+document.addEventListener('click',async e=>{if(!e.target.closest('#ctAI'))return;
+  const btn=$('ctAI'),out=$('ctAIh'),q=$('ctQ').value.trim().slice(0,80),l=ctL;if(!q)return;
+  let sm=null;try{sm=window.claude&&await claude.use('sample')}catch(x){}
+  if(!sm){AI=false;btn.remove();out.innerHTML='<p class="sub">Fitur AI tidak tersedia di tampilan ini.</p>';return}
+  btn.disabled=true;btn.textContent='Mencari…';
+  const prompt=`Orang tua Indonesia ingin tahu nama sebuah benda atau kegiatan dalam bahasa ${LANG[l].nm} (${l}) untuk diucapkan ke balita.
+Kata Indonesia: «${q}»
+Beri kata yang paling umum dipakai sehari-hari${l==='de'?' lengkap dengan artikel der/die/das':''}${l==='ar'?' (bahasa Arab fusha)':''}, lalu satu kalimat sangat pendek untuk menunjuk benda itu ke anak. Beri lafal dengan ejaan Indonesia.
+Jika kata tidak pantas untuk anak, kosongkan "kata" dan jelaskan di "catatan".
+Balas hanya JSON: {"kata":"...","lafal":"...","kalimat":"...","kalimat_lafal":"...","catatan":""}`;
+  try{const v=await sm.json(prompt,{modelTier:'default'})||{},T=x=>typeof x==='string'?x.slice(0,120):'';
+    out.innerHTML=(T(v.kata)?`<div class="card" style="margin-top:8px">${baris([T(v.kata),T(v.lafal),q],l)}${T(v.kalimat)?baris([T(v.kalimat),T(v.kalimat_lafal),'Kalimat untuk menunjuk'],l):''}</div>`:'')
+      +(T(v.catatan)?`<p class="sub">${esc(T(v.catatan))}</p>`:'')+`<p class="sub">Dibuat AI, belum dicek penutur asli. ${prBtn('P5')}</p>`;btn.remove();
+  }catch(x){btn.disabled=false;btn.textContent='Coba lagi';out.innerHTML='<p class="sub">AI belum bisa menjawab. Coba lagi.</p>'}
 });
 
 // ---- tema mingguan ----
@@ -1056,7 +1111,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('button[data-warn
   const m=e.target.closest('button[data-mode]');if(m){setPref('bahasaAyah.mode',m.dataset.mode);terapTema();renderTampilan()}});
 document.addEventListener('change',e=>{if(e.target.id==='jbTog'){setPref('bahasaAyah.jambul',e.target.checked?'1':'0');terapTema()}});
 function sapaJambul(){const L=S.plan.langs,h0=hk(),j=new Date().getHours();if(!L.length)return 'Pilih bahasa dulu di Pengaturan. Nanti aku temani tiap hari.';
-  const jd=jalurHari();if(jd&&!jlOk())return `Hari ke-${jd} belajar. Latih 3 frasa dulu, 5 menit saja.`+((jd-1)%7>=3?' Habis itu, coba satu frasa ke anak saat main.':' Belum perlu ke anak.');
+  if(jalurMg()!==null&&!jlOk()){const f=jalurFrasa().ini[0];if(f)return `Frasa hari ini: "${f[0]}" (${f[2]}). Dengar sekali, lalu langsung ucapkan ke anak.`}
   const tot=Math.round(L.reduce((a,l)=>a+myMin(h0,l),0)),kurang=L.filter(l=>famMin(h0,l)<tgt(l)),tm=TEMA[temaMinggu()];
   const W={bangun:[5,10],mandi:[6,10],susu:[6,20],main:[9,18],jalan:[7,17],kendaraan:[7,18],kerja:[8,17],tidur:[18,23]};
   const c=myDay(h0).cek||{},blm=S.plan.jangkar.filter(id=>S.plan.map[id]&&!c[id]);
@@ -1085,17 +1140,17 @@ function renderMulai(){
     <p class="sub">Belum lahir? Kosongkan saja; app memakai frasa untuk bayi baru lahir.</p>
     <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="2">Lanjut</button>`;
   if(mlStep===2)h=`<h1 class="ml-h">Seberapa bisa kamu bahasa asingnya?</h1><p class="ml-p">Jujur saja. App menyesuaikan langkah awalnya.</p>
-    ${[['nol','Belum bisa sama sekali','Dua minggu pertama kamu belajar dulu 5 menit sehari, baru ke anak.'],['dasar','Bisa kalimat sederhana','Langsung pakai frasa siap ucap, latihan 5 menit sehari.'],['lancar','Lancar','Frasa jadi ide; tambah obrolan bebas sebanyak mungkin.']].map(o=>`<button class="card opt ${S.plan.lv===o[0]?'on':''}" data-mll="${o[0]}"><b>${o[1]}</b><div class="sub">${o[2]}</div></button>`).join('')}
-    ${S.plan.lv==='nol'?`<div class="card sub" style="margin-bottom:10px"><b style="color:var(--ink)">Yang realistis:</b> anak akrab dengan bunyinya dan paham kata sehari-hari. Untuk sampai fasih, anak butuh paparan jauh lebih banyak, biasanya juga dari orang yang lancar. ${prBtn('P3')}${prBtn('P5')} Ngobrol hangat dalam bahasa Indonesia tetap penting. ${prBtn('P19')}</div>`:''}
+    ${[['nol','Belum bisa sama sekali','Langsung praktik: 3 frasa seminggu, diucapkan ke anak saat main.'],['dasar','Bisa kalimat sederhana','Langsung pakai frasa siap ucap, latihan 5 menit sehari.'],['lancar','Lancar','Frasa jadi ide; tambah obrolan bebas sebanyak mungkin.']].map(o=>`<button class="card opt ${S.plan.lv===o[0]?'on':''}" data-mll="${o[0]}"><b>${o[1]}</b><div class="sub">${o[2]}</div></button>`).join('')}
+    ${S.plan.lv==='nol'?`<div class="card sub" style="margin-bottom:10px"><b style="color:var(--ink)">Yang realistis:</b> dengan beberapa menit sehari yang rutin, anak mulai paham kalimat rutin di rumah dan menyebut nama benda serta kegiatan sederhana. Makin banyak menit, makin jauh hasilnya. ${prBtn('P3')}${prBtn('P5')} Ngobrol hangat dalam bahasa Indonesia tetap penting. ${prBtn('P19')}</div>`:''}
     <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="3" ${S.plan.lv?'':'disabled'}>Lanjut</button>`;
   if(mlStep===3)h=`<h1 class="ml-h">Bahasa apa yang mau dibiasakan?</h1><p class="ml-p">${S.plan.lv==='nol'?'Untuk pemula, mulai dari satu bahasa dulu. Bahasa kedua bisa ditambah nanti di Pengaturan → Rencana bahasa.':'Mulai dari satu pilihan. Pembagiannya bisa diubah kapan saja di Pengaturan → Rencana bahasa.'} ${prBtn('P4')}</p>
     ${[['en','Inggris saja','Semua kegiatan dalam bahasa Inggris. Paling mudah untuk mulai.'],['de','Inggris + Jerman','Jerman saat mandi, popok, dan tidur. Inggris di kegiatan lain.'],['ar','Inggris + Arab','Arab saat bangun, makan, tidur, dan frasa umum. Inggris di kegiatan lain.']].map(o=>`<button class="card opt ${mlPreset===o[0]?'on':''}" data-mlp="${o[0]}"><b>${o[1]}</b><div class="sub">${o[2]}</div></button>`).join('')}
     <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="4" ${mlPreset?'':'disabled'}>Lanjut</button>`;
   if(mlStep===4)h=`<h1 class="ml-h">Cara pakai setiap hari</h1>
-    ${S.plan.lv==='nol'?`<ol class="howto card"><li><span>Dua minggu pertama, buka <b>Belajar dulu</b> di Beranda. Tiga frasa seminggu: dengar, tirukan, rekam suaramu. ${prBtn('P16')}</span></li>
-    <li><span>Mulai hari ke-4, ucapkan satu frasa ke anak saat main. Salah lafal tidak apa-apa.</span></li>
+    ${S.plan.lv==='nol'?`<ol class="howto card"><li><span>Tiap minggu ada <b>3 frasa</b> di Beranda. Dengar sekali sebelum main, lalu langsung ucapkan ke anak.</span></li>
+    <li><span>Salah lafal tidak apa-apa. Ulangi frasa yang sama sepanjang minggu. ${prBtn('P6')}</span></li>
     <li><span>Selesai, tekan <b>Selesai & catat</b> di Kegiatan. Menitnya masuk ke Beranda dan Progres. ${prBtn('P3')}</span></li>
-    <li><span>Ngobrol dalam bahasa Indonesia jalan terus seperti biasa.</span></li></ol>`:`<ol class="howto card"><li><span>Saat mandi, makan, atau main, buka <b>Kegiatan</b>, pilih kegiatannya, lalu tekan <b>Mulai sesi</b>.</span></li>
+    <li><span>Anak menunjuk benda yang kamu belum tahu namanya? Buka <b>Cari tahu bareng</b> di Kegiatan.</span></li></ol>`:`<ol class="howto card"><li><span>Saat mandi, makan, atau main, buka <b>Kegiatan</b>, pilih kegiatannya, lalu tekan <b>Mulai sesi</b>.</span></li>
     <li><span>Ucapkan frasanya langsung ke anak sambil menatapnya. Tekan ▶ kalau ingin mendengar contoh lafalnya dulu.</span></li>
     <li><span>Selesai, tekan <b>Selesai & catat</b>. Menitnya masuk ke Beranda dan Progres. ${prBtn('P3')}</span></li>
     <li><span>Luangkan 5 menit untuk <b>Latihan Ayah</b> supaya frasa makin hafal. ${prBtn('P16')}</span></li></ol>`}
@@ -1113,6 +1168,8 @@ document.addEventListener('click',e=>{
   if(v==='done'){ls.set('bahasaAyah.onb','1');go('vHome');return}
   mlStep=+v;renderMulai();scrollTo(0,0);
 });
+
+document.addEventListener('click',e=>{if(!e.target.closest('#ulangMulai'))return;mlStep=0;mlPreset=null;go('vMulai')});
 
 // ---- cadangan & pemulihan (untuk versi tanpa sinkron) ----
 function unduhCadangan(){
@@ -1280,8 +1337,8 @@ function stop(){
 }
 
 // ---- rencana ----}
-function renderProfil(){$('nama').value=nama;$('lahir').value=S.setelan.lahir||'';$('usia').textContent=usiaTeks();$('lv').value=S.plan.lv||'';const jd=jalurHari();
-  $('lvInfo').innerHTML=S.plan.lv==='nol'?(jd?`Jalur belajar dua minggu: hari ke-${jd}. <button class="lnk" data-go="vJalur">Buka</button>`:'Kartu Latihan Ayah baru: 2 per hari.'):S.plan.lv?'Kartu Latihan Ayah baru: 5 per hari.':''}
+function renderProfil(){$('nama').value=nama;$('lahir').value=S.setelan.lahir||'';$('usia').textContent=usiaTeks();$('lv').value=S.plan.lv||'';
+  $('lvInfo').innerHTML=S.plan.lv==='nol'?`3 frasa per minggu di Beranda, minggu ke-${(jalurMg()||0)+1}. Kartu Latihan Ayah baru: 2 per hari. <button class="lnk" data-go="vJalur">Buka</button>`:S.plan.lv?'Kartu Latihan Ayah baru: 5 per hari.':''}
 function renderTampilan(){$('tpBody').innerHTML=kartuTampilan()}
 function usiaTeks(){
   const lh=S.setelan.lahir;if(!lh)return 'Isi untuk menyesuaikan fase konten.';
