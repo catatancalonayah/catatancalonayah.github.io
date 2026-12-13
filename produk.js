@@ -41,6 +41,6 @@ window.PRODUK = [
     foto2: 'img/kotomori-bordir.jpg',
     kata: 'Ada bordir mobil kecil di ujungnya. Lebih tipis, tapi motifnya lebih lucu. Lembut dan antibakteri.',
     video: 'A01',
-    link: 'https://s.shopee.co.id/3VmInRAci6?share_channel_code=1',
+    link: 'https://s.shopee.co.id/7AfrVmAl2w',
   },
 ];
