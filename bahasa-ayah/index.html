@@ -35,7 +35,9 @@
 .sw.on{box-shadow:0 0 0 2px var(--ink)}
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{flex:1;background:none;border:0;font:600 13px var(--ff);color:var(--ink);padding:8px 10px;min-height:38px;cursor:pointer}.seg button.on{background:var(--pri);color:#fff}
 details.lg{margin-bottom:8px;padding:0}details.lg summary{list-style:none;display:flex;gap:8px;align-items:center;padding:13px 14px;cursor:pointer;min-height:48px}details.lg summary::-webkit-details-marker{display:none}details.lg summary::after{content:'›';margin-left:auto;color:var(--mute);font-size:20px;transition:transform .15s}details.lg[open] summary::after{transform:rotate(90deg)}details.lg .bd{padding:0 14px 12px}
-.emb{position:relative;width:100%;border:0;border-radius:12px;margin-top:8px;background:var(--line)}
+.emb{display:block;width:100%;border:0;background:var(--line)}
+.lgp{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.lgEmb{position:sticky;top:0;z-index:3;margin-bottom:12px}.lgEmb:empty{display:none}
 .crg{border-radius:14px;overflow:hidden;background:var(--line);margin-top:10px}.crg svg{display:block;width:100%;height:auto}
 #cetak{display:none}
 @media print{body{background:#fff!important;color:#000}main,.tabbar{display:none!important}#cetak{display:block}
@@ -98,7 +100,9 @@ a{color:var(--prt)}
 .play{flex:none;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;font-size:15px;color:#fff}
 .tips{list-style:none;padding:0;margin:10px 0 0;font-size:13px;color:var(--mute)}
 .tips li{margin:4px 0}
-.pr{border:0;background:var(--line);color:var(--ink);font:700 11px var(--ff);border-radius:6px;padding:2px 6px;cursor:pointer;margin-left:4px}
+.pr{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;margin-left:5px;vertical-align:1px;border:1px solid currentColor;border-radius:50%;background:none;color:var(--mute);opacity:.75;font:700 10px/1 var(--ff);cursor:pointer}
+.pr::after{content:'';position:absolute;inset:-14px}
+.pr~.pr{display:none}
 .session{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;z-index:11}
 .session .in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .btn{flex:1;border:0;border-radius:12px;padding:13px;font:600 15px var(--ff);color:#fff;cursor:pointer;min-height:44px}
@@ -205,7 +209,7 @@ input[type=search]{width:100%}
     <div class="hfoot" id="sinkron"></div>
   </div>
   <div id="warn"></div>
-  <h2>Catat cepat <button class="pr" data-p="P3">P3</button></h2>
+  <h2>Catat cepat <button class="pr" data-p="P3" aria-label="Dasar riset">i</button></h2>
   <div class="card" id="quickLog"></div>
   <div class="top" style="margin-top:22px"><h2 style="margin:0">Jangkar hari ini</h2><button class="lnk" data-go="vPlan">Atur</button></div>
   <div class="card" id="jangkar" style="margin-top:8px"></div>
@@ -234,10 +238,10 @@ input[type=search]{width:100%}
   <h1 class="pt">Progres</h1>
   <div id="tiles"></div>
   <div class="card" style="margin-top:16px"><div class="wkh"><b>7 hari terakhir</b><span class="sub" id="wkTgt"></span></div><div class="week" id="week"></div><div class="legend" id="legend"></div><div class="sub" id="wkTip" style="min-height:20px;margin-top:6px">Ketuk satu hari untuk rinciannya.</div></div>
-  <details class="sub" style="margin-top:12px"><summary style="cursor:pointer;color:var(--ink);font-weight:600">Dari mana angka menit ini?</summary><div style="margin-top:8px">Menit adalah perkiraan berapa lama anak mendengar tiap bahasa darimu. Sumbernya dua: (1) durasi sesi, dari tombol <b>Mulai sesi</b> sampai <b>Selesai & catat</b> di halaman kegiatan, dicatat sebagai bahasa sesi itu; (2) <b>Catat cepat</b> di Beranda, kalau lupa menyalakan timer. Menit semua anggota keluarga dijumlahkan per bahasa per hari. Jumlah dengar per bahasa adalah penentu utama kemampuan anak. <button class="pr" data-p="P3">P3</button></div></details>
+  <details class="sub" style="margin-top:12px"><summary style="cursor:pointer;color:var(--ink);font-weight:600">Dari mana angka menit ini?</summary><div style="margin-top:8px">Menit adalah perkiraan berapa lama anak mendengar tiap bahasa darimu. Sumbernya dua: (1) durasi sesi, dari tombol <b>Mulai sesi</b> sampai <b>Selesai & catat</b> di halaman kegiatan, dicatat sebagai bahasa sesi itu; (2) <b>Catat cepat</b> di Beranda, kalau lupa menyalakan timer. Menit semua anggota keluarga dijumlahkan per bahasa per hari. Jumlah dengar per bahasa adalah penentu utama kemampuan anak. <button class="pr" data-p="P3" aria-label="Dasar riset">i</button></div></details>
   <h2>Catatanmu hari ini</h2>
   <div class="card" id="adjToday"></div>
-  <h2>Kata anak <button class="pr" data-p="P12">P12</button></h2>
+  <h2>Kata anak <button class="pr" data-p="P12" aria-label="Dasar riset">i</button></h2>
   <div id="pgKata"></div>
 </section>
 
@@ -317,15 +321,15 @@ input[type=search]{width:100%}
 <section class="view" id="vPlan">
   <button class="back" data-back>‹ Kembali</button>
   <h1 class="satu">Satu orang, satu bahasa</h1>
-  <p class="sub satu">Kamu bicara bahasa Inggris ke anak. Pasanganmu dan anggota keluarga lain tetap memakai bahasanya sendiri, misalnya Indonesia atau Jawa. Cara ini disebut OPOL. Tidak wajib, tapi pembagiannya mudah diingat. <button class="pr" data-p="P4">P4</button></p>
+  <p class="sub satu">Kamu bicara bahasa Inggris ke anak. Pasanganmu dan anggota keluarga lain tetap memakai bahasanya sendiri, misalnya Indonesia atau Jawa. Cara ini disebut OPOL. Tidak wajib, tapi pembagiannya mudah diingat. <button class="pr" data-p="P4" aria-label="Dasar riset">i</button></p>
   <h1 class="multi">Rencana bahasa</h1>
-  <p class="sub multi">Paling sederhana: <b>satu orang, satu bahasa</b>. Ayah memakai bahasanya, ibu memakai bahasanya, dan masing-masing mencatat di HP-nya sendiri. <button class="pr" data-p="P4">P4</button></p>
+  <p class="sub multi">Paling sederhana: <b>satu orang, satu bahasa</b>. Ayah memakai bahasanya, ibu memakai bahasanya, dan masing-masing mencatat di HP-nya sendiri. <button class="pr" data-p="P4" aria-label="Dasar riset">i</button></p>
   <h2 class="multi">Bahasa yang kamu pakai ke anak</h2>
   <div class="card multi" id="bhsList"></div>
   <h2 id="mapH">Bahasa per kegiatan</h2>
   <div id="mapInfo" class="multi"></div>
   <div class="card" id="map"></div>
-  <h2>Target menit anak per hari (bersama keluarga) <button class="pr" data-p="P3">P3</button></h2>
+  <h2>Target menit anak per hari (bersama keluarga) <button class="pr" data-p="P3" aria-label="Dasar riset">i</button></h2>
   <div class="card" id="target"></div>
   <p class="sub">Target dihitung dari menit semua anggota keluarga. Patokan kasar dari riset: bahasa yang mendapat sekitar 25% waktu bangun anak (±150 menit dari ±10 jam) lebih mungkin diucapkan aktif. Angka itu dari semua sumber (ortu, lagu, buku, orang lain), jadi target di app boleh lebih kecil.</p>
   <h2>Jangkar harian</h2>
@@ -343,7 +347,7 @@ input[type=search]{width:100%}
 <section class="view" id="vLatih">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Latihan Ayah</h1>
-  <p class="sub">Lihat artinya, ucapkan keras-keras dalam bahasa target, lalu cek jawabannya. Kartu yang kamu ingat muncul lagi dengan jarak makin lama; yang lupa diulang lebih cepat. <button class="pr" data-p="P16">P16</button><button class="pr" data-p="P17">P17</button></p>
+  <p class="sub">Lihat artinya, ucapkan keras-keras dalam bahasa target, lalu cek jawabannya. Kartu yang kamu ingat muncul lagi dengan jarak makin lama; yang lupa diulang lebih cepat. <button class="pr" data-p="P16" aria-label="Dasar riset">i</button><button class="pr" data-p="P17" aria-label="Dasar riset">i</button></p>
   <div class="card" id="ltCard" style="margin-top:12px;min-height:180px"></div>
   <p class="sub" id="ltInfo"></p>
 </section>
@@ -352,19 +356,19 @@ input[type=search]{width:100%}
   <button class="back" data-back>‹ Kembali</button>
   <div class="top"><h1 id="tmJudul"></h1><div style="display:flex;gap:6px"><button class="lnk" data-tm="-1">‹ Sebelumnya</button><button class="lnk" data-tm="1">Berikutnya ›</button></div></div>
   <p class="sub" id="tmSub"></p>
-  <h2>Kata minggu ini <button class="pr" data-p="P3">P3</button><button class="pr" data-p="P10">P10</button></h2>
+  <h2>Kata minggu ini <button class="pr" data-p="P3" aria-label="Dasar riset">i</button><button class="pr" data-p="P10" aria-label="Dasar riset">i</button></h2>
   <div class="card" id="tmKata"></div>
   <h2>Ide main</h2>
   <div class="card" id="tmIde"></div>
   <h2>Lagu</h2>
   <div id="tmLagu"></div>
-  <p class="sub">Urutan dan pengelompokan tema adalah praktik umum, bukan hasil riset. Dasarnya: ulangi sedikit kata yang sama di banyak kegiatan selama seminggu. <button class="pr" data-p="P13">P13</button></p>
+  <p class="sub">Urutan dan pengelompokan tema adalah praktik umum, bukan hasil riset. Dasarnya: ulangi sedikit kata yang sama di banyak kegiatan selama seminggu. <button class="pr" data-p="P13" aria-label="Dasar riset">i</button></p>
 </section>
 
 <section class="view" id="vCerita">
   <button class="back" data-back>‹ Kembali</button>
   <div id="crHead"><h1>Baca bersama</h1>
-  <p class="sub">Bacakan sambil bertanya: kamu bertanya, anak menjawab, kamu memuji lalu menambah sedikit kata. Lebih baik lagi, cetak jadi buku kecil supaya anak melihat kertas, bukan layar. <button class="pr" data-p="P14">P14</button></p>
+  <p class="sub">Bacakan sambil bertanya: kamu bertanya, anak menjawab, kamu memuji lalu menambah sedikit kata. Lebih baik lagi, cetak jadi buku kecil supaya anak melihat kertas, bukan layar. <button class="pr" data-p="P14" aria-label="Dasar riset">i</button></p>
   <div id="crMode" style="margin-top:10px"></div>
   <div id="crLang" class="multi" style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap"></div></div>
   <div id="crBody"></div>
@@ -373,26 +377,25 @@ input[type=search]{width:100%}
 <section class="view" id="vLagu">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Lagu & sajak</h1>
-  <p class="sub">Ketuk judul untuk melihat liriknya. Kamu yang menyanyi ke anak, dan menitnya ikut dihitung. <button class="pr" data-p="P3">P3</button></p>
+  <p class="sub">Tekan ▶ untuk memutar lagunya, ketuk judul untuk liriknya. Hafalkan, lalu nyanyikan sendiri ke anak: ia belajar dari kamu, bukan dari videonya. <button class="pr" data-p="P1" aria-label="Dasar riset">i</button><button class="pr" data-p="P3" aria-label="Dasar riset">i</button></p>
   <div id="lgFil" style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0"></div>
   <div id="lgList"></div>
-  <h2>Lagu tambahanmu</h2>
-  <p class="sub" style="margin-top:0">Tempel tautan YouTube atau Spotify untuk lagu yang mau kamu hafalkan. Rekaman ini untuk ayah dan ibu belajar lagunya, lalu nyanyikan sendiri ke anak. Bayi belajar bahasa dari orang yang bicara langsung, bukan dari layar. <button class="pr" data-p="P1">P1</button></p>
   <div id="lgKu"></div>
+  <details class="sub" style="margin-top:14px"><summary style="cursor:pointer;color:var(--ink);font-weight:600;min-height:40px;display:flex;align-items:center">+ Tambah lagu lain dari YouTube atau Spotify</summary>
   <div class="card" style="margin-top:8px"><div class="row"><label for="lgJ">Judul</label><input id="lgJ" maxlength="60" style="width:190px" placeholder="mis. Wheels on the Bus"></div>
   <div class="row"><label for="lgU">Tautan</label><input id="lgU" maxlength="300" style="width:190px" placeholder="youtube.com/… atau open.spotify.com/…" inputmode="url"></div>
   <div class="row multi"><label for="lgL">Bahasa</label><select id="lgL"></select></div>
-  <button class="lnk" id="lgAdd" style="margin-top:8px">+ Tambah lagu</button><div class="sub" id="lgMsg" style="margin-top:6px"></div></div>
+  <button class="lnk" id="lgAdd" style="margin-top:8px">+ Tambah lagu</button><div class="sub" id="lgMsg" style="margin-top:6px"></div></div></details>
 </section>
 
 <section class="view" id="vTanggap">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Pelatih tanggapan</h1>
-  <p class="sub">Anak menjawab pakai bahasa Indonesia? Itu wajar. Cara kamu menanggapinya ikut menentukan apakah bahasa target tetap dipakai. <button class="pr" data-p="P9">P9</button></p>
+  <p class="sub">Anak menjawab pakai bahasa Indonesia? Itu wajar. Cara kamu menanggapinya ikut menentukan apakah bahasa target tetap dipakai. <button class="pr" data-p="P9" aria-label="Dasar riset">i</button></p>
   <div id="tgLang" class="multi" style="display:flex;gap:6px;margin:10px 0"></div>
   <h2>Pilihan tanggapan, dari yang paling menjaga bahasa target</h2>
   <div class="card" id="tgStrat"></div>
-  <p class="sub">Bukti riset untuk strategi ini masih campuran. Pakai yang terasa wajar, jangan sampai anak tertekan. <button class="pr" data-p="P9">P9</button></p>
+  <p class="sub">Bukti riset untuk strategi ini masih campuran. Pakai yang terasa wajar, jangan sampai anak tertekan. <button class="pr" data-p="P9" aria-label="Dasar riset">i</button></p>
   <h2>Anak bilang…</h2>
   <div id="tgList"></div>
   <div id="tgAIbox"><h2>Kalimat lain</h2>
@@ -402,16 +405,16 @@ input[type=search]{width:100%}
 <section class="view" id="vKata">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Kata pertama anak</h1>
-  <p class="sub">Ketuk kata untuk mengubah status: belum → paham → diucap. Catatan ini bersama keluarga. <button class="pr" data-p="P3">P3</button></p>
+  <p class="sub">Ketuk kata untuk mengubah status: belum → paham → diucap. Catatan ini bersama keluarga. <button class="pr" data-p="P3" aria-label="Dasar riset">i</button></p>
   <div class="stats" id="kSum"></div>
-  <p class="sub">Ini catatan, bukan tes. Kecepatan kosakata anak usia 8–30 bulan sangat beragam, jadi jangan dibandingkan dengan anak lain. <button class="pr" data-p="P12">P12</button></p>
+  <p class="sub">Ini catatan, bukan tes. Kecepatan kosakata anak usia 8–30 bulan sangat beragam, jadi jangan dibandingkan dengan anak lain. <button class="pr" data-p="P12" aria-label="Dasar riset">i</button></p>
   <div class="card" id="kList"></div>
 </section>
 
 <section class="view" id="vRiset">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Dasar riset</h1>
-  <p class="sub">Setiap fitur dan tips di app ini merujuk salah satu prinsip berikut. Ketuk kode seperti <b>P3</b> di app untuk melompat ke sini.</p>
+  <p class="sub">Prinsip yang mendasari app ini. Ketuk ikon <b>ⓘ</b> di halaman lain untuk melihat dasar saran di situ. Saran tanpa ikon adalah praktik umum, bukan hasil riset.</p>
   <div class="card" id="riset"></div>
 </section>
 </main>
@@ -636,17 +639,17 @@ const KATA_ID=Object.fromEntries(KATA.map(w=>[w[0],w]));
 
 // Lagu & sajak domain publik (lagu rakyat/tradisional). [teks, lafal] per baris.
 const LAGU=[
- {id:'twinkle',l:'en',j:'Twinkle, Twinkle, Little Star',a:'Bintang kecil berkelip, aku bertanya-tanya siapa kamu, tinggi di atas dunia seperti berlian di langit.',b:[['Twinkle, twinkle, little star,','twing-kel, twing-kel, li-tel star'],['how I wonder what you are.','hau ai wan-der wot yu ar'],['Up above the world so high,','ap e-bav de werld sou hai'],['like a diamond in the sky.','laik e dai-mond in de skai'],['Twinkle, twinkle, little star,','twing-kel, twing-kel, li-tel star'],['how I wonder what you are.','hau ai wan-der wot yu ar']]},
- {id:'row',l:'en',j:'Row, Row, Row Your Boat',a:'Dayung perahumu pelan-pelan menyusuri sungai; riang gembira, hidup hanyalah mimpi. Pangku anak dan ayun maju-mundur.',b:[['Row, row, row your boat,','rou, rou, rou yor bout'],['gently down the stream.','jent-li daun de striim'],['Merrily, merrily, merrily, merrily,','me-ri-li, me-ri-li, me-ri-li, me-ri-li'],['life is but a dream.','laif iz bat e driim']]},
- {id:'baa',l:'en',j:'Baa, Baa, Black Sheep',a:'Domba hitam, punya wol? Ya, tiga karung: satu untuk tuan, satu untuk nyonya, satu untuk anak di ujung jalan.',b:[['Baa, baa, black sheep, have you any wool?','baa, baa, blek syiip, hev yu e-ni wul'],['Yes sir, yes sir, three bags full.','yes ser, yes ser, thrii begz ful'],['One for the master, one for the dame,','wan for de mas-ter, wan for de deim'],['and one for the little boy who lives down the lane.','end wan for de li-tel boi huu livz daun de lein']]},
- {id:'itsy',l:'en',j:'Itsy Bitsy Spider',a:'Laba-laba kecil naik talang; hujan turun dan menghanyutkannya; matahari keluar mengeringkan hujan; laba-laba naik lagi. Pakai gerakan jari.',b:[['The itsy bitsy spider climbed up the waterspout.','di it-si bit-si spai-der klaimd ap de wo-ter-spaut'],['Down came the rain and washed the spider out.','daun keim de rein end wosyt de spai-der aut'],['Out came the sun and dried up all the rain,','aut keim de san end draid ap ol de rein'],['and the itsy bitsy spider climbed up the spout again.','end di it-si bit-si spai-der klaimd ap de spaut e-gen']]},
- {id:'mac',l:'en',j:'Old MacDonald Had a Farm',a:'Pak MacDonald punya peternakan, ada sapi yang bilang moo. Ganti hewannya: duck (quack), dog (woof), cat (meow).',b:[['Old MacDonald had a farm, E-I-E-I-O.','ould mek-do-neld hed e farm, ii-ai-ii-ai-ou'],['And on that farm he had a cow, E-I-E-I-O.','end on det farm hii hed e kau, ii-ai-ii-ai-ou'],['With a moo moo here and a moo moo there,','with e muu muu hiir end e muu muu deer'],['here a moo, there a moo, everywhere a moo moo.','hiir e muu, deer e muu, ev-ri-weer e muu muu'],['Old MacDonald had a farm, E-I-E-I-O.','ould mek-do-neld hed e farm, ii-ai-ii-ai-ou']]},
- {id:'humpty',l:'en',j:'Humpty Dumpty',a:'Humpty Dumpty duduk di tembok lalu jatuh; semua kuda dan prajurit raja tidak bisa menyatukannya lagi.',b:[['Humpty Dumpty sat on a wall,','ham-ti dam-ti set on e wol'],['Humpty Dumpty had a great fall.','ham-ti dam-ti hed e greit fol'],["All the king's horses and all the king's men",'ol de kingz hor-sez end ol de kingz men'],["couldn't put Humpty together again.",'ku-dent put ham-ti tu-ge-der e-gen']]},
- {id:'entchen',l:'de',j:'Alle meine Entchen',a:'Semua anak bebekku berenang di danau; kepala ke dalam air, ekor ke atas.',b:[['Alle meine Entchen','a-le mai-ne ent-khen'],['schwimmen auf dem See, schwimmen auf dem See,','syvi-men auf dem zee, syvi-men auf dem zee'],['Köpfchen in das Wasser,','köpf-khen in das va-sa'],['Schwänzchen in die Höh’.','syvents-khen in di hö']]},
- {id:'haenschen',l:'de',j:'Hänschen klein',a:'Hans kecil pergi sendiri ke dunia luas, dengan tongkat dan topi yang pas. Ibunya menangis; tatapannya berkata: semoga beruntung, cepatlah kembali.',b:[['Hänschen klein ging allein','hens-khen klain ging a-lain'],['in die weite Welt hinein.','in di vai-te velt hi-nain'],['Stock und Hut steht ihm gut,','sytok unt hut syteet iim guut'],['ist gar wohlgemut.','ist gar vool-ge-mut'],['Aber Mutter weinet sehr,','a-ba mu-ta vai-net zeer'],['hat ja nun kein Hänschen mehr.','hat ya nun kain hens-khen meer'],['„Wünsch dir Glück“, sagt ihr Blick,','vünsy dir glük, zaakt iir blik'],['„kehr nur bald zurück!“','keer nur balt tsu-rük']]},
- {id:'backe',l:'de',j:'Backe, backe Kuchen',a:'Panggang kue, tukang roti memanggil! Siapa mau bikin kue harus punya tujuh bahan: telur, lemak, mentega, garam, susu, tepung, safron. Masukkan ke oven! Tepuk tangan mengikuti irama.',b:[['Backe, backe Kuchen,','ba-ke, ba-ke ku-khen'],['der Bäcker hat gerufen!','der be-ka hat ge-ru-fen'],['Wer will guten Kuchen backen,','veer vil gu-ten ku-khen ba-ken'],['der muss haben sieben Sachen:','der mus ha-ben zii-ben za-khen'],['Eier und Schmalz, Butter und Salz,','ai-a unt symalts, bu-ta unt zalts'],['Milch und Mehl, Safran macht den Kuchen gel!','milkh unt meel, zaf-ran makht den ku-khen geel'],['Schieb, schieb in’n Ofen ’nein.','syiip, syiip inn o-fen nain']]},
- {id:'kuckuck',l:'de',j:'Kuckuck, Kuckuck, ruft’s aus dem Wald',a:'Burung kukuk memanggil dari hutan: ayo bernyanyi, menari, dan melompat! Musim semi segera tiba.',b:[['Kuckuck, Kuckuck, ruft’s aus dem Wald.','ku-kuk, ku-kuk, rufts aus dem valt'],['Lasset uns singen, tanzen und springen!','la-set uns zing-en, tan-tsen unt syp-ring-en'],['Frühling, Frühling wird es nun bald.','früü-ling, früü-ling virt es nun balt']]},
- {id:'schlaf',l:'de',j:'Schlaf, Kindlein, schlaf',a:'Tidurlah nak, ayah menjaga domba, ibu mengguncang pohon kecil, jatuhlah sebuah mimpi kecil.',b:[['Schlaf, Kindlein, schlaf,','sylaf, kint-lain, sylaf'],['der Vater hüt’ die Schaf,','der fa-ta hüt di syaf'],['die Mutter schüttelt’s Bäumelein,','di mu-ta syü-telts boi-me-lain'],['da fällt herab ein Träumelein.','da felt he-rap ain troi-me-lain'],['Schlaf, Kindlein, schlaf.','sylaf, kint-lain, sylaf']]}
+ {id:'twinkle',yt:'yCjJyiqpAuU',l:'en',j:'Twinkle, Twinkle, Little Star',a:'Bintang kecil berkelip, aku bertanya-tanya siapa kamu, tinggi di atas dunia seperti berlian di langit.',b:[['Twinkle, twinkle, little star,','twing-kel, twing-kel, li-tel star'],['how I wonder what you are.','hau ai wan-der wot yu ar'],['Up above the world so high,','ap e-bav de werld sou hai'],['like a diamond in the sky.','laik e dai-mond in de skai'],['Twinkle, twinkle, little star,','twing-kel, twing-kel, li-tel star'],['how I wonder what you are.','hau ai wan-der wot yu ar']]},
+ {id:'row',yt:'xffxHVdvW78',l:'en',j:'Row, Row, Row Your Boat',a:'Dayung perahumu pelan-pelan menyusuri sungai; riang gembira, hidup hanyalah mimpi. Pangku anak dan ayun maju-mundur.',b:[['Row, row, row your boat,','rou, rou, rou yor bout'],['gently down the stream.','jent-li daun de striim'],['Merrily, merrily, merrily, merrily,','me-ri-li, me-ri-li, me-ri-li, me-ri-li'],['life is but a dream.','laif iz bat e driim']]},
+ {id:'baa',yt:'ZD-q0skYGuc',l:'en',j:'Baa, Baa, Black Sheep',a:'Domba hitam, punya wol? Ya, tiga karung: satu untuk tuan, satu untuk nyonya, satu untuk anak di ujung jalan.',b:[['Baa, baa, black sheep, have you any wool?','baa, baa, blek syiip, hev yu e-ni wul'],['Yes sir, yes sir, three bags full.','yes ser, yes ser, thrii begz ful'],['One for the master, one for the dame,','wan for de mas-ter, wan for de deim'],['and one for the little boy who lives down the lane.','end wan for de li-tel boi huu livz daun de lein']]},
+ {id:'itsy',yt:'bdF7EuiW4-o',l:'en',j:'Itsy Bitsy Spider',a:'Laba-laba kecil naik talang; hujan turun dan menghanyutkannya; matahari keluar mengeringkan hujan; laba-laba naik lagi. Pakai gerakan jari.',b:[['The itsy bitsy spider climbed up the waterspout.','di it-si bit-si spai-der klaimd ap de wo-ter-spaut'],['Down came the rain and washed the spider out.','daun keim de rein end wosyt de spai-der aut'],['Out came the sun and dried up all the rain,','aut keim de san end draid ap ol de rein'],['and the itsy bitsy spider climbed up the spout again.','end di it-si bit-si spai-der klaimd ap de spaut e-gen']]},
+ {id:'mac',yt:'5oYKonYBujg',l:'en',j:'Old MacDonald Had a Farm',a:'Pak MacDonald punya peternakan, ada sapi yang bilang moo. Ganti hewannya: duck (quack), dog (woof), cat (meow).',b:[['Old MacDonald had a farm, E-I-E-I-O.','ould mek-do-neld hed e farm, ii-ai-ii-ai-ou'],['And on that farm he had a cow, E-I-E-I-O.','end on det farm hii hed e kau, ii-ai-ii-ai-ou'],['With a moo moo here and a moo moo there,','with e muu muu hiir end e muu muu deer'],['here a moo, there a moo, everywhere a moo moo.','hiir e muu, deer e muu, ev-ri-weer e muu muu'],['Old MacDonald had a farm, E-I-E-I-O.','ould mek-do-neld hed e farm, ii-ai-ii-ai-ou']]},
+ {id:'humpty',yt:'nrv495corBc',l:'en',j:'Humpty Dumpty',a:'Humpty Dumpty duduk di tembok lalu jatuh; semua kuda dan prajurit raja tidak bisa menyatukannya lagi.',b:[['Humpty Dumpty sat on a wall,','ham-ti dam-ti set on e wol'],['Humpty Dumpty had a great fall.','ham-ti dam-ti hed e greit fol'],["All the king's horses and all the king's men",'ol de kingz hor-sez end ol de kingz men'],["couldn't put Humpty together again.",'ku-dent put ham-ti tu-ge-der e-gen']]},
+ {id:'entchen',yt:'TBT6edKlNj4',l:'de',j:'Alle meine Entchen',a:'Semua anak bebekku berenang di danau; kepala ke dalam air, ekor ke atas.',b:[['Alle meine Entchen','a-le mai-ne ent-khen'],['schwimmen auf dem See, schwimmen auf dem See,','syvi-men auf dem zee, syvi-men auf dem zee'],['Köpfchen in das Wasser,','köpf-khen in das va-sa'],['Schwänzchen in die Höh’.','syvents-khen in di hö']]},
+ {id:'haenschen',yt:'sSLmUZvYVgs',l:'de',j:'Hänschen klein',a:'Hans kecil pergi sendiri ke dunia luas, dengan tongkat dan topi yang pas. Ibunya menangis; tatapannya berkata: semoga beruntung, cepatlah kembali.',b:[['Hänschen klein ging allein','hens-khen klain ging a-lain'],['in die weite Welt hinein.','in di vai-te velt hi-nain'],['Stock und Hut steht ihm gut,','sytok unt hut syteet iim guut'],['ist gar wohlgemut.','ist gar vool-ge-mut'],['Aber Mutter weinet sehr,','a-ba mu-ta vai-net zeer'],['hat ja nun kein Hänschen mehr.','hat ya nun kain hens-khen meer'],['„Wünsch dir Glück“, sagt ihr Blick,','vünsy dir glük, zaakt iir blik'],['„kehr nur bald zurück!“','keer nur balt tsu-rük']]},
+ {id:'backe',yt:'5UM3ecX69Jo',l:'de',j:'Backe, backe Kuchen',a:'Panggang kue, tukang roti memanggil! Siapa mau bikin kue harus punya tujuh bahan: telur, lemak, mentega, garam, susu, tepung, safron. Masukkan ke oven! Tepuk tangan mengikuti irama.',b:[['Backe, backe Kuchen,','ba-ke, ba-ke ku-khen'],['der Bäcker hat gerufen!','der be-ka hat ge-ru-fen'],['Wer will guten Kuchen backen,','veer vil gu-ten ku-khen ba-ken'],['der muss haben sieben Sachen:','der mus ha-ben zii-ben za-khen'],['Eier und Schmalz, Butter und Salz,','ai-a unt symalts, bu-ta unt zalts'],['Milch und Mehl, Safran macht den Kuchen gel!','milkh unt meel, zaf-ran makht den ku-khen geel'],['Schieb, schieb in’n Ofen ’nein.','syiip, syiip inn o-fen nain']]},
+ {id:'kuckuck',yt:'LhY8fkLGGIg',l:'de',j:'Kuckuck, Kuckuck, ruft’s aus dem Wald',a:'Burung kukuk memanggil dari hutan: ayo bernyanyi, menari, dan melompat! Musim semi segera tiba.',b:[['Kuckuck, Kuckuck, ruft’s aus dem Wald.','ku-kuk, ku-kuk, rufts aus dem valt'],['Lasset uns singen, tanzen und springen!','la-set uns zing-en, tan-tsen unt syp-ring-en'],['Frühling, Frühling wird es nun bald.','früü-ling, früü-ling virt es nun balt']]},
+ {id:'schlaf',yt:'b6K3a_ug9JE',l:'de',j:'Schlaf, Kindlein, schlaf',a:'Tidurlah nak, ayah menjaga domba, ibu mengguncang pohon kecil, jatuhlah sebuah mimpi kecil.',b:[['Schlaf, Kindlein, schlaf,','sylaf, kint-lain, sylaf'],['der Vater hüt’ die Schaf,','der fa-ta hüt di syaf'],['die Mutter schüttelt’s Bäumelein,','di mu-ta syü-telts boi-me-lain'],['da fällt herab ein Träumelein.','da felt he-rap ain troi-me-lain'],['Schlaf, Kindlein, schlaf.','sylaf, kint-lain, sylaf']]}
 ];
 
 // Kurikulum tema 12 minggu (berputar). Pengelompokan per tema = praktik umum; dasarnya pengulangan kata (P3) di banyak konteks (P13) sambil menamai yang dilihat anak (P10).
@@ -801,7 +804,7 @@ const VIEWS=new Set([...document.querySelectorAll('.view')].map(x=>x.id));
 function go(v,p){if(!VIEWS.has(v))v='vHome';pendP=p||null;if(location.hash!=='#'+v){try{stk.push(v);location.hash=v;setTimeout(()=>{if(curView!==v){show(v,pendP);pendP=null}},60);return}catch(e){}}show(v,pendP)}
 function show(v,p){
   if(!VIEWS.has(v)||(v==='vDetail'&&!aktif))v=lastTab;
-  if(mulai)stop();
+  if(mulai)stop();stopLagu();
   curView=v;if(TABS.includes(v))lastTab=v;
   document.querySelectorAll('.view').forEach(x=>{const on=x.id===v;x.style.display=on?'block':'none';x.classList.toggle('in',on)});
   $('sesi').style.display=v==='vDetail'?'block':'none';
@@ -819,7 +822,8 @@ document.addEventListener('click',e=>{
   const tb=e.target.closest('[data-tab]');if(tb)go(tb.dataset.tab);
   if(e.target.closest('[data-back]')&&curView==='vCerita'&&crIdx!==null){tutupCerita();return}
   if(e.target.closest('[data-back]')){const was=curView;if(stk.length>1){history.back();setTimeout(()=>{if(curView===was){stk.pop();show(lastTab)}},80)}else go(lastTab)}
-  const p=e.target.closest('[data-p]');if(p){if(curView==='vMulai'||mulai)bukaPrinsip(p.dataset.p);else go('vRiset',p.dataset.p)}
+  const p=e.target.closest('[data-p]');if(p)bukaPrinsip([...new Set([...p.parentElement.children].filter(x=>x.matches('.pr')).map(x=>x.dataset.p))]);
+  const sm=e.target.closest('[data-prall]');if(sm){tutupDlg();go('vRiset',sm.dataset.prall)}
   const a=e.target.closest('[data-act]');if(a)buka(a.dataset.act,a.dataset.al);
 });
 
@@ -854,7 +858,8 @@ function ucap(teks,lang,r,auto){r=+r||.85;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s)ucap(s.dataset.say,s.dataset.l,s.dataset.r)});
 const tag=l=>`<span class="tag" style="background:${LANG[l].bg};color:${LANG[l].fg}">${LANG[l].nm}</span>`;
-const prBtn=p=>p?`<button class="pr" data-p="${p}">${p}</button>`:'<span class="pr" style="cursor:default;opacity:.7">praktik umum</span>';
+// Satu ikon ⓘ per paragraf (.pr~.pr disembunyikan); lembarnya memuat semua prinsip di paragraf itu. Tanpa prinsip = praktik umum, tanpa ikon.
+const prBtn=p=>p?`<button class="pr" data-p="${p}" aria-label="Dasar riset">i</button>`:'';
 function baris(p,l){
   const lf=l==='en'?[LAFAL_EN[p[0]],p[1]].filter(Boolean).join(' · '):p[1];
   return `<div class="ph"><button class="play" style="background:${LANG[l].c}" data-say="${esc(p[0])}" data-l="${l}" aria-label="Putar">▶</button>
@@ -1045,7 +1050,7 @@ function isiDetail(){
   ['dFase','dTips','dList'].forEach(k=>$(k).hidden=pl);$('dFase').style.display=pl?'none':'flex';$('dPola').hidden=!pl;if(pl)renderPola();
   $('dTag').outerHTML=`<span id="dTag">${tag(l)}</span>`;
   $('dFase').innerHTML=FASE.map(f=>`<button class="lnk" data-fase="${f.id}" style="${f.id===fs?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}">${f.nm}</button>`).join('');
-  $('dTips').innerHTML=(fs===1?aktif.tips:fs===2?TIPS2:fs===3?TIPS3:TIPS4).map(t=>`<li>${t[0]} ${prBtn(t[1])}</li>`).join('')+`<li>${KUNCI[l]} ${prBtn('P5')}</li>`;
+  const tp=fs===1?aktif.tips:fs===2?TIPS2:fs===3?TIPS3:TIPS4;$('dTips').innerHTML=tp.map(t=>`<li>${t[0]}</li>`).join('')+`<li>${KUNCI[l]} ${[...new Set([...tp.map(t=>t[1]),'P5'])].map(prBtn).join('')}</li>`;
   const fr=frasa(fs,id,l);$('dList').innerHTML=fr.length?fr.map(p=>baris(p,l)).join(''):`<p class="sub">Frasa bahasa ${LANG[l].nm} untuk fase ini belum tersedia. Pakai fase sebelumnya atau "Cara bilang ini?" (AI) di beranda.</p>`;
   if(id==='umum'&&SERING[l])$('dList').innerHTML+=`<h2 style="margin:18px 0 4px">Sering dibutuhkan</h2><p class="sub" style="margin:0">Untuk segala usia, di kegiatan apa pun. ${prBtn('')}</p>`+SERING[l].map(p=>baris(p,l)).join('');
 }
@@ -1226,14 +1231,16 @@ function renderTema(){
   const ci=CERITA.findIndex(c=>c.tema===T.nm);
   if(ci>=0)$('tmIde').innerHTML+=`<button class="lnk" data-crgo="${ci}" style="margin:10px 0 0 6px">Baca cerita: ${CERITA[ci].j}</button>`;
   const lg=LAGU.filter(s=>T.lagu.includes(s.id)&&L.includes(s.l));
-  $('tmLagu').innerHTML=lg.length?lg.map(kartuLagu).join(''):'<p class="sub">Tidak ada lagu khusus minggu ini; pakai lagu favorit dari halaman Lagu.</p>';
+  $('tmLagu').innerHTML=lg.length?lg.map(lipatLagu).join(''):'<p class="sub">Tidak ada lagu khusus minggu ini; pakai lagu favorit dari halaman Lagu.</p>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b){tmIdx=(tmIdx+ +b.dataset.tm+12)%12;renderTema();scrollTo(0,0)}});
 
 // ---- lagu ----
-const kartuLagu=s=>`<div class="card" style="margin-bottom:10px"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b>${s.j}</b>${tag(s.l)}</div><p class="sub">${s.a}</p>${s.b.map(r=>baris([r[0],r[1],''],s.l)).join('')}</div>`;
-const ytCari=j=>'https://www.youtube.com/results?search_query='+encodeURIComponent(j);
-const lipatLagu=s=>`<details class="card lg"><summary><b>${s.j}</b>${tag(s.l)}</summary><div class="bd"><p class="sub" style="margin-top:0">${s.a}</p>${s.b.map(r=>baris([r[0],r[1],''],s.l)).join('')}<a class="lnk" href="${ytCari(s.j)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;margin-top:10px;text-decoration:none">Cari melodinya di YouTube ↗</a></div></details>`;
+// yt = video yang pemiliknya mengizinkan penyematan (dicek 15 Des 2026). Dimuat hanya setelah ▶ ditekan. Di artifact iframe diblokir: tautan keluar.
+const DICLAUDE=!!(window.claude&&typeof claude.use==='function');
+const tblPutar=(u,j)=>DICLAUDE?`<a class="lgp" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Putar ${esc(j)} di YouTube atau Spotify">▶</a>`:`<button class="lgp" data-lgplay="${esc(u)}" data-lgj="${esc(j)}" aria-label="Putar ${esc(j)}">▶</button>`;
+const lipatLagu=s=>{const u='https://www.youtube.com/watch?v='+s.yt;return `<details class="card lg"><summary>${tblPutar(u,s.j)}<b>${s.j}</b>${tag(s.l)}</summary><div class="lgEmb"></div><div class="bd"><p class="sub" style="margin-top:0">${s.a}</p>${s.b.map(r=>baris([r[0],r[1],''],s.l)).join('')}<a class="lnk" href="${u}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;margin-top:10px;text-decoration:none">Buka di YouTube ↗</a></div></details>`};
+function stopLagu(){document.querySelectorAll('.lgEmb').forEach(x=>{if(x.innerHTML)x.innerHTML=''});document.querySelectorAll('.lgp.on').forEach(x=>{x.classList.remove('on');x.textContent='▶'})}
 let lgFil='';
 function embedDari(u){let m;u=String(u||'').trim();
   if((m=u.match(/^https:\/\/(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/))||(m=u.match(/^https:\/\/youtu\.be\/([A-Za-z0-9_-]{11})/)))return {jenis:'YouTube',src:'https://www.youtube-nocookie.com/embed/'+m[1],h:200,url:'https://www.youtube.com/watch?v='+m[1]};
@@ -1243,10 +1250,11 @@ function bersihLaguku(a){return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x.j=
 function renderLagu(){const L=famLangs();if(lgFil&&!L.includes(lgFil))lgFil='';
   $('lgFil').innerHTML=L.length>1?[['','Semua'],...L.map(l=>[l,LANG[l].nm])].map(x=>`<button class="lnk" data-lgf="${x[0]}" style="${x[0]===lgFil?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}">${x[1]}</button>`).join(''):'';
   $('lgList').innerHTML=LAGU.filter(s=>L.includes(s.l)&&(!lgFil||s.l===lgFil)).map(lipatLagu).join('');
-  const ku=bersihLaguku(S.laguku).filter(x=>LANG[x.l]&&(!lgFil||x.l===lgFil)),adaClaude=!!(window.claude&&typeof claude.use==='function');
-  $('lgKu').innerHTML=ku.map(x=>{const e=embedDari(x.u);return `<details class="card lg"><summary><b>${esc(x.j)}</b>${tag(x.l)}<span class="sub">${e.jenis}</span></summary><div class="bd" data-lgid="${esc(x.id)}">${adaClaude?'':`<button class="lnk" data-lgplay="${esc(x.id)}">▶ Putar di sini</button> `}<a class="lnk" href="${esc(e.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Buka di ${e.jenis} ↗</a> <button class="lnk" data-lgdel="${esc(x.id)}" aria-label="Hapus ${esc(x.j)}">Hapus</button><div class="lgEmb"></div></div></details>`}).join('')||'<p class="sub">Belum ada.</p>';
+  const ku=bersihLaguku(S.laguku).filter(x=>LANG[x.l]&&(!lgFil||x.l===lgFil));
+  $('lgKu').innerHTML=ku.map(x=>{const e=embedDari(x.u);return `<details class="card lg"><summary>${tblPutar(x.u,x.j)}<b>${esc(x.j)}</b>${tag(x.l)}</summary><div class="lgEmb"></div><div class="bd"><a class="lnk" href="${esc(e.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Buka di ${e.jenis} ↗</a> <button class="lnk" data-lgdel="${esc(x.id)}" aria-label="Hapus ${esc(x.j)}">Hapus</button></div></details>`}).join('');
   $('lgL').innerHTML=(L.length?L:Object.keys(LANG)).map(l=>`<option value="${l}">${LANG[l].nm}</option>`).join('');
 }
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.lg')&&!e.target.open&&e.target.querySelector('.lgp.on'))stopLagu()},true);
 function simpanLaguku(){S.laguku=bersihLaguku(S.laguku);simpanLokal();tulis('fam/lagu',{list:S.laguku})}
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-lgf]');if(f){lgFil=f.dataset.lgf;renderLagu();return}
@@ -1254,8 +1262,11 @@ document.addEventListener('click',e=>{
     if(!j||!em){$('lgMsg').textContent=!j?'Isi judul lagunya.':'Tautan belum dikenali. Pakai tautan video YouTube atau lagu/album/playlist Spotify (diawali https://).';return}
     S.laguku=[...bersihLaguku(S.laguku),{id:hash(em.url+Date.now()),j,l,u:em.url}];simpanLaguku();renderLagu();$('lgMsg').textContent='Lagu ditambahkan.';return}
   const d=e.target.closest('[data-lgdel]');if(d){S.laguku=bersihLaguku(S.laguku).filter(x=>x.id!==d.dataset.lgdel);simpanLaguku();renderLagu();return}
-  const pl=e.target.closest('[data-lgplay]');if(pl){const x=bersihLaguku(S.laguku).find(y=>y.id===pl.dataset.lgplay);if(!x)return;const em=embedDari(x.u),box=pl.parentElement.querySelector('.lgEmb');
-    box.innerHTML=`<iframe class="emb" src="${esc(em.src)}" style="height:${em.h}px" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" title="${esc(x.j)}"></iframe>`;pl.remove()}
+  const pl=e.target.closest('[data-lgplay]');if(pl){e.preventDefault();const on=pl.classList.contains('on');stopLagu();if(on)return;
+    const em=embedDari(pl.dataset.lgplay),d=pl.closest('details'),box=d.querySelector('.lgEmb');if(!em)return;d.open=true;
+    if(navigator.onLine===false){box.innerHTML='<p class="sub" style="padding:0 14px;margin:0 0 10px">Perlu internet untuk memutar lagu. Lirik dan ▶ per baris tetap bisa dipakai.</p>';return}
+    pl.classList.add('on');pl.textContent='■';
+    box.innerHTML=`<iframe class="emb" src="${esc(em.src+(em.jenis==='YouTube'?'?autoplay=1&playsinline=1&rel=0':''))}" style="${em.jenis==='YouTube'?'aspect-ratio:16/9;height:auto':'height:'+em.h+'px'}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="${esc(pl.dataset.lgj)}"></iframe>`}
 });
 
 
@@ -1431,11 +1442,11 @@ function bukaCetak(){const c=CERITA[crIdx],n=hal(c).length+1,md=crModeNow(),gb=G
     <button class="btn" data-crprint style="background:var(--pri);width:100%;margin-top:12px">Cetak / simpan PDF</button>
     <div class="sub" id="crPrMsg" style="margin-top:8px">Mau PDF? Di jendela cetak, pilih tujuan "Simpan sebagai PDF". ${crCetak.uk!=='a5'?'Potong di garis putus-putus, urutkan, lalu jepret.':''}</div></div></div>`;
   $('cetakDlg').style.display='block'}
-function bukaPrinsip(id){const r=PRIN.find(x=>x[0]===id);if(!r)return;
+function bukaPrinsip(ids){const R=ids.map(id=>PRIN.find(x=>x[0]===id)).filter(Boolean);if(!R.length)return;
   $('cetakDlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg-in">
-    <div class="crt"><h2 id="dlgT" style="margin:0">${r[0]} · ${esc(r[1])}</h2><button class="lnk" data-dlgx aria-label="Tutup">✕</button></div>
-    <p style="margin:10px 0">${r[2]}</p><p class="sub">Sumber: ${r[3].map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}</p>
-    <button class="btn" style="background:var(--pri);width:100%;margin-top:8px" data-dlgx>${curView==='vMulai'?'Kembali ke panduan':'Kembali ke sesi'}</button></div></div>`;
+    <div class="crt"><h2 id="dlgT" style="margin:0">Dasar riset</h2><button class="lnk" data-dlgx aria-label="Tutup">✕</button></div>
+    ${R.map(r=>`<div class="prin"><b>${esc(r[1])}</b><div>${r[2]}</div><div class="f">Sumber: ${r[3].map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}</div></div>`).join('')}
+    ${curView==='vMulai'||mulai||curView==='vRiset'?'':`<button class="lnk" data-prall="${R[0][0]}" style="margin-top:12px">Lihat semua dasar riset</button>`}</div></div>`;
   $('cetakDlg').style.display='block'}
 function tutupDlg(){$('cetakDlg').style.display='none';$('cetakDlg').innerHTML=''}
 // buka cerita = satu langkah riwayat, supaya tombol Kembali (app & HP) kembali ke daftar cerita
@@ -1611,7 +1622,7 @@ $('preEn').onclick=()=>pakaiPreset('en');$('preDe').onclick=()=>pakaiPreset('de'
 
 // ---- riset ----
 function renderRiset(p){
-  $('riset').innerHTML=PRIN.map(r=>`<div class="prin" id="${r[0]}"><b>${r[0]} · ${r[1]}</b><div>${r[2]}</div><div class="f">Sumber: ${r[3].map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(', ')}</div><div class="f">Di app: ${r[4]}</div></div>`).join('');
+  $('riset').innerHTML=PRIN.map(r=>`<div class="prin" id="${r[0]}"><b>${r[1]}</b><div>${r[2]}</div><div class="f">Sumber: ${r[3].map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(', ')}</div><div class="f">Di app: ${r[4]}</div></div>`).join('');
   if(p){const el=$(p);if(el){el.scrollIntoView();el.classList.add('hl')}}
 }
 
