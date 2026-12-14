@@ -61,6 +61,7 @@ h1{font-size:24px;margin:4px 0 2px;line-height:1.1;letter-spacing:-.02em}
 h2{font-size:17px;margin:26px 0 6px;color:var(--ink);font-weight:650;letter-spacing:-.01em}
 a{color:var(--prt)}
 .sub{color:var(--mute);font-size:13px}
+.plk{display:flex;flex-wrap:wrap;gap:7px}.gk{font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:3px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px}
 .top>div:last-child{flex-wrap:wrap}
@@ -305,6 +306,8 @@ input[type=search]{width:100%}
   <button class="back" data-back>‹ Kembali</button>
   <h1 id="dJudul"></h1>
   <span class="tag" id="dTag"></span>
+  <div id="dMode"></div>
+  <div id="dPola" hidden></div>
   <div id="dFase" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div>
   <ul class="tips" id="dTips"></ul>
   <div class="card" style="margin-top:12px" id="dList"></div>
@@ -442,7 +445,9 @@ const PRIN=[
  ['P16','Menguji diri lebih melekat daripada membaca ulang','Peserta yang menguji diri mengingat lebih banyak setelah 2 hari dan 1 minggu dibanding yang hanya membaca ulang, walau membaca ulang tampak lebih baik pada tes langsung.',[['Roediger & Karpicke (2006)','https://pubmed.ncbi.nlm.nih.gov/16507066/']],'Latihan Ayah: lihat arti, ucapkan sendiri dulu, baru buka jawaban.'],
  ['P17','Belajar berjarak lebih awet daripada sekaligus','Sintesis 839 pengukuran dari 317 eksperimen: belajar yang diberi jeda menghasilkan ingatan lebih awet, dan jeda terbaik makin panjang bila ingin ingat lebih lama.',[['Cepeda dkk. (2006)','https://pubmed.ncbi.nlm.nih.gov/16719566/']],'Latihan Ayah: kartu diingat muncul lagi setelah 1, 3, 7, 14, lalu 30 hari; maksimal 5 kartu baru per hari.'],
  ['P18','Bercerita ulang secara rinci (elaborative reminiscing)','Ibu yang dilatih membicarakan kejadian lampau secara rinci membuat anak lebih baik dalam ingatan dan bercerita; 15 bulan kemudian ibu-ibu itu masih lebih rinci.',[['Reese & Newcombe (2007)','https://narrativestudies.lib.unb.ca/bibcite/reference/30774']],'Frasa fase 3–5 tahun: "Tell me three things that happened today", "Remember when…".'],
- ['P19','Percakapan bolak-balik lebih penting dari jumlah kata','Pada 36 anak usia 4–6 tahun, jumlah giliran bicara dengan orang dewasa berkaitan dengan aktivitas otak area bahasa dan skor bahasa, terlepas dari status ekonomi dan jumlah kata.',[['Romeo dkk. (2018)','https://pmc.ncbi.nlm.nih.gov/articles/PMC5945324']],'Frasa fase 3–5 tahun berupa pertanyaan terbuka yang mengajak anak menjawab panjang.']
+ ['P19','Percakapan bolak-balik lebih penting dari jumlah kata','Pada 36 anak usia 4–6 tahun, jumlah giliran bicara dengan orang dewasa berkaitan dengan aktivitas otak area bahasa dan skor bahasa, terlepas dari status ekonomi dan jumlah kata.',[['Romeo dkk. (2018)','https://pmc.ncbi.nlm.nih.gov/articles/PMC5945324']],'Frasa fase 3–5 tahun berupa pertanyaan terbuka yang mengajak anak menjawab panjang.'],
+ ['P20','Ucapan ke anak banyak memakai pola yang sama','Pada 12 ibu berbahasa Inggris, 51% ucapan ke anak diawali salah satu dari 52 pola, misalnya "Where is the…?". Datanya bahasa Inggris; penerapannya ke bahasa Jerman dan ke orang tua yang sedang belajar adalah penalaran kami.',[['Cameron-Faulkner, Lieven & Tomasello (2003)','https://scholars.duke.edu/individual/pub1458061']],'Ganti katanya: satu pola dipakai dengan banyak kata.'],
+ ['P21','Kata baru lebih mudah dipelajari bila diulang di kalimat yang berurutan','Pada 40 anak usia 24–35 bulan, kata baru lebih mudah dipelajari saat muncul di tiga kalimat beruntun daripada tersebar. Efeknya hanya terlihat pada separuh anak yang lebih tua, dan penelitiannya di laboratorium, bukan di rumah.',[['Schwab & Lew-Williams (2016)','https://pmc.ncbi.nlm.nih.gov/articles/PMC5651173']],'Ucapkan berurutan: satu kata dipakai di empat kalimat beruntun.']
 ];
 
 const ACTS=[
@@ -879,7 +884,7 @@ function renderBelajar(){
     +liRow('vTema','tema','Tema minggu ini',tm.nm+' · '+tm.kata.length+' kata','de')
     +liRow('vCerita','buku','Baca bersama',CERITA.length+' cerita bergambar, bisa dicetak','en')
     +liRow('vLagu','lagu','Lagu & sajak',LAGU.filter(x=>L.includes(x.l)).length+' lagu tradisional','ar')
-    +(L.some(l=>NAIK[l])?liRow('vNaik','riset','Ayah naik level',`Jerman A1 → B1 · ${Object.values((S.plan.naik||{}).de||{}).filter(v=>v==='selesai').length} dari ${NAIK.de.length} unit`,'de'):'')
+    +(L.some(l=>NAIK[l])?liRow('vNaik','riset','Ayah naik level',`Tata bahasa Jerman untuk bicara ke anak · ${Object.values((S.plan.naik||{}).de||{}).filter(v=>v==='selesai').length} dari ${NAIK.de.length} unit`,'de'):'')
     +liRow('vCari','kata','Cari tahu bareng','Saat kamu belum tahu nama sesuatu','ar')
     +liRow('vTanggap','tanggap','Pelatih tanggapan','Kalau anak menjawab pakai bahasa Indonesia','en')
     +liRow('vKata','kata','Kata pertama anak',nU+' kata sudah diucap','de');
@@ -910,7 +915,7 @@ function renderLainnya(){const bl=usiaBulan(),lok=!(window.claude&&typeof claude
   $('more').innerHTML='<div class="lst">'+liRow('vProfil','anak','Anak & kamu',(bl===null||bl<0?'Usia anak belum diisi':'Anak '+bl+' bulan')+' · '+esc(nama),'de')
     +liRow('vPlan','plan','Rencana bahasa','Bahasa per kegiatan, target, jangkar','en')
     +liRow('vKata','kata','Kata pertama anak','99 kata dalam 11 kategori','de')
-    +liRow('vRiset','riset','Dasar riset','19 prinsip dan sumber jurnalnya','ar')+'</div><div class="lst">'
+    +liRow('vRiset','riset','Dasar riset','21 prinsip dan sumber jurnalnya','ar')+'</div><div class="lst">'
     +liRow('vTampilan','tampilan','Tampilan','Warna tema, mode gelap, Si Jambul','en')
     +(lok?liRow('vCadangan','cadangan','Cadangan data','Unduh atau pulihkan data di HP ini','ar'):'')
     +liRow('vTentang','tentang','Tentang Bahasa Ayah','Sinkron, catatan frasa, ulangi panduan awal','de')+'</div>';
@@ -940,8 +945,83 @@ function buka(id,l){
   $('dJudul').textContent=aktif.nm;
   isiDetail();setBtn();
 }
+// ---- pola kalimat: satu kata dipilih, semua kalimat ikut berubah (P20 pola, P21 rangkaian) ----
+// Kata: [id, Inggris, lafal, jamakEn, Jerman, lafal, gender m/f/n/p, datif jamak, lafalnya]
+// Pola: [tingkat, kelompok, Inggris, lafal, Jerman, lafal, Indonesia, kecuali]
+const BENTUK={m:{d:['der','den','dem'],e:'ein',y:'dein',er:'er',ihn:'ihn'},f:{d:['die','die','der'],e:'eine',y:'deine',er:'sie',ihn:'sie'},n:{d:['das','das','dem'],e:'ein',y:'dein',er:'es',ihn:'es'},p:{d:['die','die','den'],e:'',y:'deine',er:'sie',ihn:'sie'}};
+const LFB={der:'der',den:'den',dem:'dem',die:'di',das:'das',ein:'ain',eine:'ai-ne',dein:'dain',deine:'dai-ne',er:'eer',ihn:'iin',sie:'zii',es:'es','':''};
+const PTK=['Pendek','Sedang','Panjang'];
+const POLA={
+mandi:{grup:[['tubuh','Bagian tubuh',[
+ ['perut','tummy','ta-mi',0,'Bauch','baukh','m'],['hidung','nose','nouz',0,'Nase','na-ze','f'],['wajah','face','feis',0,'Gesicht','ge-zikht','n'],['rambut','hair','heer',0,'Haare','ha-re','p'],['tangan','hands','hens',1,'Hände','hen-de','p'],['kaki','feet','fiit',1,'Füße','fü-se','p'],['punggung','back','bek',0,'Rücken','rü-ken','m'],['lengan','arms','arms',1,'Arme','ar-me','p'],['telinga','ears','iirz',1,'Ohren','oo-ren','p'],['jari kaki','toes','touz',1,'Zehen','tse-en','p']]],
+ ['benda','Benda di kamar mandi',[
+ ['bebek','duck','dak',0,'Ente','en-te','f'],['kapal','boat','bout',0,'Boot','boot','n'],['gelas','cup','kap',0,'Becher','be-kha','m'],['spons','sponge','spanj',0,'Schwamm','syvam','m'],['handuk','towel','tau-el',0,'Handtuch','hant-tukh','n'],['sabun','soap','soup',0,'Seife','zai-fe','f']]]],
+pola:[
+ [0,'tubuh','Where{S} {Y}?','weer{S} {Y}?','Wo {V} {Y}?','vo {V} {Y}','Mana {N}mu?'],
+ [0,'tubuh','Here{S} {Y}!','hiir{S} {Y}','Hier {V} {Y}!','hiir {V} {Y}','Ini {N}mu!'],
+ [1,'tubuh',"Now I'm washing {Y}.",'nau aim wo-sying {Y}','Jetzt wasche ich dir {T4}.','yetst va-sye ikh dir {T4}','Sekarang Ayah cuci {N}mu.'],
+ [1,'tubuh','{Y} {V} all wet!','{Y} {V} ol wet','{Y} {V} ganz nass!','{Y} {V} gants nas','{N}mu basah semua!'],
+ [1,'tubuh','Do you want to wash {Y} yourself?','du yu wont tu wosy {Y} yor-self','Möchtest du dir {T4} selbst waschen?','mökh-test du dir {T4} zelpst va-syen','Mau cuci {N}mu sendiri?',['punggung']],
+ [2,'tubuh','First we wash {Y}, then we rinse {it}.','ferst wi wosy {Y}, den wi rins {it}','Zuerst waschen wir {T4}, dann spülen wir {ihn} ab.','tsu-eerst va-syen vir {T4}, dan sypüü-len vir {ihn} ap','Pertama kita cuci {N}mu, lalu kita bilas.'],
+ [2,'tubuh',"When {Y} {V} clean, we'll get out.",'wen {Y} {V} kliin, wil get aut','Wenn {Y} sauber {V}, gehen wir raus.','ven {Y} zau-ba {V}, gee-en vir raus','Kalau {N}mu sudah bersih, kita keluar.'],
+ [2,'tubuh',"Let's dry {Y} so you don't get cold.",'lets drai {Y} sou yu dount get kould','Wir trocknen dir {T4} ab, damit dir nicht kalt wird.','vir trok-nen dir {T4} ap, da-mit dir nikht kalt virt','Kita keringkan {N}mu supaya kamu tidak kedinginan.'],
+ [0,'benda','Look, {A}!','luk, {A}','Schau mal, {E}!','syau mal, {E}','Lihat, {N}!',['sabun']],
+ [0,'benda','Where{S} {T}?','weer{S} {T}','Wo {V} {T1}?','vo {V} {T1}','Mana {N}nya?'],
+ [1,'benda','Can you give me {T}?','ken yu giv mi {T}','Gibst du mir {T4}?','gipst du mir {T4}','Bisa kasih {N}nya ke Ayah?'],
+ [1,'benda','Do you want to hold {T}?','du yu wont tu hould {T}','Möchtest du {T4} halten?','mökh-test du {T4} hal-ten','Mau pegang {N}nya?'],
+ [2,'benda','Does {T} float or sink?','daz {T} flout or singk','Schwimmt {T1} oder geht {er} unter?','syvimt {T1} o-da geet {er} un-ta','{N}nya mengapung atau tenggelam?',['handuk']],
+ [2,'benda',"Put {T} away, then we'll get out.",'put {T} e-wei, den wil get aut','Räum {T4} weg, dann gehen wir raus.','roim {T4} vek, dan gee-en vir raus','Simpan {N}nya, lalu kita keluar.',['handuk']],
+ [2,'benda',"When you're done, give me {T}.",'wen yur dan, giv mi {T}','Wenn du fertig bist, gibst du mir {T4}.','ven du fer-tikh bist, gipst du mir {T4}','Kalau sudah selesai, kasih {N}nya ke Ayah, ya.']],
+urut:{tubuh:[['Where{S} {Y}?','weer{S} {Y}','Wo {V} {Y}?','vo {V} {Y}','Mana {N}mu?'],['There{S} {Y}!','deer{S} {Y}','Da {V} {Y}!','da {V} {Y}','Itu {N}mu!'],["Let's wash {Y}.",'lets wosy {Y}','Wir waschen {T4}.','vir va-syen {T4}','Kita cuci {N}mu.'],['All done! {Y} {V} clean.','ol dan! {Y} {V} kliin','Fertig! {Y} {V} sauber.','fer-tikh! {Y} {V} zau-ba','Selesai! {N}mu bersih.']],
+ benda:[['Where{S} {T}?','weer{S} {T}','Wo {V} {T1}?','vo {V} {T1}','Mana {N}nya?'],['There{S} {T}!','deer{S} {T}','Da {V} {T1}!','da {V} {T1}','Itu {N}nya!'],['{T} {V} wet.','{T} {V} wet','{T1} {V} nass.','{T1} {V} nas','{N}nya basah.'],['Bye-bye, {W}!','bai-bai, {W}','Tschüss, {W}!','tsyüs, {W}','Dadah, {N}!']]}},
+main:{grup:[['benda','Mainan',[
+ ['bola','ball','bol',0,'Ball','bal','m'],['mobil','car','kar',0,'Auto','au-to','n'],['boneka','doll','dol',0,'Puppe','pu-pe','f'],['boneka beruang','teddy','te-di',0,'Teddy','te-di','m'],['buku','book','buk',0,'Buch','buukh','n'],['balok','blocks','bloks',1,'Bausteine','bau-sytai-ne','p','Bausteinen','bau-sytai-nen'],['kereta','train','trein',0,'Zug','tsuuk','m'],['kucing','cat','ket',0,'Katze','kat-se','f'],['anjing','dog','dog',0,'Hund','hunt','m'],['kerincingan','rattle','re-tel',0,'Rassel','ra-sel','f']]]],
+pola:[
+ [0,'benda','Look, {A}!','luk, {A}','Schau mal, {E}!','syau mal, {E}','Lihat, {N}!'],
+ [0,'benda','Where{S} {T}?','weer{S} {T}','Wo {V} {T1}?','vo {V} {T1}','Mana {N}nya?'],
+ [0,'benda','Here{S} {T}!','hiir{S} {T}','Hier {V} {T1}!','hiir {V} {T1}','Ini {N}nya!'],
+ [1,'benda','Can you give me {T}?','ken yu giv mi {T}','Gibst du mir {T4}?','gipst du mir {T4}','Bisa kasih {N}nya ke Ayah?'],
+ [1,'benda',"I'm hiding {T}. Can you find {it}?",'aim hai-ding {T}. ken yu faind {it}','Ich verstecke {T4}. Findest du {ihn}?','ikh fer-syte-ke {T4}. fin-dest du {ihn}','Ayah sembunyikan {N}nya. Bisa kamu cari?'],
+ [1,'benda','Do you want {T} or {T2}?','du yu wont {T} or {T2}','Möchtest du {T4} oder {U4}?','mökh-test du {T4} o-da {U4}','Mau {N} atau {N2}?'],
+ [2,'benda','What can we do with {T}?','wot ken wi du with {T}','Was können wir mit {T3} machen?','vas kö-nen vir mit {T3} ma-khen','Kita bisa main apa dengan {N}nya?'],
+ [2,'benda',"Put {T} in the box, then we'll get something else.",'put {T} in de boks, den wil get sam-thing els','Tu {T4} in die Kiste, dann holen wir etwas anderes.','tuu {T4} in di kis-te, dan hoo-len vir et-vas an-de-res','Taruh {N}nya di kotak, lalu kita ambil yang lain.'],
+ [2,'benda','Why do you like {T} so much?','wai du yu laik {T} sou mach','Warum magst du {T4} so gern?','va-rum maakst du {T4} zo gern','Kenapa kamu suka sekali {N}nya?']],
+urut:{benda:[['Where{S} {T}?','weer{S} {T}','Wo {V} {T1}?','vo {V} {T1}','Mana {N}nya?'],['There{S} {T}!','deer{S} {T}','Da {V} {T1}!','da {V} {T1}','Itu {N}nya!'],["I'm taking {T}.",'aim tei-king {T}','Ich nehme {T4}.','ikh nee-me {T4}','Ayah ambil {N}nya.'],['Now you have {T}!','nau yu hev {T}','Jetzt hast du {T4}!','yetst hast du {T4}','Sekarang {N}nya di kamu!']]}}
+};
+// Tanda \u0001…\u0002 membungkus bagian yang berubah, dipakai untuk menebalkan.
+function isiPola(t,l,w,w2){const en=l==='en',k=a=>'\u0001'+a.trim()+'\u0002',kap=s=>s.replace(/(^|[.!?] )(\u0001?)([a-zäöü])/g,(_,a,b,c)=>a+b+c.toUpperCase());
+  const de=(x,i)=>{const B=BENTUK[x[6]],dp=x[6]==='p'&&i===2;return [B.d[i]+' '+(dp?x[7]:x[4]),LFB[B.d[i]]+' '+(dp?x[8]:x[5])]};
+  const B=BENTUK[w[6]],jm=en?w[3]:w[6]==='p',m=en?{S:[jm?' are':"'s",jm?' ar':'s'],V:jm?['are','ar']:['is','iz'],it:jm?['them','dem']:['it','it'],Y:['your '+w[1],'yor '+w[2]],T:['the '+w[1],'de '+w[2]],T2:['the '+w2[1],'de '+w2[2]],A:jm?[w[1],w[2]]:['a '+w[1],'e '+w[2]],W:[w[1],w[2]]}
+    :{V:jm?['sind','zint']:['ist','ist'],Y:[B.y+' '+w[4],LFB[B.y]+' '+w[5]],T1:de(w,0),T4:de(w,1),T3:de(w,2),U4:de(w2,1),E:[B.e+' '+w[4],LFB[B.e]+' '+w[5]],er:[B.er,LFB[B.er]],ihn:[B.ihn,LFB[B.ihn]],W:[w[4],w[5]]};
+  const ubah=new Set(['S','Y','T','T2','A','W','T1','T3','T4','U4','E','er','ihn','it','V']);
+  const f=(s,j)=>s.replace(/\{(\w+)\}/g,(_,q)=>ubah.has(q)&&q!=='S'?k(m[q][j]):m[q][j]),o=en?0:2;
+  return {t:kap(f(t[o],0)),l:f(t[o+1],1).replace(/[\u0001\u0002?]/g,''),a:kap(t[4].replace(/\{N2\}/g,w2[0]).replace(/\{N\}/g,w[0]))}}
+const polosin=s=>s.replace(/[\u0001\u0002]/g,'');
+let dMode='frasa',plK={},plTk=null;
+const plTkNow=()=>plTk!==null?plTk:({dasar:1,lancar:2}[S.plan.lv]||0);
+const tebal=s=>esc(s).replace(/\u0001/g,'<b class="gk">').replace(/\u0002/g,'</b>');
+function barisPola(r,l){return `<div class="ph"><button class="play" style="background:${LANG[l].c}" data-say="${esc(polosin(r.t))}" data-l="${l}" aria-label="Putar">▶</button><div><div class="t" style="font-weight:500">${tebal(r.t)}</div><div class="l">${esc(r.l)}</div><div class="a">${esc(polosin(r.a))}</div></div></div>`}
+function plPilih(P){const semua=P.grup.flatMap(([g,,W])=>W.map((w,i)=>({g,w,w2:W[(i+1)%W.length]})));return semua[(plK[aktif.id]||0)%semua.length]}
+function plJumlah(P){return P.grup.reduce((s,[g,,W])=>s+W.reduce((a,w)=>a+P.pola.filter(p=>p[1]===g&&!(p[7]||[]).includes(w[0])).length,0),0)}
+function catatanKata(w,l){if(l!=='de')return '';const n=w[4],o={m:`Kata "der". Saat dicuci, diambil, atau dicari, berubah jadi "den ${n}".`,f:`Kata "die". Saat dicuci, diambil, atau dicari, tetap "die ${n}".`,n:`Kata "das". Saat dicuci, diambil, atau dicari, tetap "das ${n}".`,p:`Kata jamak. Artikelnya "die", dan "ist" jadi "sind".`}[w[6]];
+  return `<p class="sub" style="margin:10px 0 0"><b style="color:var(--ink)">${esc(BENTUK[w[6]].d[0]+' '+n)}</b> · ${o}</p>`}
+function renderPola(){const P=POLA[aktif.id],l=aktifL,{g,w,w2}=plPilih(P),tk=plTkNow();let n=-1;
+  $('dPola').innerHTML=`<p class="sub" style="margin:12px 0 0">Pilih satu kata, semua kalimat ikut berubah. Ada ${plJumlah(P)} kalimat dari ${P.pola.length} pola. ${prBtn('P20')}</p>
+    ${P.grup.map(([,nm,W])=>`<h2>${nm}</h2><div class="plk">${W.map(x=>{n++;const on=x===w;return `<button class="lnk" data-plk="${n}" aria-pressed="${on}" style="${on?`background:${LANG[l].c};border-color:${LANG[l].c};color:#fff`:''}">${esc(x[0])}</button>`}).join('')}</div>`).join('')}
+    ${catatanKata(w,l)}
+    <h2>Ucapkan berurutan ${prBtn('P21')}</h2><p class="sub" style="margin:0 0 8px">Kata yang sama di beberapa kalimat beruntun. Beri jeda supaya anak sempat menoleh atau menjawab.</p>
+    <div class="card">${P.urut[g].map(t=>barisPola(isiPola(t,l,w,w2),l)).join('')}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px"><h2 style="margin:0">Variasi kalimat</h2><button class="lnk" data-plk="${((plK[aktif.id]||0)+1)%(n+1)}">Kata lain ›</button></div><div class="seg" role="group" aria-label="Panjang kalimat">${PTK.map((t,i)=>`<button class="${i===tk?'on':''}" data-pltk="${i}" aria-pressed="${i===tk}">${t}</button>`).join('')}</div>
+    <p class="sub" style="margin:8px 0">Pilih sesuai kemampuanmu, bukan usia anak.</p>
+    <div class="card">${P.pola.filter(p=>p[0]===tk&&p[1]===g&&!(p[7]||[]).includes(w[0])).map(p=>barisPola(isiPola(p.slice(2),l,w,w2),l)).join('')}</div>`}
+document.addEventListener('click',e=>{let x;if(!aktif)return;
+  if(x=e.target.closest('[data-dm]')){dMode=x.dataset.dm;isiDetail();return}
+  if(x=e.target.closest('[data-plk]')){plK[aktif.id]=+x.dataset.plk;renderPola();return}
+  if(x=e.target.closest('[data-pltk]')){plTk=+x.dataset.pltk;renderPola()}});
 function isiDetail(){
-  const id=aktif.id,l=aktifL,fs=faseNow();
+  const id=aktif.id,l=aktifL,fs=faseNow(),ada=!!POLA[id]&&l!=='ar',pl=ada&&dMode==='pola';
+  $('dMode').innerHTML=ada?`<div class="seg" role="group" aria-label="Jenis latihan" style="margin-top:12px">${[['frasa','Frasa siap pakai'],['pola','Ganti katanya']].map(([k,t])=>`<button class="${(k==='pola')===pl?'on':''}" data-dm="${k}" aria-pressed="${(k==='pola')===pl}">${t}</button>`).join('')}</div>`:'';
+  ['dFase','dTips','dList'].forEach(k=>$(k).hidden=pl);$('dFase').style.display=pl?'none':'flex';$('dPola').hidden=!pl;if(pl)renderPola();
   $('dTag').outerHTML=`<span id="dTag">${tag(l)}</span>`;
   $('dFase').innerHTML=FASE.map(f=>`<button class="lnk" data-fase="${f.id}" style="${f.id===fs?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}">${f.nm}</button>`).join('');
   $('dTips').innerHTML=(fs===1?aktif.tips:fs===2?TIPS2:fs===3?TIPS3:TIPS4).map(t=>`<li>${t[0]} ${prBtn(t[1])}</li>`).join('')+`<li>${KUNCI[l]} ${prBtn('P5')}</li>`;
