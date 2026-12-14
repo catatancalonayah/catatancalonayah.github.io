@@ -1,10 +1,15 @@
-const CACHE='bahasa-ayah-4ad09c55b3';
+const CACHE='bahasa-ayah-fd1bfe2516';
 const FILES=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bahasa-ayah-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // Halaman: coba jaringan dulu (supaya update cepat), kalau offline pakai cache. File lain: cache dulu.
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put('index.html',c));return res}).catch(()=>caches.match('index.html')));return}
+  if(r.mode==='navigate'){e.respondWith((async()=>{
+    const simpan=()=>caches.match('index.html',{cacheName:CACHE});
+    const jaringan=fetch(r.url,{cache:'no-cache'}).then(async res=>{if(!res.ok)throw 0;const c=res.clone();(await caches.open(CACHE)).put('index.html',c);return res});
+    e.waitUntil(jaringan.catch(()=>{}));
+    // sinyal lemah: setelah 4 detik pakai salinan di HP; halaman galat server tidak pernah disimpan
+    return Promise.race([jaringan,new Promise(y=>setTimeout(y,4000))]).then(x=>x||simpan()).then(x=>x||jaringan).catch(async()=>(await simpan())||Response.error())})());return}
   e.respondWith(caches.match(r).then(m=>m||fetch(r)));
 });

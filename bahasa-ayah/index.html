@@ -667,7 +667,7 @@ const TEMA=[
  {nm:'Bersih & kotor',kata:['mandi','cuci','kotor','bersih','basah','dingin','panas'],act:'mandi',lagu:['entchen'],ide:'Main air di baskom: basah atau kering, dingin atau hangat.'},
  {nm:'Malam & tidur',kata:['tidur','bulan','bintang','piyama','kasur','buku'],act:'tidur',lagu:['twinkle','schlaf'],ide:'Baca buku yang sama tiga malam berturut-turut dan tanyakan hal yang sama tentang gambarnya.'}
 ];
-const temaMinggu=()=>{const s=new Date('2026-01-05T12:00'),d=new Date();return ((Math.floor((d-s)/(7*864e5))%12)+12)%12};
+const temaMinggu=()=>{const s=new Date('2026-01-05T12:00'),d=new Date();d.setHours(12,0,0,0);return ((Math.floor(Math.round((d-s)/864e5)/7)%12)+12)%12};
 
 // ===== Pelatih tanggapan 2–3 tahun (P9 Lanza, P11 recast). [ucapan anak, en tebak, lafal, en perluas, lafal, de tebak, lafal, de perluas, lafal, catatan?]
 const TANGGAP=[
@@ -774,7 +774,10 @@ if(!S||!S.plan){
 }
 // Edisi publik: rencana multibahasa lama dijadikan Inggris semua. Salinan aslinya disimpan sekali; catatan menit bahasa lain tetap utuh.
 if(SATU&&[...(S.plan.langs||[]),...Object.values(S.plan.map||{})].some(l=>l&&l!=='en')){if(!ls.get('bahasaAyah.v2.multi'))ls.set('bahasaAyah.v2.multi',JSON.stringify(S));S.plan=bersihPlan(S.plan)}
-S.plans=S.plans||{};S.plans[me]=S.plan;
+// Data tersimpan yang tidak lengkap dirapikan, supaya app tetap terbuka.
+{const ob=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};S.plan=bersihPlan(S.plan);S.setelan=ob(S.setelan);S.setelan.target=ob(S.setelan.target);S.plans=ob(S.plans);
+S.logs=Object.fromEntries(Object.entries(ob(S.logs)).filter(([,d])=>d&&typeof d.tgl==='string').map(([k,d])=>[k,Object.assign(d,{m:ob(d.m),cek:ob(d.cek)})]))}
+S.plans[me]=S.plan;
 const simpanLokal=()=>ls.set('bahasaAyah.v2',JSON.stringify(S));
 simpanLokal();
 
@@ -800,10 +803,12 @@ const tgt=l=>Math.max(5,+(S.setelan.target||{})[l]||30);
 // ---- navigasi ----
 let aktif=null,aktifL='en',mulai=null,tick=null;
 const TABS=['vHome','vKegiatan','vBelajar','vProgres','vLainnya'];let lastTab='vHome',curView=null,pendP=null,stk=[];
-const VIEWS=new Set([...document.querySelectorAll('.view')].map(x=>x.id));
+const VIEWS=new Set([...document.querySelectorAll('.view')].map(x=>x.id).filter(v=>!(SATU&&v==='vNaik')));
 function go(v,p){if(!VIEWS.has(v))v='vHome';pendP=p||null;if(location.hash!=='#'+v){try{stk.push(v);location.hash=v;setTimeout(()=>{if(curView!==v){show(v,pendP);pendP=null}},60);return}catch(e){}}show(v,pendP)}
 function show(v,p){
   if(!VIEWS.has(v)||(v==='vDetail'&&!aktif))v=lastTab;
+  if($('cetakDlg').innerHTML&&!$('cetakDlg').querySelector('[data-ssm]'))tutupDlg();
+  if(v!=='vDetail')faseSel=null; // pilihan usia hanya berlaku di halaman kegiatan
   if(mulai)stop();stopLagu();
   curView=v;if(TABS.includes(v))lastTab=v;
   document.querySelectorAll('.view').forEach(x=>{const on=x.id===v;x.style.display=on?'block':'none';x.classList.toggle('in',on)});
@@ -842,10 +847,14 @@ function tanpaSuara(teks,lang,auto){
     <p class="sub">Nama menu bisa sedikit berbeda. Setelah dipasang, tutup lalu buka lagi app ini.</p>
     <p class="sub"><a href="${esc(gt)}" target="_blank" rel="noopener">Dengar kalimat ini di Google Terjemahan ›</a> (kalimatnya dikirim ke Google)</p></div></div>`;
   $('cetakDlg').style.display='block'}
-function ucap(teks,lang,r,auto){r=+r||.85;
+// Suara pertama di daftar HP bisa beraksen lain atau suara lelucon (iPhone/Mac), jadi dipilih: aksen baku dulu, lalu yang berkualitas.
+function pilihSuara(D,lang){const kd=v=>v.lang.replace('_','-').toLowerCase(),bk=LANG[lang].tts.toLowerCase(),
+  nilai=v=>(kd(v)===bk?4:0)+(/natural|enhanced|premium|siri|google|samantha/i.test(v.name)?2:0)+(v.default?1:0)-(/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name)?8:0);
+  return D.filter(v=>kd(v).split('-')[0]===lang).sort((a,b)=>nilai(b)-nilai(a))[0]}
+function ucap(teks,lang,r,auto){stopLagu();r=+r||.85;
   teks=teks.replace(/^…\s*/,'');
   const ss='speechSynthesis' in window?speechSynthesis:null,daftar=ss?ss.getVoices():[];
-  const v=daftar.find(v=>v.lang.replace('_','-').toLowerCase().split('-')[0]===lang);
+  const v=pilihSuara(daftar,lang);
   if(!v&&TTS){TTS.speak(teks,{language:lang,rate:r}).catch(e=>{if(e&&e.code==='not_granted')TTS=null;tanpaSuara(teks,lang,auto)});return}
   // daftar kosong = HP belum melaporkan suaranya; tetap dicoba dengan kode bahasa yang benar
   if(!ss||(!v&&daftar.length)){tanpaSuara(teks,lang,auto);return}
@@ -1051,8 +1060,8 @@ function isiDetail(){
   $('dTag').outerHTML=`<span id="dTag">${tag(l)}</span>`;
   $('dFase').innerHTML=FASE.map(f=>`<button class="lnk" data-fase="${f.id}" style="${f.id===fs?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}">${f.nm}</button>`).join('');
   const tp=fs===1?aktif.tips:fs===2?TIPS2:fs===3?TIPS3:TIPS4;$('dTips').innerHTML=tp.map(t=>`<li>${t[0]}</li>`).join('')+`<li>${KUNCI[l]} ${[...new Set([...tp.map(t=>t[1]),'P5'])].map(prBtn).join('')}</li>`;
-  const fr=frasa(fs,id,l);$('dList').innerHTML=fr.length?fr.map(p=>baris(p,l)).join(''):`<p class="sub">Frasa bahasa ${LANG[l].nm} untuk fase ini belum tersedia. Pakai fase sebelumnya atau "Cara bilang ini?" (AI) di beranda.</p>`;
-  if(id==='umum'&&SERING[l])$('dList').innerHTML+=`<h2 style="margin:18px 0 4px">Sering dibutuhkan</h2><p class="sub" style="margin:0">Untuk segala usia, di kegiatan apa pun. ${prBtn('')}</p>`+SERING[l].map(p=>baris(p,l)).join('');
+  const fr=frasa(fs,id,l);$('dList').innerHTML=fr.length?fr.map(p=>baris(p,l)).join(''):`<p class="sub">Frasa bahasa ${LANG[l].nm} untuk fase ini belum tersedia. Pakai fase sebelumnya atau kolom "Cara bilang…?" di Kegiatan.</p>`;
+  if(id==='umum'&&SERING[l])$('dList').innerHTML+=`<h2 style="margin:18px 0 4px">Sering dibutuhkan</h2><p class="sub" style="margin:0">Untuk segala usia, di kegiatan apa pun.</p>`+SERING[l].map(p=>baris(p,l)).join('');
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-fase]');if(f&&aktif){faseSel=+f.dataset.fase;isiDetail()}});
 
@@ -1074,8 +1083,8 @@ function dek(){
   out.forEach(c=>{const k=c.f+c.act.id;c.u=ke[k]=(ke[k]||0)+1;const i=mg.indexOf(c.id),h=K.indexOf(c.act.id);
     c.o=i>=0?[0,i,0,0]:[1+pri(c.f),h<0?2:0,h<0?0:c.u,h]});
   // Setelah frasa kegiatan rutin habis: satu kalimat per pola "Ganti katanya" dari kegiatan yang sama.
-  K.forEach((a,h)=>{const P=POLA[a],l=S.plan.map[a];if(!P||!l||l==='ar')return;P.pola.forEach((p,i)=>{if(p[0]>plTkNow())return;const W=P.grup.find(g=>g[0]===p[1])[2].filter(w=>!(p[7]||[]).includes(w[0])),w=W[i%W.length],x=isiPola(p.slice(2),l,w,W[(i+1)%W.length]),t=polosin(x.t),id=hash(l+'|'+t);
-    if(!seen.has(id)){seen.add(id);out.push({id,l,p:[t,x.l,polosin(x.a)],f:fs,act:ACTS.find(y=>y.id===a),o:[1,1,i,h]})}})});
+  const kt=kartuSaya();[...K,...Object.keys(POLA).filter(a=>!K.includes(a))].forEach((a,h)=>{const P=POLA[a],l=S.plan.map[a];if(!P||!l||l==='ar')return;P.pola.forEach((p,i)=>{const boleh=K.includes(a)&&p[0]<=plTkNow();const W=P.grup.find(g=>g[0]===p[1])[2].filter(w=>!(p[7]||[]).includes(w[0])),w=W[i%W.length],x=isiPola(p.slice(2),l,w,W[(i+1)%W.length]),t=polosin(x.t),id=hash(l+'|'+t);
+    if((boleh||kt[id])&&!seen.has(id)){seen.add(id);out.push({id,l,p:[t,x.l,polosin(x.a)],f:fs,act:ACTS.find(y=>y.id===a),o:[1,1,i,h]})}})});
   return [...nk,...out.sort((x,y)=>{for(let i=0;i<4;i++)if(x.o[i]!==y.o[i])return x.o[i]-y.o[i];return 0})];
 }
 function antrean(){
@@ -1139,7 +1148,7 @@ function renderJalur(){
     <div class="card" style="margin-top:14px"><b>Ketemu benda yang kamu belum tahu namanya?</b><p class="sub" style="margin:4px 0 8px">Jadikan kesempatan mencari tahu bareng anak.</p><button class="lnk" data-go="vCari">Buka Cari tahu bareng</button></div>
     <h2>Yang realistis</h2><div class="card sub">Dengan beberapa menit sehari yang rutin, wajar kalau anak mulai paham kalimat rutin di rumah dan menyebut nama benda serta kegiatan sederhana. Makin banyak menit dan makin jauh kamu ikut belajar, makin jauh hasilnya. ${prBtn('P3')}${prBtn('P5')}</div>
     <div class="card sub" style="margin-top:10px"><b style="color:var(--ink)">Bahasa Indonesia tetap penting.</b> Banyak ngobrol hangat dengan anak (bertanya, menunggu jawaban, menanggapi) membantu perkembangan bahasanya, dalam bahasa apa pun. ${prBtn('P6')}${prBtn('P19')}</div>
-    <p class="sub" style="margin-top:10px">Tiga frasa per minggu, dipilih dari yang terpendek: ${prBtn('')}</p>`;
+    `;
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-jlok]')){S.plan.jl=[...new Set([...(S.plan.jl||[]),hk()])].slice(-30);const d=myDay(hk());d.cek=Object.assign({},d.cek,{[jalurAct()]:true});saveDay(d);savePlan();renderJalur();return}
@@ -1215,7 +1224,7 @@ function renderNaik(){const U=NAIK[nkL],st=((S.plan.naik||{})[nkL])||{},[tN,tLv]
     <div class="fig1" style="margin-top:2px"><b style="font-size:44px">${tLv}</b><span class="sub">unit 1–${tN}</span></div>
     <div style="height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px"><i style="display:block;height:100%;border-radius:9px;background:var(--ok);width:${Math.min(100,sel/tN*100)}%"></i></div><div class="sub" style="margin-top:6px">${sel} dari ${tN} unit target sudah dikuasai${sel>=tN?'. Kamu selangkah di depan anak.':''}</div></div>
     ${['A1','A2','B1'].map(lv=>`<h2>${lv} <span class="sub" style="font-weight:400">${lv==='A1'?'· sebelum anak 1 tahun':lv==='A2'?'· anak 1–3 tahun':'· anak 3–5 tahun'}</span></h2><div class="lst">${grup(lv)}</div>`).join('')}
-    <p class="sub">Target level per usia anak: ${prBtn('')} Unit hanya membahas tata bahasa yang dipakai ke anak. Untuk naik level lebih cepat, tambah kursus atau buku pelajaran Jerman.</p>`;
+    <p class="sub">Target level per usia anak adalah patokan umum, bukan hasil riset. Unit hanya membahas tata bahasa yang dipakai ke anak. Untuk naik level lebih cepat, tambah kursus atau buku pelajaran Jerman.</p>`;
 }
 document.addEventListener('click',e=>{const n=e.target.closest('[data-nk]');if(n){nkIdx=n.dataset.nk==='x'?null:+n.dataset.nk;renderNaik();return}
   const b=e.target.closest('[data-nkst]');if(!b||nkIdx===null)return;const p=S.plan;p.naik=Object.assign({},p.naik);p.naik[nkL]=Object.assign({},p.naik[nkL],{[nkIdx]:b.dataset.nkst});savePlan();renderNaik()});
@@ -1291,7 +1300,7 @@ function sapaJambul(){const L=S.plan.langs,h0=hk(),j=new Date().getHours();if(!L
   const tot=Math.round(L.reduce((a,l)=>a+myMin(h0,l),0)),kurang=L.filter(l=>famMin(h0,l)<tgt(l)),tm=TEMA[temaMinggu()];
   const W={bangun:[5,10],mandi:[6,10],susu:[6,20],main:[9,18],jalan:[7,17],kendaraan:[7,18],kerja:[8,17],tidur:[18,23]};
   const c=myDay(h0).cek||{},blm=S.plan.jangkar.filter(id=>S.plan.map[id]&&!c[id]);
-  const hb=kebiasaan().filter(id=>!c[id]),pas=id=>W[id]&&j>=W[id][0]&&j<W[id][1],kini=hb.find(pas)||hb[0]||blm.find(pas)||blm[0],a=kini&&ACTS.find(x=>x.id===kini);
+  const hb=kebiasaan().filter(id=>!c[id]),pas=id=>(W[id]&&j>=W[id][0]&&j<W[id][1])||(id==='mandi'&&j>=15&&j<19),kini=hb.find(pas)||hb[0]||blm.find(pas)||blm[0],a=kini&&ACTS.find(x=>x.id===kini);
   const nm=a?a.nm.toLowerCase():'mandi',bh=a?LANG[S.plan.map[kini]].nm:LANG[L[0]].nm;
   const cr=CERITA.find(x=>x.tema===tm.nm);
   if(!tot)return (j<11?'Pagi! ':j<15?'':j<18?'Sore! ':'Malam! ')+(a?`Mulai dari ${nm} saja. Cukup 3 frasa bahasa ${bh}.`:'Belum ada menit hari ini. Mulai dari satu kegiatan saja, misalnya saat mandi.');
@@ -1301,13 +1310,17 @@ function sapaJambul(){const L=S.plan.langs,h0=hk(),j=new Date().getHours();if(!L
   return `Sudah ${tot} menit hari ini. Kurang sedikit lagi untuk bahasa ${kurang.map(l=>LANG[l].nm).join(' dan ')}.`}
 
 // ---- onboarding (pertama kali buka) ----
-let mlStep=0,mlLangs=null;
+let mlStep=0,mlLangs=null,mlLama=null; // mlLama = rencana sebelum panduan diulang; jangkar, target, dan minggu tidak direset
 const SLOT=[['mandi','popok','tidur'],['bangun','susu']];
 function rencanaDari(L){const k=Object.keys(PRESET).find(k=>PRESET[k].langs.join()===L.join());if(k)return clone(PRESET[k]);
   const map={};ACT_IDS.forEach(id=>map[id]=L[0]);L.slice(1).forEach((l,i)=>(SLOT[i]||[]).forEach(id=>{if(id in map)map[id]=l}));
   const j=['main',...L.slice(1).map((l,i)=>(SLOT[i]||[])[0]).filter(Boolean)],t={};L.forEach((l,i)=>t[l]=i?30:60);
   return {langs:L.slice(),map,jangkar:L.length>1?j:['main','tidur'],target:t}}
-function setNama(v){nama=(v||'').trim().slice(0,20)||'Ayah';ls.set('bahasaAyah.nama',nama);const k=slug(nama);if(k!==me){me=k;if(S.plans[me])S.plan=bersihPlan(S.plans[me])}savePlan()}
+// Di PWA datanya hanya di HP ini: ganti nama = catatan ikut pindah, kecuali nama itu sudah punya catatan sendiri. Di artifact nama = identitas anggota keluarga.
+function gantiMe(k){if(k===me)return;const lama=me,ada=Object.values(S.logs).some(d=>d.who===k)||Object.keys((S.latih||{})[k]||{}).length>0;
+  if(LOKAL&&!ada){const L={};Object.entries(S.logs).forEach(([id,d])=>{if(d.who===lama){d.who=k;d.nama=nama;L[d.tgl+'_'+k]=d}else L[id]=d});S.logs=L;S.latih=S.latih||{};if(S.latih[lama]){S.latih[k]=S.latih[lama];delete S.latih[lama]}delete S.plans[lama];me=k;return}
+  me=k;if(S.plans[me])S.plan=bersihPlan(S.plans[me])}
+function setNama(v){nama=(v||'').trim().slice(0,20)||'Ayah';ls.set('bahasaAyah.nama',nama);gantiMe(slug(nama));savePlan()}
 function renderMulai(){
   const st=`<div class="step">${[0,1,2,3,4].map(i=>`<i class="${i<=mlStep?'on':''}"></i>`).join('')}</div>`;
   let h='';
@@ -1355,13 +1368,13 @@ document.addEventListener('click',e=>{
   const bd=e.target.closest('[data-mlbdel]');if(bd){mlLangs=mlLangs.filter((_,i)=>i!==+bd.dataset.mlbdel);renderMulai();return}
   const b=e.target.closest('[data-ml]');if(!b)return;const v=b.dataset.ml;
   if(mlStep===1){setNama($('mlNama').value);const lh=$('mlLahir').value;S.setelan=Object.assign({},S.setelan,{lahir:lh});saveSetelan()}
-  if(mlStep===2){if(S.plan.lv==='nol')S.plan.lvMulai=hk();savePlan()}
-  if(mlStep===3&&mlLangs&&mlLangs.length){pakaiPreset(rencanaDari(mlLangs));if(S.plan.lv==='nol')aturPemula()}
+  if(mlStep===2){if(S.plan.lv==='nol'&&(!S.plan.lvMulai||!mlLama||mlLama.lv!=='nol'))S.plan.lvMulai=hk();savePlan()}
+  if(mlStep===3&&mlLangs&&mlLangs.length){if(!mlLama||mlLama.langs!==mlLangs.join())pakaiPreset(rencanaDari(mlLangs));if(S.plan.lv==='nol'&&(!mlLama||mlLama.lv!=='nol'))aturPemula()}
   if(v==='done'){ls.set('bahasaAyah.onb','1');go('vHome');return}
   mlStep=+v;renderMulai();scrollTo(0,0);
 });
 
-document.addEventListener('click',e=>{if(!e.target.closest('#ulangMulai'))return;mlStep=0;mlLangs=null;go('vMulai')});
+document.addEventListener('click',e=>{if(!e.target.closest('#ulangMulai'))return;mlStep=0;mlLangs=null;mlLama=ls.get('bahasaAyah.onb')?{lv:S.plan.lv,langs:S.plan.langs.join()}:null;go('vMulai')});
 
 document.addEventListener('change',e=>{const t=e.target.closest('[data-mlb]');if(!t||!mlLangs)return;mlLangs[+t.dataset.mlb]=t.value;renderMulai()});
 
@@ -1453,7 +1466,7 @@ function tutupDlg(){$('cetakDlg').style.display='none';$('cetakDlg').innerHTML='
 let crPush=false;
 function tandaCerita(){if(crPush)return;try{history.pushState({cr:1},'',location.href);crPush=true}catch(e){}}
 function tutupCerita(){if(crPush){history.back();setTimeout(()=>{if(crIdx!==null){crPush=false;crIdx=null;renderCerita();scrollTo(0,0)}},80);return}crIdx=null;renderCerita();scrollTo(0,0)}
-addEventListener('popstate',()=>{if(crPush){crPush=false;if(curView==='vCerita'&&crIdx!==null){crIdx=null;renderCerita();scrollTo(0,0)}}});
+addEventListener('popstate',()=>{if(crPush){crPush=false;if(curView==='vCerita')tutupDlg();if(curView==='vCerita'&&crIdx!==null){crIdx=null;renderCerita();scrollTo(0,0)}}});
 function cetakCerita(){
   const c=CERITA[crIdx],gb=GAMBAR[c.j],l=crL,id=$('crId').checked,qq=$('crQ').checked,md=crModeNow();crCetak.id=id;crCetak.q=qq;
   const pgs=hal(c).map((h,i)=>{const p=h.p,t=p[l],q=p.q;return `<section class="pg">${gb&&h.gi!==null?gb[h.gi]:'<div class="kos">Gambar bersama anak di sini</div>'}
@@ -1586,7 +1599,7 @@ function renderPlan(){
   const all=Object.keys(LANG);
   $('bhsList').innerHTML=p.langs.map((l,i)=>`<div class="row"><span class="sub">Bahasa ${i+1}</span><span style="display:flex;gap:6px;align-items:center"><select data-bhs="${i}" aria-label="Bahasa ${i+1}">${all.filter(x=>x===l||!p.langs.includes(x)).map(x=>`<option value="${x}" ${x===l?'selected':''}>${LANG[x].nm}</option>`).join('')}</select>${p.langs.length>1?`<button class="lnk" data-bhsdel="${i}" aria-label="Hapus bahasa ${LANG[l].nm}">✕</button>`:''}</span></div>`).join('')
     +(p.langs.length<all.length?`<button class="lnk" id="bhsAdd" style="margin-top:10px">+ Tambah bahasa</button>`:'')
-    +(p.langs.length>=3?`<p class="sub" style="margin:10px 0 0;color:var(--warn-fg)">Tiga bahasa dari satu orang membuat porsi tiap bahasa makin kecil, padahal jumlah dengar per bahasa menentukan kemampuan anak (P3), dan bahasa yang jarang didengar mudah jadi pasif: anak paham tapi tidak menjawab (P8). Bisa, asal target menit tiap bahasa tetap terpenuhi.</p>`:'');
+    +(p.langs.length>=3?`<p class="sub" style="margin:10px 0 0;color:var(--warn-fg)">Tiga bahasa dari satu orang membuat porsi tiap bahasa makin kecil, padahal jumlah dengar per bahasa menentukan kemampuan anak, dan bahasa yang jarang didengar mudah jadi pasif: anak paham tapi tidak menjawab. Bisa, asal target menit tiap bahasa tetap terpenuhi. ${prBtn('P3')}${prBtn('P8')}</p>`:'');
   const multi=p.langs.length>1;
   $('mapH').style.display=$('map').style.display=multi?'':'none';
   $('mapInfo').innerHTML=!p.langs.length?'':multi?`<p class="sub">Kamu memakai ${p.langs.length} bahasa. Supaya mudah diingat anak dan kamu, beri tiap kegiatan satu bahasa tetap, misalnya mandi selalu bahasa ${LANG[p.langs[1]].nm}.</p>${p.langs.filter(l=>!Object.values(p.map).includes(l)).map(l=>`<p class="sub" style="color:var(--warn-fg)">Bahasa ${LANG[l].nm} belum dipakai di kegiatan mana pun. Pilih di bawah.</p>`).join('')}`
@@ -1604,10 +1617,10 @@ function syncLangs(){
 document.addEventListener('change',e=>{if(e.target.name==='ukc'){crCetak.uk=e.target.value;crCetak.id=$('crId').checked;crCetak.q=$('crQ').checked;bukaCetak()}});
 document.addEventListener('change',e=>{if(!e.target.closest('#vPlan,#vProfil'))return;
   const t=e.target,p=S.plan;
-  if(t.id==='nama'){nama=t.value.trim().slice(0,20)||'Ayah';ls.set('bahasaAyah.nama',nama);const k=slug(nama);if(k!==me){me=k;if(S.plans[me])S.plan=bersihPlan(S.plans[me])}savePlan();renderPlan();return}
+  if(t.id==='nama'){setNama(t.value);renderPlan();renderProfil();return}
   if(t.dataset.bhs!==undefined){const i=+t.dataset.bhs,o=p.langs[i],n=t.value;if(!LANG[n]||p.langs.includes(n))return;p.langs=p.langs.slice();p.langs[i]=n;ACT_IDS.forEach(id=>{if(p.map[id]===o)p.map[id]=n});syncLangs();savePlan();renderPlan();return}
   if(t.dataset.map!==undefined){p.map[t.dataset.map]=t.value;syncLangs();savePlan();renderPlan();return}
-  if(t.dataset.target){S.setelan.target=Object.assign({},S.setelan.target,{[t.dataset.target]:Math.max(5,+t.value||30)});saveSetelan();return}
+  if(t.dataset.target){S.setelan.target=Object.assign({},S.setelan.target,{[t.dataset.target]:Math.min(600,Math.max(5,Math.round(+t.value)||30))});t.value=S.setelan.target[t.dataset.target];saveSetelan();return}
   if(t.dataset.j){p.jangkar=t.checked?[...new Set([...p.jangkar,t.dataset.j])]:p.jangkar.filter(x=>x!==t.dataset.j);savePlan();return}
   if(t.id==='lv'){p.lv=t.value;if(t.value==='nol'&&!p.lvMulai)p.lvMulai=hk();savePlan();renderProfil();return}
   if(t.id==='lahir'){S.setelan=Object.assign({},S.setelan,{lahir:t.value});$('usia').textContent=usiaTeks();saveSetelan()}
@@ -1629,13 +1642,13 @@ function renderRiset(p){
 // ---- cari ----
 // Pencarian per kata: imbuhan dilepas, kata pengisi diabaikan, jadi "mau minum dong" tetap ketemu.
 const ISI=new Set('mau,ya,dong,deh,yuk,ayo,ayok,nih,sih,nak,dulu,kamu,ayah,aku,itu,ini,yang,ke,di,dan,apa,si,kok,lah,saja,aja,sudah,udah,lagi'.split(','));
-const SIN={awas:'hati',bobo:'tidur',maem:'makan',mimi:'minum',nggak:'tidak',gak:'tidak',ga:'tidak',enggak:'tidak',menangis:'nangis',pup:'pup',ngapain:'apa',gapapa:'apa-apa',kalem:'pelan',buruan:'ayo',adek:'adik',pipis:'pipis',kencing:'pipis'};
+const SIN={awas:'hati',bobo:'tidur',maem:'makan',mimi:'minum',nggak:'tidak',gak:'tidak',ga:'tidak',enggak:'tidak',menangis:'nangis',pup:'pup',ngapain:'apa',kalem:'pelan',buruan:'ayo',adek:'adik',pipis:'pipis',kencing:'pipis'};
 const akar=w=>{w=SIN[w]||w;const a=w.replace(/(nya|mu|ku|kan|lah)$/,'');if(a.length>=3)w=a;const b=w.replace(/^(meng|meny|mem|men|me|di|ber|ter)/,'');return b.length>=4?b:w};
-const kataan=t=>t.toLowerCase().replace(/[^\p{L}\s-]/gu,' ').split(/[\s-]+/).filter(Boolean);
+const kataan=t=>t.toLowerCase().replace(/\b(gapapa|gpp)\b/g,'tidak apa apa').replace(/[^\p{L}\s-]/gu,' ').split(/[\s-]+/).filter(Boolean);
 const serupa=(a,b)=>a===b||(Math.min(a.length,b.length)>=4&&(a.includes(b)||b.includes(a)));
 const polaCari={};
 function semuaPola(l){if(polaCari[l])return polaCari[l];const o=[];if(l!=='ar')Object.values(POLA).forEach(P=>P.grup.forEach(([g,,W])=>W.forEach((w,i)=>P.pola.filter(p=>p[1]===g&&!(p[7]||[]).includes(w[0])).forEach(p=>{const x=isiPola(p.slice(2),l,w,W[(i+1)%W.length]);o.push([polosin(x.t),x.l,polosin(x.a)])}))));return polaCari[l]=o}
-function cariFrasa(teks){const q=teks.trim().toLowerCase(),Q=kataan(q).map(w=>({w,k:akar(w),b:ISI.has(w)?.2:1})),inti=Q.filter(x=>x.b===1),r=[],ada=new Set();
+function cariFrasa(teks){const q=teks.trim().toLowerCase(),Q=kataan(q).map(w=>({w,k:akar(w),b:ISI.has(w)?.2:1})),inti=Q.filter(x=>x.b===1),r=[],ada=new Set();if(!Q.length)return r;
   const nilai=(p,l,dasar)=>{const id=l+p[0];if(ada.has(id)||p[1]==='lagu rakyat')return;const K=kataan(p[2]).map(akar),cocok=x=>K.some(y=>x.b<1||ISI.has(y)?x.k===y:serupa(x.k,y)),sama=kataan(p[2]).join(' ')===Q.map(x=>x.w).join(' ');
     const harf=p[2].toLowerCase().includes(q)||p[0].toLowerCase().includes(q),n=inti.filter(cocok).length;
     if(!harf&&(inti.length?n/inti.length<.5:Q.filter(cocok).length<Q.length))return;
@@ -1689,7 +1702,7 @@ async function sambung(){
   const err=()=>{clearTimeout(timer);setStatus('Sinkron terputus; data di perangkat ini tetap tersimpan.')};
   const segarkan=()=>{simpanLokal();refreshTab()};
   db.collection('log').where('tgl','>=',hkOf(60)).onSnapshot(s=>{
-    const L={};s.docs.forEach(d=>{const x=d.data();if(x&&typeof x.tgl==='string'&&x.m&&typeof x.m==='object')L[d.id]=clone(x)});
+    const L={},b60=hkOf(60);Object.entries(S.logs).forEach(([id,d])=>{if(d.tgl<b60)L[id]=d});s.docs.forEach(d=>{const x=d.data();if(x&&typeof x.tgl==='string'&&x.m&&typeof x.m==='object')L[d.id]=clone(x)});
     if(!siap.log){
       Object.entries(lokal.logs).forEach(([id,d])=>{if(d.who===me&&!L[id]&&d.tgl>=hkOf(60)){L[id]=d;if(!s.metadata.fromCache)tulis('log/'+id,d)}});
       if(!s.metadata.fromCache){siap.log=true;ok()}
