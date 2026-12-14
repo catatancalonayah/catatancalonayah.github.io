@@ -1,7 +1,7 @@
 {
  "name": "Bahasa Ayah",
  "short_name": "Bahasa Ayah",
- "description": "Pendamping ortu yang mengajak anak bicara bahasa Inggris, Jerman, atau Arab sejak bayi.",
+ "description": "Pendamping ortu yang mengajak anak bicara bahasa Inggris sejak bayi.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
