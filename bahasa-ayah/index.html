@@ -34,7 +34,7 @@
 .sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .sw.on{box-shadow:0 0 0 2px var(--ink)}
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{flex:1;background:none;border:0;font:600 13px var(--ff);color:var(--ink);padding:8px 10px;min-height:38px;cursor:pointer}.seg button.on{background:var(--pri);color:#fff}
-details.lg{margin-bottom:8px;padding:0}details.lg summary{list-style:none;display:flex;gap:8px;align-items:center;padding:13px 14px;cursor:pointer;min-height:48px}details.lg summary::-webkit-details-marker{display:none}details.lg summary::after{content:'›';margin-left:auto;color:var(--mute);font-size:20px;transition:transform .15s}details.lg[open] summary::after{transform:rotate(90deg)}details.lg .bd{padding:0 14px 12px}
+details.lg{margin-bottom:8px;padding:0}.card.kunci{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin:8px 0;padding:13px 14px;min-height:48px}.card.kunci .ki{color:var(--pri);display:flex;flex:none}.card.kunci .tx{flex:1;display:flex;flex-direction:column}.card.kunci .chev{color:var(--mute)}.buk .mgi.kc{display:inline-flex;gap:4px;align-items:center}.buk .mgi.kc svg{width:12px;height:12px}.seg button svg{width:13px;height:13px;vertical-align:-1px;margin-left:3px}details.lg summary{list-style:none;display:flex;gap:8px;align-items:center;padding:13px 14px;cursor:pointer;min-height:48px}details.lg summary::-webkit-details-marker{display:none}details.lg summary::after{content:'›';margin-left:auto;color:var(--mute);font-size:20px;transition:transform .15s}details.lg[open] summary::after{transform:rotate(90deg)}details.lg .bd{padding:0 14px 12px}
 .emb{display:block;width:100%;border:0;background:var(--line)}
 .lgp{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .lgEmb{position:sticky;top:0;z-index:3;margin-bottom:12px}.lgEmb:empty{display:none}
@@ -714,6 +714,38 @@ const hkOf=off=>{const d=new Date();d.setDate(d.getDate()-off);return ymd(d)};
 const $=id=>document.getElementById(id);
 const vis=id=>$(id).style.display==='block';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// ---- Isi gratis & kode isi lengkap (edisi publik; edisi pribadi selalu terbuka) ----
+// Kode dibuat tools/buat_kode.js (daftar asli di kode-jual/, rahasia); di sini hanya hash-nya. Ganti JUAL saat platform & harga sudah pasti.
+const JUAL={url:'https://www.instagram.com/catatancalonayah/',label:'Pesan kode lewat Instagram',harga:''};
+const GRATIS={frasa:4,pola:['mandi'],lagu:6,cerita:3,tanggap:4};
+const KODE_H=new Set(["1znn2gn5i4l","266heele3zo","ucgreak5id","1g0nm05f5pn","27nomji8tm6","1x6tuctkeil","1f4lvep0c08","53ynu0lg2j","19kzh14nnmu","1llnzj65pbt","2c4gsrhc22n","17u3zhzbed8","p619b71gwv","1xoexny6xv3","1h9z6eqw80j","2ak6hnrl11n","q9dot7hn95","20ufftinhvq","1jp7x0x1p1t","1zd283k1vo5","cth9786ai3","22nerr12nqh","jngj58u1nt","14oznrfetqq","m47zqd1jy7","2bgohbfhumz","1ybzxelutwb","zbpu1wchqs","1uj7qalft1l","7q00jgunf2","1dlk86i9ke","1v212aopq2y","tz2zhz08y1","181updy6ssw","5jvyr89o9a","82nbkrk003","1kpizg4coi4","1ejxowh0rj9","2gfs9u4h8hf","1kzrppx20ch","1nnzhlk8tpc","1j1ltgohg0j","2doojs6j46b","onldmi6t78","28gycuz3cog","hyikyj0zhr","1sq7wktx20z","1o2hka7ttoi","106c96c3a72","txbt8ts2z","2b1l0e2jh2k","116brjzrzw4","18ohwij9kyn","1b27z9tou0p","21766u6yts3","l8xmoft9xw","tgsdyjvbn2","auzq2zvx8u","1t1ejddd47i","nn4h3h48hq","m86fmebm3o","mzyhrnzx58","18zygo9zrhm","dcexal4he2","29xu8j32qhl","1a1guvmabu5","27wdncvmm7c","uyhd8ef65n","23okemjtzr6","2e77nqkku7r","7yx3oiy96w","20aydbxc07w","228fg65zvqj","1bgvk32e4v2","1zfdgxpxrtv","1dgjxbly3md","l9weofn7mj","1wzl7e9gi9w","25e1ood0r45","25qyd4vs1hr","270wabygc89","dh3fl3im8k","y3ke1hwzy2","1tqvi99v8hh","3ifs77hfzs","1c1811euky","22qhyyvai23","t52ji73zb5","1non7cgtc0d","1bxh63x8ij8","1a21jmhzl5f","1aoql43d29l","1t3307h0tjn","27bhhf84v79","nl8z9mjj4h","1rzu0eajf4e","1pq8imo30oo","1z05z63fjb5","ygaomjs8e3","2dz4z6z11x8"]);
+const cyrb53=(t,sd=0)=>{let a=0xdeadbeef^sd,b=0x41c6ce57^sd;for(let i=0,c;i<t.length;i++){c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507);a^=Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507);b^=Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const normKode=k=>{k=String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return k.startsWith('BA')?k:'BA'+k},hKode=k=>cyrb53(normKode(k)+'|bahasa-ayah');
+let KODE_OK=!SATU||KODE_H.has(hKode(ls.get('bahasaAyah.kode')||''));
+const terkunci=()=>!KODE_OK,boleh=(a,n)=>terkunci()?a.slice(0,n):a,laguBebas=new Set(LAGU.filter(x=>x.l==='en').slice(0,GRATIS.lagu).map(x=>x.id));
+const laguKunci=x=>terkunci()&&x.l==='en'&&!laguBebas.has(x.id),ceritaKunci=i=>terkunci()&&i>=GRATIS.cerita,polaKunci=a=>terkunci()&&!GRATIS.pola.includes(a);
+const IKUNCI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const kartuKunci=t=>`<button class="card kunci" data-kunci><span class="ki">${IKUNCI}</span><span class="tx"><b>${t}</b><span class="sub">Ada di isi lengkap. Ketuk untuk membuka.</span></span><span class="chev">›</span></button>`;
+if(SATU){const qk=new URLSearchParams(location.search).get('kode');if(qk){const ok=KODE_H.has(hKode(qk));if(ok){ls.set('bahasaAyah.kode',normKode(qk));KODE_OK=true}
+  setTimeout(()=>{bukaKunci(ok);if(!ok){$('kdIn').value=qk;$('kdMsg').textContent='Kode di tautan belum cocok. Cek lagi huruf dan angkanya.'}},700);try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}
+function hitungIsi(){let f=(SERING.en||[]).length;FASE.forEach(x=>ACTS.forEach(a=>f+=((x.data[a.id]||{}).en||[]).length));return {frasa:f,pola:Object.keys(POLA).length,lagu:LAGU.filter(x=>x.l==='en').length,cerita:CERITA.length}}
+function bukaKunci(baru){const n=hitungIsi();
+  $('cetakDlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg-in">
+    <div class="crt"><h2 id="dlgT" style="margin:0">${KODE_OK?'Isi lengkap terbuka':'Buka isi lengkap'}</h2><button class="lnk" data-dlgx aria-label="Tutup">✕</button></div>
+    ${KODE_OK?`<p class="sub" style="margin:8px 0 0">${baru?'Kode diterima. ':''}Semua frasa, lagu, dan cerita sudah bisa dipakai di HP ini. Terima kasih sudah mendukung Bahasa Ayah!</p>`:`
+    <p class="sub" style="margin:6px 0 10px">Versi gratis berisi ${GRATIS.frasa} frasa per kegiatan, "Ganti katanya" saat mandi, ${GRATIS.lagu} lagu, dan ${GRATIS.cerita} cerita. Isi lengkap membuka semuanya:</p>
+    <ul class="tips" style="margin:0 0 12px;padding-left:18px"><li>${n.frasa} frasa di ${ACTS.length} kegiatan, untuk usia 0–5 tahun</li><li>"Ganti katanya" di ${n.pola} kegiatan</li><li>${n.lagu} lagu dan ${n.cerita} cerita bergambar yang bisa dicetak jadi buku</li><li>Semua contoh di Pelatih tanggapan</li></ul>
+    <p class="sub" style="margin:0 0 12px">Sekali bayar${JUAL.harga?', '+esc(JUAL.harga):''}, berlaku seterusnya. Satu kode boleh dipakai di HP kamu dan pasanganmu.</p>
+    <a class="btn" href="${esc(JUAL.url)}" target="_blank" rel="noopener" style="background:var(--pri);width:100%;display:block;text-align:center;text-decoration:none">${esc(JUAL.label)}</a>
+    <div class="sub" style="margin:16px 0 6px"><b style="color:var(--ink)">Sudah punya kode?</b></div>
+    <div style="display:flex;gap:8px"><input id="kdIn" placeholder="BA-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kode isi lengkap" style="flex:1;min-width:0"><button class="btn" id="kdOk" style="background:var(--ink)">Buka</button></div>
+    <div class="sub" id="kdMsg" style="margin-top:6px" aria-live="polite"></div>`}</div></div>`;
+  $('cetakDlg').style.display='block'}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-kunci]')){e.preventDefault();bukaKunci();return}
+  if(e.target.closest('#kdOk')){const k=$('kdIn').value;if(KODE_H.has(hKode(k))){ls.set('bahasaAyah.kode',normKode(k));KODE_OK=true;bukaKunci(true);if(curView==='vDetail')isiDetail();else renderView(curView)}
+    else $('kdMsg').textContent=k.trim()?'Kode belum cocok. Cek lagi huruf dan angkanya.':'Ketik kodenya dulu.'}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='kdIn')$('kdOk').click()});
 const slug=s=>(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'ayah';
 const ACT_IDS=ACTS.map(a=>a.id);
 const LOKAL=!(window.claude&&typeof claude.use==='function');
@@ -850,7 +882,7 @@ function kartuTarget(L){const n=ls.get('bahasaAyah.tgn'),tg=Object.values(S.logs
 document.addEventListener('click',e=>{if(e.target.closest('[data-tgn]')){ls.set('bahasaAyah.tgn',tambahHari(hk(),7));renderHome();return}
   const b=e.target.closest('[data-plh]');if(b){const [a,i]=b.dataset.plh.split('|');plK[a]=+i;dMode='pola';buka(a)}});
 // 5. kata hari ini untuk "Ganti katanya"
-function barisPolaHari(){const a=[...kebiasaan(),...S.plan.jangkar,'main','mandi'].find(x=>POLA[x]&&S.plan.map[x]&&S.plan.map[x]!=='ar');if(!a)return '';
+function barisPolaHari(){const a=[...kebiasaan(),...S.plan.jangkar,'main','mandi'].find(x=>POLA[x]&&S.plan.map[x]&&S.plan.map[x]!=='ar'&&!polaKunci(x));if(!a)return '';
   const W=POLA[a].grup.flatMap(g=>g[2]),i=Math.floor((new Date(hk()+'T12:00')-new Date('2026-01-01T12:00'))/864e5)%W.length,l=S.plan.map[a];
   return `<button class="li" data-plh="${a}|${i}"><span class="ic" style="background:${WRN[l].bg};color:${WRN[l].fg}">${ICON[a]}</span><span class="tx"><b>Kata hari ini: ${esc(W[i][0])}</b><span class="sub">${esc(ACTS.find(x=>x.id===a).nm)} · satu kata, banyak kalimat</span></span><span class="chev">›</span></button>`}
 function renderHome(){
@@ -915,7 +947,7 @@ function renderProgres(){
 function renderLainnya(){const bl=usiaBulan(),lok=!(window.claude&&typeof claude.use==='function');
   $('more').innerHTML='<div class="lst">'+liRow('vProfil','anak','Anak & kamu',(bl===null||bl<0?'Usia anak belum diisi':'Anak '+bl+' bulan')+' · '+esc(nama),'de')
     +liRow('vPlan','plan',SATU?'Satu orang, satu bahasa':'Rencana bahasa',SATU?'Target menit dan kegiatan jangkar':'Bahasa per kegiatan, target, jangkar','en')
-    +liRow('vRiset','riset','Dasar riset',PRIN.length+' prinsip dan sumber jurnalnya','ar')+'</div><div class="lst">'
+    +liRow('vRiset','riset','Dasar riset',PRIN.length+' prinsip dan sumber jurnalnya','ar')+'</div><div class="lst">'+(SATU?`<button class="li" data-kunci><span class="ic" style="background:${WRN.en.bg};color:${WRN.en.fg}">${IKUNCI}</span><span class="tx"><b>${KODE_OK?'Isi lengkap terbuka':'Buka isi lengkap'}</b><span class="sub">${KODE_OK?'Terima kasih sudah mendukung Bahasa Ayah':'Masukkan kode atau pesan kode'}</span></span><span class="chev">›</span></button>`:'')
     +liRow('vTampilan','tampilan','Tampilan','Warna tema, mode gelap, Si Jambul','en')
     +(lok?liRow('vCadangan','cadangan','Cadangan data','Unduh atau pulihkan data di HP ini','ar'):'')
     +liRow('vTentang','tentang','Tentang Bahasa Ayah','Sinkron, catatan frasa, ulangi panduan awal','de')+'</div>';
@@ -1065,18 +1097,18 @@ function renderPola(){const P=POLA[aktif.id],l=aktifL,{g,w,w2}=plPilih(P),tk=plT
     <p class="sub" style="margin:8px 0">Pilih sesuai kemampuanmu, bukan usia anak.</p>
     <div class="card">${P.pola.filter(p=>p[0]===tk&&p[1]===g&&!(p[7]||[]).includes(w[0])).map(p=>barisPola(isiPola(p.slice(2),l,w,w2),l)).join('')}</div>`}
 document.addEventListener('click',e=>{let x;if(!aktif)return;
-  if(x=e.target.closest('[data-dm]')){dMode=x.dataset.dm;isiDetail();return}
+  if(x=e.target.closest('[data-dm]')){if(x.dataset.dm==='pola'&&polaKunci(aktif.id)){bukaKunci();return}dMode=x.dataset.dm;isiDetail();return}
   if(x=e.target.closest('[data-plk]')){plK[aktif.id]=+x.dataset.plk;renderPola();return}
   if(x=e.target.closest('[data-pltk]')){plTk=+x.dataset.pltk;renderPola()}});
 function isiDetail(){
-  const id=aktif.id,l=aktifL,fs=faseNow(),ada=!!POLA[id]&&l!=='ar',pl=ada&&dMode==='pola';
-  $('dMode').innerHTML=ada?`<div class="seg" role="group" aria-label="Jenis latihan" style="margin-top:12px">${[['frasa','Frasa siap pakai'],['pola','Ganti katanya']].map(([k,t])=>`<button class="${(k==='pola')===pl?'on':''}" data-dm="${k}" aria-pressed="${(k==='pola')===pl}">${t}</button>`).join('')}</div>`:'';
+  const id=aktif.id,l=aktifL,fs=faseNow(),ada=!!POLA[id]&&l!=='ar',pl=ada&&dMode==='pola'&&!polaKunci(id);
+  $('dMode').innerHTML=ada?`<div class="seg" role="group" aria-label="Jenis latihan" style="margin-top:12px">${[['frasa','Frasa siap pakai'],['pola','Ganti katanya'+(polaKunci(id)?IKUNCI:'')]].map(([k,t])=>`<button class="${(k==='pola')===pl?'on':''}" data-dm="${k}" aria-pressed="${(k==='pola')===pl}">${t}</button>`).join('')}</div>`:'';
   ['dFase','dTips','dList'].forEach(k=>$(k).hidden=pl);$('dFase').style.display=pl?'none':'flex';$('dPola').hidden=!pl;if(pl)renderPola();
   $('dTag').outerHTML=`<span id="dTag">${tag(l)}</span>`;
   $('dFase').innerHTML=FASE.map(f=>`<button class="lnk" data-fase="${f.id}" style="${f.id===fs?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}">${f.nm}</button>`).join('');
   const tp=fs===1?aktif.tips:fs===2?TIPS2:fs===3?TIPS3:TIPS4;const tx=[...tp.map(t=>t[0]),KUNCI[l]],pid=[...new Set([...tp.map(t=>t[1]),'P5'])];$('dTips').innerHTML=`<details class="tipsbox"><summary><span>${tx[0]}</span><span class="more">Tips lain</span></summary><ul>${tx.slice(1).map((t,i,a)=>`<li>${t}${i===a.length-1?' '+pid.map(prBtn).join(''):''}</li>`).join('')}</ul></details>`;
-  const fr=frasa(fs,id,l);$('dList').innerHTML=fr.length?fr.map(p=>baris(p,l)).join(''):`<p class="sub">Frasa bahasa ${LANG[l].nm} untuk fase ini belum tersedia. Pakai fase sebelumnya atau kolom "Cara bilang…?" di Kegiatan.</p>`;
-  if(id==='umum'&&SERING[l])$('dList').innerHTML+=`<h2 style="margin:18px 0 4px">Sering dibutuhkan</h2><p class="sub" style="margin:0">Untuk segala usia, di kegiatan apa pun.</p>`+SERING[l].map(p=>baris(p,l)).join('');
+  const fa=frasa(fs,id,l),fr=boleh(fa,GRATIS.frasa);$('dList').innerHTML=fa.length>fr.length?fr.map(p=>baris(p,l)).join('')+kartuKunci(`${fa.length-fr.length} frasa lagi untuk usia ${FASE[fs-1].nm}`):fr.length?fr.map(p=>baris(p,l)).join(''):`<p class="sub">Frasa bahasa ${LANG[l].nm} untuk fase ini belum tersedia. Pakai fase sebelumnya atau kolom "Cara bilang…?" di Kegiatan.</p>`;
+  if(id==='umum'&&SERING[l])$('dList').innerHTML+=`<h2 style="margin:18px 0 4px">Sering dibutuhkan</h2><p class="sub" style="margin:0">Untuk segala usia, di kegiatan apa pun.</p>`+boleh(SERING[l],GRATIS.frasa).map(p=>baris(p,l)).join('')+(terkunci()?kartuKunci(`${SERING[l].length-GRATIS.frasa} frasa lagi`):'');
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-fase]');if(f&&aktif){faseSel=+f.dataset.fase;isiDetail()}});
 
@@ -1091,7 +1123,7 @@ function kebiasaan(){const b=hkOf(13),n={};Object.values(S.logs||{}).forEach(d=>
 function dek(){
   const fs=faseNow(),out=[],seen=new Set();
   FASE.forEach(f=>ACTS.forEach(a=>{const l=S.plan.map[a.id];if(!l)return;
-    (f.data[a.id][l]||[]).forEach(p=>{if(p[1]==='lagu rakyat')return;const id=hash(l+'|'+p[0]);if(seen.has(id))return;seen.add(id);out.push({id,l,p,f:f.id,act:a})})}));
+    boleh(f.data[a.id][l]||[],GRATIS.frasa).forEach(p=>{if(p[1]==='lagu rakyat')return;const id=hash(l+'|'+p[0]);if(seen.has(id))return;seen.add(id);out.push({id,l,p,f:f.id,act:a})})}));
   const pri=f=>f===fs?0:f<fs?1:2,nk=[];Object.entries(S.plan.naik||{}).filter(([l])=>LANG[l]).forEach(([l,v])=>Object.keys(v).forEach(i=>{const u=NAIK[l]&&NAIK[l][+i];if(u)u.contoh.forEach(p=>{const id=hash('n|'+l+'|'+p[0]);if(!seen.has(id)){seen.add(id);nk.push({id,l,p,f:fs,act:{nm:'Naik level · '+u.nm}})}})}));
   const mg=S.plan.lv==='nol'?(()=>{const j=jalurFrasa();return [...j.ini,...j.lalu].map(p=>hash(j.l+'|'+p[0]))})():[];
   const K=[...new Set([...kebiasaan(),...S.plan.jangkar])],ke={};
@@ -1261,7 +1293,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b
 // yt = video yang pemiliknya mengizinkan penyematan (dicek 15 Des 2026). Dimuat hanya setelah ▶ ditekan. Di artifact iframe diblokir: tautan keluar.
 const DICLAUDE=!!(window.claude&&typeof claude.use==='function');
 const tblPutar=(u,j)=>DICLAUDE?`<a class="lgp" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Putar ${esc(j)} di YouTube atau Spotify">▶</a>`:`<button class="lgp" data-lgplay="${esc(u)}" data-lgj="${esc(j)}" aria-label="Putar ${esc(j)}">▶</button>`;
-const lipatLagu=s=>{const u='https://www.youtube.com/watch?v='+s.yt;return `<details class="card lg"><summary>${tblPutar(u,s.j)}<b>${s.j}</b>${tag(s.l)}</summary><div class="lgEmb"></div><div class="bd"><p class="sub" style="margin-top:0">${s.a}</p>${s.b.map(r=>baris([r[0],r[1],''],s.l)).join('')}<a class="lnk" href="${u}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;margin-top:10px;text-decoration:none">Buka di YouTube ↗</a></div></details>`};
+const lipatLagu=s=>{if(laguKunci(s))return `<button class="card kunci" data-kunci><span class="ki">${IKUNCI}</span><span class="tx"><b>${s.j}</b><span class="sub">Ada di isi lengkap</span></span><span class="chev">›</span></button>`;const u='https://www.youtube.com/watch?v='+s.yt;return `<details class="card lg"><summary>${tblPutar(u,s.j)}<b>${s.j}</b>${tag(s.l)}</summary><div class="lgEmb"></div><div class="bd"><p class="sub" style="margin-top:0">${s.a}</p>${s.b.map(r=>baris([r[0],r[1],''],s.l)).join('')}<a class="lnk" href="${u}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;margin-top:10px;text-decoration:none">Buka di YouTube ↗</a></div></details>`};
 function stopLagu(){document.querySelectorAll('.lgEmb').forEach(x=>{if(x.innerHTML)x.innerHTML=''});document.querySelectorAll('.lgp.on').forEach(x=>{x.classList.remove('on');x.textContent='▶'})}
 let lgFil='',lgKat='';const KLG=[['tidur','Nina bobo'],['gerak','Gerak & jari'],['nyanyi','Bernyanyi']];
 function embedDari(u){let m;u=String(u||'').trim();
@@ -1443,7 +1475,7 @@ function renderCerita(){
   $('crMode').innerHTML=`<div class="seg">${CRMODE.map(m=>`<button data-crm="${m[0]}" class="${m[0]===md?'on':''}">${m[1]}</button>`).join('')}</div><p class="sub" style="margin:6px 0 0">${CRMODE.find(m=>m[0]===md)[2]}</p>`;
   $('crHead').style.display=crIdx===null?'':'none';
   if(crIdx===null){
-    $('crBody').innerHTML=`<div class="rak">${CERITA.map((c,i)=>{const g=GAMBAR[c.j],now=c.tema===TEMA[temaMinggu()].nm;return `<button class="buk" data-cr="${i}">${g?`<span class="sam">${g[0]}</span>`:`<span class="sam kos">${ICON.buku}</span>`}<b>${c.j}</b><span class="sub">${hal(c).length} halaman · ${c.tema}</span>${now?'<span class="mgi">Minggu ini</span>':''}</button>`}).join('')}</div>`;
+    $('crBody').innerHTML=`<div class="rak">${CERITA.map((c,i)=>{const g=GAMBAR[c.j],now=c.tema===TEMA[temaMinggu()].nm;return `<button class="buk" ${ceritaKunci(i)?'data-kunci':`data-cr="${i}"`}>${g?`<span class="sam">${g[0]}</span>`:`<span class="sam kos">${ICON.buku}</span>`}<b>${c.j}</b><span class="sub">${hal(c).length} halaman · ${c.tema}</span>${ceritaKunci(i)?`<span class="mgi kc">${IKUNCI}Isi lengkap</span>`:now?'<span class="mgi">Minggu ini</span>':''}</button>`}).join('')}</div>`;
     return;
   }
   const c=CERITA[crIdx],H=hal(c);if(crPg>=H.length)crPg=H.length-1;const h=H[crPg],p=h.p,t=p[crL],q=p.q,qt=q[crL];
@@ -1508,7 +1540,7 @@ function cetakCerita(){
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-cr]');if(a){crIdx=+a.dataset.cr;crPg=0;tandaCerita();renderCerita();scrollTo(0,0);return}
   const b=e.target.closest('[data-crp]');if(b&&crIdx!==null){crPg=Math.max(0,Math.min(hal(CERITA[crIdx]).length-1,crPg+ +b.dataset.crp));renderCerita();return}
-  const g=e.target.closest('[data-crgo]');if(g){crIdx=+g.dataset.crgo;crPg=0;go('vCerita');setTimeout(tandaCerita,100);return}
+  const g=e.target.closest('[data-crgo]');if(g){if(ceritaKunci(+g.dataset.crgo)){bukaKunci();return}crIdx=+g.dataset.crgo;crPg=0;go('vCerita');setTimeout(tandaCerita,100);return}
   if(e.target.closest('[data-crlist]')){tutupCerita();return}
   if(e.target.closest('[data-crprint]')&&crIdx!==null){cetakCerita();return}
   if(e.target.closest('[data-crcetak]')&&crIdx!==null){bukaCetak();return}
@@ -1529,9 +1561,9 @@ function renderTanggap(){
     ['Mengulang lalu memperluas','Ulangi maksud anak dalam bahasa target dan tambah satu-dua kata.',null,'P11'],
     ['Melanjutkan atau ikut pindah bahasa','Tidak apa-apa sesekali, tapi kalau jadi kebiasaan, anak belajar bahwa bahasa Indonesia sudah cukup.',null,'P9']
   ].map((s,i)=>`<div class="prin"><b>${i+1}. ${s[0]} ${prBtn(s[3])}</b><div class="f">${s[1]}</div>${s[2]?baris(s[2],l):''}</div>`).join('');
-  $('tgList').innerHTML=TANGGAP.map((t,i)=>`<div class="card" style="margin-bottom:10px"><b>“${t[0]}”</b>${t[9]?`<p class="sub" style="color:var(--warn-fg)">${t[9]}</p>`:''}
+  $('tgList').innerHTML=boleh(TANGGAP,GRATIS.tanggap).map((t,i)=>`<div class="card" style="margin-bottom:10px"><b>“${t[0]}”</b>${t[9]?`<p class="sub" style="color:var(--warn-fg)">${t[9]}</p>`:''}
     <div class="sub" style="margin-top:6px">Menebak</div>${baris([tgRow(t,i,l)[0],tgRow(t,i,l)[1],''],l)}
-    <div class="sub">Mengulang & memperluas</div>${baris([tgRow(t,i,l)[2],tgRow(t,i,l)[3],''],l)}</div>`).join('');
+    <div class="sub">Mengulang & memperluas</div>${baris([tgRow(t,i,l)[2],tgRow(t,i,l)[3],''],l)}</div>`).join('')+(terkunci()?kartuKunci(`${TANGGAP.length-GRATIS.tanggap} contoh lagi`):'');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tgl]');if(b){tgL=b.dataset.tgl;renderTanggap()}});
 document.addEventListener('click',async e=>{
@@ -1678,7 +1710,7 @@ function cariFrasa(teks){const q=teks.trim().toLowerCase(),Q=kataan(q).map(w=>({
     const harf=p[2].toLowerCase().includes(q)||p[0].toLowerCase().includes(q),n=inti.filter(cocok).length;
     if(!harf&&(inti.length?n/inti.length<.5:Q.filter(cocok).length<Q.length))return;
     const penuh=harf||n===inti.length;ada.add(id);r.push({p,l,penuh,s:(sama?1:0)+(harf?.3:0)+Q.reduce((a,x)=>a+(cocok(x)?x.b:0),0)/Q.reduce((a,x)=>a+x.b,0)-K.length*.035+dasar})};
-  famLangs().forEach(l=>{(SERING[l]||[]).forEach(p=>nilai(p,l,.2));const fs=faseNow();ACTS.forEach(a=>FASE.forEach(f=>(f.data[a.id][l]||[]).forEach(p=>nilai(p,l,f.id===fs?.1:0))));semuaPola(l).forEach(p=>nilai(p,l,-.3))});
+  famLangs().forEach(l=>{boleh(SERING[l]||[],GRATIS.frasa).forEach(p=>nilai(p,l,.2));const fs=faseNow();ACTS.forEach(a=>FASE.forEach(f=>boleh(f.data[a.id][l]||[],GRATIS.frasa).forEach(p=>nilai(p,l,f.id===fs?.1:0))));(terkunci()?[]:semuaPola(l)).forEach(p=>nilai(p,l,-.3))});
   return r.sort((a,b)=>b.penuh-a.penuh||b.s-a.s).slice(0,8)}
 $('cari').oninput=()=>{
   const asli=$('cari').value.trim();if(asli.length<2){$('hasil').innerHTML='';return}
