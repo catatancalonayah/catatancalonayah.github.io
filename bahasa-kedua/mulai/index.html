@@ -267,7 +267,7 @@ function hasil(){const j=st.j,u=Q[0].o.find(o=>o[0]===j.usia)||Q[0].o[1],fase=u[
     `${NM[k]} terjadi tiap hari, jadi kalimat yang sama terdengar berulang.`,LV_W[lv]];
   $('hKenapa').innerHTML=why.map(t=>`<li>${esc(t)}</li>`).join('');
   $('hLangkah').textContent=hamil?`Latihan dulu: kalimat untuk ${SAAT[k]}`:`Besok saat ${SAAT[k]}, coba ucapkan ini`;
-  const suara='speechSynthesis' in window;
+  const suara='speechSynthesis' in window||KL;
   $('hFrasa').innerHTML=(lv==='nol'?FRP:FR)[fase][k].map((p,n)=>`<div class="fr"><div><b lang="en">${esc(p[0])}</b>${lv!=='lancar'&&p[1]?`<span class="laf">${esc(p[1])}</span><br>`:''}<span class="ar">${esc(p[2])}</span></div>${suara?`<button class="dengar" data-dengar="${n}" aria-label="Dengar: ${esc(p[0])}">${ISUARA}</button>`:''}</div>`).join('');
   $('hSuara').textContent='';
   $('hReal').textContent=hamil?'Sebelum lahir, pakai menitnya untuk latihan sendiri. Setelah lahir, ucapkan ke si kecil di kegiatan yang sama. Ngobrol hangat dalam bahasa Indonesia tetap penting.':REAL[m]+' Ngobrol hangat dalam bahasa Indonesia tetap penting.';
@@ -275,7 +275,11 @@ function hasil(){const j=st.j,u=Q[0].o.find(o=>o[0]===j.usia)||Q[0].o[1],fase=u[
   $('hgSub').textContent=`Hasil cekmu: ${JALUR[lv].toLowerCase()}, mulai dari ${NM[k]}. Bagian gratis sudah cukup untuk mulai besok.`;
   tampil('vHasil','hJudul')}
 
-function ucap(n){const p=(st.j.lv==='nol'?FRP:FR)[(Q[0].o.find(o=>o[0]===st.j.usia)||Q[0].o[1])[2]][st.j.keg||'mandi'][n];
+// klip suara yang sama dengan app (../suara/<hash>.mp3); kalau tidak ada, pakai suara HP
+const KL=typeof Audio==='function'?new Audio():null,hash=s=>{let h=5381;for(const c of s)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36)};
+function ucap(n){const p=(st.j.lv==='nol'?FRP:FR)[(Q[0].o.find(o=>o[0]===st.j.usia)||Q[0].o[1])[2]][st.j.keg||'mandi'][n];if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(!KL){ucapHp(p);return}KL.src=APP+'suara/'+hash(p[0])+'.mp3';KL.play().catch(e=>{if(e.name!=='AbortError')ucapHp(p)})}
+function ucapHp(p){
   try{const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));
     if(vs.length&&!v){$('hSuara').textContent='HP ini belum punya suara bahasa Inggris. Suara contoh tetap ada di app.';return}
     speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(p[0]);u.lang='en-US';if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
