@@ -34,7 +34,7 @@
 .sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .sw.on{box-shadow:0 0 0 2px var(--ink)}
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{flex:1;background:none;border:0;font:600 13px var(--ff);color:var(--ink);padding:8px 10px;min-height:38px;cursor:pointer}.seg button.on{background:var(--pri);color:#fff}
-details.lg{margin-bottom:8px;padding:0}.card.kunci{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin:8px 0;padding:13px 14px;min-height:48px}.card.kunci .ki{color:var(--pri);display:flex;flex:none}.card.kunci .tx{flex:1;display:flex;flex-direction:column}.card.kunci .chev{color:var(--mute)}.buk .mgi.kc{display:inline-flex;gap:4px;align-items:center}.buk .mgi.kc svg{width:12px;height:12px}.seg button svg{width:13px;height:13px;vertical-align:-1px;margin-left:3px}details.lg summary{list-style:none;display:flex;gap:8px;align-items:center;padding:13px 14px;cursor:pointer;min-height:48px}details.lg summary::-webkit-details-marker{display:none}details.lg summary::after{content:'›';margin-left:auto;color:var(--mute);font-size:20px;transition:transform .15s}details.lg[open] summary::after{transform:rotate(90deg)}details.lg .bd{padding:0 14px 12px}
+details.lg{margin-bottom:8px;padding:0}.card.kunci{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;margin:8px 0;padding:13px 14px;min-height:48px}.card.kunci .ki{color:var(--prt);display:flex;flex:none}.card.kunci .tx{flex:1;display:flex;flex-direction:column}.card.kunci .chev{color:var(--mute)}.buk .mgi.kc{display:inline-flex;gap:4px;align-items:center}.buk .mgi.kc svg{width:12px;height:12px}.seg button svg{width:13px;height:13px;vertical-align:-1px;margin-left:3px}details.lg summary{list-style:none;display:flex;gap:8px;align-items:center;padding:13px 14px;cursor:pointer;min-height:48px}details.lg summary::-webkit-details-marker{display:none}details.lg summary::after{content:'›';margin-left:auto;color:var(--mute);font-size:20px;transition:transform .15s}details.lg[open] summary::after{transform:rotate(90deg)}details.lg .bd{padding:0 14px 12px}
 .emb{display:block;width:100%;border:0;background:var(--line)}
 .lgp{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .lgEmb{position:sticky;top:0;z-index:3;margin-bottom:12px}.lgEmb:empty{display:none}
@@ -127,8 +127,8 @@ a{color:var(--prt)}
 .tipsbox ul{list-style:none;padding:0;margin:2px 0 0}.tipsbox li{margin:6px 0}
 .hfoot:empty{display:none}.ph .a:empty{display:none}
 .usia{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
-.pr{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;margin-left:5px;vertical-align:1px;border:1px solid currentColor;border-radius:50%;background:none;color:var(--mute);opacity:.75;font:700 10px/1 var(--ff);cursor:pointer}
-.pr::after{content:'';position:absolute;inset:-14px}
+.pr{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;margin:0 -14px 0 3px;vertical-align:1px;border:1px solid currentColor;border-radius:50%;background:none;color:var(--mute);opacity:.75;font:700 10px/1 var(--ff);cursor:pointer}
+.pr::after{content:'';position:absolute;inset:-14px -1px -14px -22px}
 .pr~.pr{display:none}
 .session{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;z-index:11}
 .session .in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:12px}
@@ -223,6 +223,41 @@ input[type=search]{width:100%}
 .tabbar button.on svg{stroke-width:2.2}
 @media (prefers-reduced-motion:no-preference){.view.in{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4;transform:translateY(4px)}}}
 @media (prefers-reduced-motion:reduce){.hl{animation:none}}
+/* jarak seragam */
+[hidden]{display:none!important}
+.view>h1+.sub{margin:6px 0 16px}.pt+.sub{margin:4px 0 0}
+.card>:is(.ph,.row,.chk,.prin):first-child{padding-top:2px}.card>:is(.ph,.row,.chk,.prin):last-child{padding-bottom:2px}
+.card>.row+.sub{padding-top:10px}.card>.sub:first-child+.row{padding-top:8px}
+.li .sub{display:block;line-height:1.35;margin-top:2px}
+/* pilihan panjang: satu baris di HP (daftar di lembar bawah), daftar di samping pada layar lebar */
+.pil{position:sticky;top:env(safe-area-inset-top);z-index:5;display:flex;gap:8px;padding:8px 0;margin:4px 0;background:var(--bg);box-shadow:0 calc(-1*env(safe-area-inset-top)) 0 var(--bg)}
+.pil button{background:var(--card);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font:600 20px var(--ff);cursor:pointer;min-height:52px;width:46px;flex:none;padding:0}
+.pil button:disabled{opacity:.35;cursor:default}
+.pil .pilm{flex:1;width:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:6px 14px;font-size:16px;line-height:1.2}
+.pilm .sub{display:block;font-weight:500;margin-top:2px}.pilm .chev{color:var(--prt);font-size:14px}.pilm svg,.pili svg{width:14px;height:14px;vertical-align:-1px;flex:none}
+.pili{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;min-height:46px;cursor:pointer}.pili .sub{flex:none}
+.pili b{font-size:15px;font-weight:600;line-height:1.25}.pili.on{background:var(--en-bg);color:var(--en-fg);border-radius:12px;border-bottom-color:transparent}.pili.on .sub{color:inherit}
+.pils{display:none}.pilek{margin:0;padding:12px}
+.bar3{display:flex;gap:8px;margin:0 0 12px}.bar3 .lnk{flex:1;min-height:44px;padding:8px 6px}
+.geser{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 30px 2px 16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}.geser::-webkit-scrollbar{display:none}.geser .lnk{flex:none;min-height:42px;white-space:nowrap}
+.lebar{display:none}.pgk{margin-top:18px}
+@media(min-width:700px){
+  main{max-width:820px;padding-left:28px;padding-right:28px}
+  .hero{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);padding-bottom:30px}.hl2{max-width:560px}.jsay{max-width:max-content}
+  .session .in{max-width:764px}.tabbar .in{max-width:640px}
+  .dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.rak{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+  #lgList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+  #dList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}#dList>:not(.ph){grid-column:1/-1}#dList>.ph:nth-child(2){padding-top:2px}
+  #ltCard,#vLatih .sub{max-width:560px}.crbig{max-width:640px;margin-inline:auto}
+  .duo{display:grid;grid-template-columns:236px minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+  .pil{display:none}.pils{display:block;position:sticky;top:16px;max-height:calc(100vh - 110px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px}
+  .pils .pili{min-height:44px;padding:8px 10px}.pils .pili:last-of-type{border-bottom:0}
+  .lebar{display:block}h2.lebar{margin:0 0 10px;font-size:20px}
+  .pgk{margin-top:0}.geser{flex-wrap:wrap;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  .dlg{align-items:center}.dlg-in{border-radius:20px;max-height:86vh}
+}
+@media(min-width:1000px){main{max-width:960px}.session .in{max-width:904px}.rak{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -236,12 +271,12 @@ input[type=search]{width:100%}
     <div class="hfoot" id="sinkron"></div>
   </div>
   <div id="warn"></div>
-  <h2>Lanjutkan</h2>
-  <div id="quick" class="lst"></div>
-  <div class="top" style="margin-top:22px"><h2 style="margin:0">Jangkar hari ini</h2><button class="lnk" data-go="vPlan">Atur</button></div>
+  <div class="dua"><div><h2>Lanjutkan</h2>
+  <div id="quick" class="lst"></div></div>
+  <div>  <div class="top" style="margin-top:22px"><h2 style="margin:0">Jangkar hari ini</h2><button class="lnk" data-go="vPlan">Atur</button></div>
   <div class="card" id="jangkar" style="margin-top:8px"></div>
-  <h2>Catat cepat <button class="pr" data-p="P3" aria-label="Dasar riset">i</button></h2>
-  <div class="card" id="quickLog"></div>
+  <h2>Catat cepat&nbsp;<button class="pr" data-p="P3" aria-label="Dasar riset">i</button></h2>
+  <div class="card" id="quickLog"></div></div></div>
 </section>
 
 <section class="view" id="vKegiatan">
@@ -252,24 +287,25 @@ input[type=search]{width:100%}
   <button class="lnk" data-go="vCari" style="margin-top:8px">Belum tahu nama bendanya? Cari tahu bareng ›</button>
   <div class="row multi" style="margin-top:12px;border:0;padding:0"><label for="vlSel" class="sub">Tampilkan frasa dalam</label><select id="vlSel"></select></div>
   <p class="sub" id="vlInfo" style="margin:6px 0 0"></p>
-  <div class="grid" id="acts" style="margin-top:12px"></div>
+  <div class="grid" id="acts" style="margin-top:16px"></div>
 </section>
 
 <section class="view" id="vBelajar">
   <h1 class="pt">Belajar</h1>
   <p class="sub">Bekal buat kamu dulu, baru ke anak.</p>
-  <div id="belajar" class="lst" style="margin-top:16px"></div>
+  <div id="belajar" class="dua"></div>
 </section>
 
 <section class="view" id="vProgres">
   <h1 class="pt">Progres</h1>
-  <div id="tiles"></div>
-  <div class="card" style="margin-top:16px"><div class="wkh"><b>7 hari terakhir</b><span class="sub" id="wkTgt"></span></div><div class="week" id="week"></div><div class="legend" id="legend"></div><div class="sub" id="wkTip" style="min-height:20px;margin-top:6px">Ketuk satu hari untuk rinciannya.</div></div>
-  <details class="sub" style="margin-top:12px"><summary style="cursor:pointer;color:var(--ink);font-weight:600">Dari mana angka menit ini?</summary><div style="margin-top:8px">Perkiraan berapa lama anak mendengar tiap bahasa: dari <b>Mulai sesi</b> sampai <b>Selesai & catat</b>, ditambah <b>Catat cepat</b> di Beranda. Menit semua anggota keluarga dijumlahkan. <button class="pr" data-p="P3" aria-label="Dasar riset">i</button></div></details>
+  <div class="dua" style="margin-top:14px"><div id="tiles"></div>
+  <div><div class="card pgk"><div class="wkh"><b>7 hari terakhir</b><span class="sub" id="wkTgt"></span></div><div class="week" id="week"></div><div class="legend" id="legend"></div><div class="sub" id="wkTip" style="min-height:20px;margin-top:6px">Ketuk satu hari untuk rinciannya.</div></div>
+  <details class="sub" style="margin-top:12px"><summary style="cursor:pointer;color:var(--ink);font-weight:600">Dari mana angka menit ini?</summary><div style="margin-top:8px">Perkiraan berapa lama anak mendengar tiap bahasa: dari <b>Mulai sesi</b> sampai <b>Selesai & catat</b>, ditambah <b>Catat cepat</b> di Beranda. Menit semua anggota keluarga dijumlahkan.&nbsp;<button class="pr" data-p="P3" aria-label="Dasar riset">i</button></div></details></div></div>
+  <div class="dua"><div>
   <h2>Catatanmu hari ini</h2>
-  <div class="card" id="adjToday"></div>
-  <h2>Kata anak <button class="pr" data-p="P12" aria-label="Dasar riset">i</button></h2>
-  <div id="pgKata"></div>
+  <div class="card" id="adjToday"></div></div>
+  <div>  <h2>Kata anak&nbsp;<button class="pr" data-p="P12" aria-label="Dasar riset">i</button></h2>
+  <div id="pgKata"></div></div></div>
 </section>
 
 <section class="view" id="vLainnya">
@@ -346,7 +382,7 @@ input[type=search]{width:100%}
   <span class="tag" id="dTag"></span>
   <div id="dMode"></div>
   <div id="dPola" hidden></div>
-  <div id="dFase" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div>
+  <div id="dFase" class="geser" style="display:flex;gap:6px;margin-top:10px"></div>
   <div id="dTips"></div>
   <div class="card" style="margin-top:12px" id="dList"></div>
 </section>
@@ -354,15 +390,15 @@ input[type=search]{width:100%}
 <section class="view" id="vPlan">
   <button class="back" data-back>‹ Kembali</button>
   <h1 class="satu">Satu orang, satu bahasa</h1>
-  <p class="sub satu">Kamu bicara bahasa Inggris ke anak, pasanganmu tetap memakai bahasanya sendiri. Tidak wajib, tapi mudah diingat. <button class="pr" data-p="P4" aria-label="Dasar riset">i</button></p>
+  <p class="sub satu">Kamu bicara bahasa Inggris ke anak, pasanganmu tetap memakai bahasanya sendiri. Tidak wajib, tapi mudah diingat.&nbsp;<button class="pr" data-p="P4" aria-label="Dasar riset">i</button></p>
   <h1 class="multi">Rencana bahasa</h1>
-  <p class="sub multi">Paling sederhana: <b>satu orang, satu bahasa</b>. Ayah memakai bahasanya, ibu memakai bahasanya, dan masing-masing mencatat di HP-nya sendiri. <button class="pr" data-p="P4" aria-label="Dasar riset">i</button></p>
+  <p class="sub multi">Paling sederhana: <b>satu orang, satu bahasa</b>. Ayah memakai bahasanya, ibu memakai bahasanya, dan masing-masing mencatat di HP-nya sendiri.&nbsp;<button class="pr" data-p="P4" aria-label="Dasar riset">i</button></p>
   <h2 class="multi">Bahasa yang kamu pakai ke anak</h2>
   <div class="card multi" id="bhsList"></div>
   <h2 id="mapH">Bahasa per kegiatan</h2>
   <div id="mapInfo" class="multi"></div>
   <div class="card" id="map"></div>
-  <h2>Target menit anak per hari (bersama keluarga) <button class="pr" data-p="P3" aria-label="Dasar riset">i</button></h2>
+  <h2>Target menit anak per hari (bersama keluarga)&nbsp;<button class="pr" data-p="P3" aria-label="Dasar riset">i</button></h2>
   <div class="card" id="target"></div>
   <p class="sub">Patokan kasar riset: sekitar 25% waktu bangun anak (±150 menit), dari semua sumber. Target di app boleh lebih kecil.</p>
   <h2>Jangkar harian</h2>
@@ -380,7 +416,7 @@ input[type=search]{width:100%}
 <section class="view" id="vLatih">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Latihan ortu</h1>
-  <p class="sub">Lihat artinya, ucapkan keras-keras, lalu cek. Yang kamu ingat makin jarang muncul. <button class="pr" data-p="P16" aria-label="Dasar riset">i</button><button class="pr" data-p="P17" aria-label="Dasar riset">i</button></p>
+  <p class="sub">Lihat artinya, ucapkan keras-keras, lalu cek. Yang kamu ingat makin jarang muncul.&nbsp;<button class="pr" data-p="P16" aria-label="Dasar riset">i</button><button class="pr" data-p="P17" aria-label="Dasar riset">i</button></p>
   <div class="card" id="ltCard" style="margin-top:12px;min-height:180px"></div>
   <p class="sub" id="ltInfo"></p>
 </section>
@@ -388,28 +424,29 @@ input[type=search]{width:100%}
 <section class="view" id="vKosa">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Kosakata pengasuhan</h1>
-  <p class="sub">Istilah sehari-hari seputar bayi yang jarang ada di pelajaran bahasa Inggris. Kartunya ikut muncul di Latihan ortu. <button class="pr" data-p="P16" aria-label="Dasar riset">i</button></p>
-  <div class="plk" id="ksGrup" style="margin-top:10px"></div>
-  <div class="card" id="ksList" style="margin-top:12px"></div>
+  <p class="sub">Istilah sehari-hari seputar bayi yang jarang ada di pelajaran bahasa Inggris. Kartunya ikut muncul di Latihan ortu.&nbsp;<button class="pr" data-p="P16" aria-label="Dasar riset">i</button></p>
+  <div class="duo" id="ksBody"></div>
 </section>
 
 <section class="view" id="vTema">
   <button class="back" data-back>‹ Kembali</button>
-  <div class="top"><h1 id="tmJudul"></h1><div style="display:flex;gap:6px"><button class="lnk" data-tm="-1">‹ Sebelumnya</button><button class="lnk" data-tm="1">Berikutnya ›</button></div></div>
-  <p class="sub" id="tmSub"></p>
-  <h2>Kata minggu ini <button class="pr" data-p="P3" aria-label="Dasar riset">i</button><button class="pr" data-p="P10" aria-label="Dasar riset">i</button></h2>
+  <h1>Tema mingguan</h1>
+  <p class="sub">Beberapa kata untuk diulang seminggu, di kegiatan apa pun.</p>
+  <div class="duo"><div id="tmPil" style="display:contents"></div><div>
+  <h2 class="lebar" id="tmJudul"></h2>
+  <h2>Kata&nbsp;<button class="pr" data-p="P3" aria-label="Dasar riset">i</button><button class="pr" data-p="P10" aria-label="Dasar riset">i</button></h2>
   <div class="card" id="tmKata"></div>
   <h2>Ide main</h2>
   <div class="card" id="tmIde"></div>
   <h2>Lagu</h2>
   <div id="tmLagu"></div>
-  <p class="sub">Pembagian tema adalah praktik umum, bukan hasil riset. <button class="pr" data-p="P13" aria-label="Dasar riset">i</button></p>
+  <p class="sub">Pembagian tema adalah praktik umum, bukan hasil riset.&nbsp;<button class="pr" data-p="P13" aria-label="Dasar riset">i</button></p></div></div>
 </section>
 
 <section class="view" id="vCerita">
   <button class="back" data-back>‹ Kembali</button>
   <div id="crHead"><h1>Baca bersama</h1>
-  <p class="sub">Bacakan sambil bertanya, lalu puji jawaban anak. Lebih baik dicetak, supaya anak melihat kertas, bukan layar. <button class="pr" data-p="P14" aria-label="Dasar riset">i</button></p>
+  <p class="sub">Bacakan sambil bertanya, lalu puji jawaban anak. Lebih baik dicetak, supaya anak melihat kertas, bukan layar.&nbsp;<button class="pr" data-p="P14" aria-label="Dasar riset">i</button></p>
   <div id="crMode" style="margin-top:10px"></div>
   <div id="crLang" class="multi" style="display:flex;gap:6px;margin:10px 0;flex-wrap:wrap"></div></div>
   <div id="crBody"></div>
@@ -418,7 +455,7 @@ input[type=search]{width:100%}
 <section class="view" id="vLagu">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Lagu & sajak</h1>
-  <p class="sub">Hafalkan, lalu nyanyikan sendiri ke anak. Ia belajar dari kamu, bukan dari videonya. <button class="pr" data-p="P1" aria-label="Dasar riset">i</button><button class="pr" data-p="P3" aria-label="Dasar riset">i</button></p>
+  <p class="sub">Hafalkan, lalu nyanyikan sendiri ke anak. Ia belajar dari kamu, bukan dari videonya.&nbsp;<button class="pr" data-p="P1" aria-label="Dasar riset">i</button><button class="pr" data-p="P3" aria-label="Dasar riset">i</button></p>
   <div id="lgFil" style="display:grid;gap:8px;margin:12px 0"></div>
   <div id="lgList"></div>
   <div id="lgKu"></div>
@@ -432,11 +469,11 @@ input[type=search]{width:100%}
 <section class="view" id="vTanggap">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Pelatih tanggapan</h1>
-  <p class="sub">Anak menjawab pakai bahasa Indonesia? Wajar. Caramu menanggapi ikut menentukan. <button class="pr" data-p="P9" aria-label="Dasar riset">i</button></p>
+  <p class="sub">Anak menjawab pakai bahasa Indonesia? Wajar. Caramu menanggapi ikut menentukan.&nbsp;<button class="pr" data-p="P9" aria-label="Dasar riset">i</button></p>
   <div id="tgLang" class="multi" style="display:flex;gap:6px;margin:10px 0"></div>
   <h2>Cara menanggapi</h2>
   <div class="card" id="tgStrat"></div>
-  <p class="sub">Bukti risetnya masih campuran. Pakai yang terasa wajar. <button class="pr" data-p="P9" aria-label="Dasar riset">i</button></p>
+  <p class="sub">Bukti risetnya masih campuran. Pakai yang terasa wajar.&nbsp;<button class="pr" data-p="P9" aria-label="Dasar riset">i</button></p>
   <h2>Anak bilang…</h2>
   <div id="tgList"></div>
   <div id="tgAIbox"><h2>Kalimat lain</h2>
@@ -446,7 +483,7 @@ input[type=search]{width:100%}
 <section class="view" id="vKata">
   <button class="back" data-back>‹ Kembali</button>
   <h1>Kata pertama anak</h1>
-  <p class="sub">Ketuk kata: belum → paham → diucap. Ini catatan, bukan tes; tiap anak beda kecepatannya. <button class="pr" data-p="P12" aria-label="Dasar riset">i</button></p>
+  <p class="sub">Ketuk kata: belum → paham → diucap. Ini catatan, bukan tes; tiap anak beda kecepatannya.&nbsp;<button class="pr" data-p="P12" aria-label="Dasar riset">i</button></p>
   <div class="stats" id="kSum"></div>
   <div class="card" id="kList"></div>
 </section>
@@ -695,6 +732,7 @@ main:'<svg viewBox="0 0 24 24"><rect class="w" x="3" y="12" width="8" height="8"
 jalan:'<svg viewBox="0 0 24 24"><circle class="a" cx="9" cy="9" r="5.5"/><circle cx="9" cy="9" r="5.5"/><path d="M9 14.5V21M9 11l-2-2M9 12l2.5-2.5M3 21h18"/><circle class="w" cx="18" cy="16.5" r="3"/><circle cx="18" cy="16.5" r="3"/><path d="M18 19.5V21"/></svg>',
 kendaraan:'<svg viewBox="0 0 24 24"><path class="w" d="M2.5 16v-3.2L5 8h12l4.5 4.8V16z"/><path class="a" d="M6 9.5h5v3H4.6zM12.5 9.5H16l2.8 3h-6.3z"/><path d="M2.5 16v-3.2L5 8h12l4.5 4.8V16z"/><circle class="w" cx="7" cy="16.5" r="2.2"/><circle class="w" cx="17" cy="16.5" r="2.2"/><circle cx="7" cy="16.5" r="2.2"/><circle cx="17" cy="16.5" r="2.2"/></svg>',
 kerja:'<svg viewBox="0 0 24 24"><rect class="w" x="4" y="4.5" width="16" height="11" rx="1.5"/><rect class="a" x="6.5" y="7" width="11" height="6" rx=".5"/><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19h20l-1.5-3.5h-17z"/></svg>',
+cari:'<svg viewBox="0 0 24 24"><circle class="a" cx="10.5" cy="10.5" r="6.5"/><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L21 21"/></svg>',
 umum:'<svg viewBox="0 0 24 24"><path class="w" d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.5z"/><circle class="k" cx="8" cy="10.5" r="1.2"/><circle class="k" cx="12" cy="10.5" r="1.2"/><circle class="k" cx="16" cy="10.5" r="1.2"/></svg>',
 latih:'<svg viewBox="0 0 24 24"><rect class="a" x="7" y="3" width="14" height="14" rx="2"/><rect x="7" y="3" width="14" height="14" rx="2"/><rect class="w" x="3" y="7" width="14" height="14" rx="2"/><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 14l2 2 4-4"/></svg>',
 tema:'<svg viewBox="0 0 24 24"><rect class="w" x="3" y="5" width="18" height="16" rx="2"/><path class="a" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3H3z"/><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle class="k" cx="12" cy="15.5" r="2"/></svg>',
@@ -1076,7 +1114,16 @@ const terkunci=()=>!KODE_OK,boleh=(a,n)=>terkunci()?a.slice(0,n):a,laguBebas=new
 const laguKunci=x=>terkunci()&&x.l==='en'&&!laguBebas.has(x.id),ceritaKunci=i=>terkunci()&&i>=GRATIS.cerita,polaKunci=a=>terkunci()&&!GRATIS.pola.includes(a);
 const nsKunci=n=>terkunci()&&!(GRATIS.naskah.includes(n.a)&&NASKAH.find(x=>x.a===n.a)===n),KOSA_GRUP=[...new Set(KOSA.map(e=>e[5]))],kosaBuka=()=>KOSA_GRUP.flatMap(g=>boleh(KOSA.filter(e=>e[5]===g),GRATIS.kosa));
 const IKUNCI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-const kartuKunci=t=>`<button class="card kunci" data-kunci><span class="ki">${IKUNCI}</span><span class="tx"><b>${t}</b><span class="sub">Ada di isi lengkap. Ketuk untuk membuka.</span></span><span class="chev">›</span></button>`;
+// Pilihan panjang (kosakata, naskah, tema): bar + daftar. D=[{t judul, s keterangan, r keterangan singkat di daftar, on, k terkunci}], at = nama atribut data yang sudah punya penangan klik.
+const PIL={},pilBaris=(D,at)=>D.map((x,i)=>`<button class="pili${x.on?' on':''}" data-${at}="${i}" aria-pressed="${!!x.on}"><b>${esc(x.t)}${x.k?' '+IKUNCI:''}</b><span class="sub">${esc(x.r===undefined?x.s:x.r)}</span></button>`).join('');
+function pilihan(at,judul,D,ekor=''){const i=Math.max(0,D.findIndex(x=>x.on)),x=D[i];PIL[at]=[judul,D,ekor];
+  return `<div class="pil"><button data-${at}="${i-1}" ${i?'':'disabled'} aria-label="Sebelumnya">‹</button><button class="pilm" data-pil="${at}" aria-haspopup="dialog" aria-label="${judul}: ${esc(x.t)}. Ketuk untuk memilih"><span>${esc(x.t)}${x.k?' '+IKUNCI:''}<span class="sub">${esc(x.s)}</span></span><span class="chev" aria-hidden="true">▼</span></button><button data-${at}="${i+1}" ${i<D.length-1?'':'disabled'} aria-label="Berikutnya">›</button></div><nav class="pils" aria-label="${judul}">${pilBaris(D,at)}${ekor}</nav>`}
+// Setelah memilih: tutup lembar, dan kalau sudah menggulir jauh, kembali ke awal isinya.
+function pilSelesai(){if($('cetakDlg').querySelector('.pili'))tutupDlg();const d=document.querySelector(`#${curView} .duo`);if(d){const y=d.getBoundingClientRect().top+scrollY-8;if(scrollY>y)scrollTo(0,y)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pil]');if(!b)return;const [judul,D,ekor]=PIL[b.dataset.pil];
+  $('cetakDlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg-in"><div class="crt" style="margin-bottom:8px"><h2 id="dlgT" style="margin:0">${judul}</h2><button class="lnk" data-dlgx aria-label="Tutup">✕</button></div>${pilBaris(D,b.dataset.pil)}${ekor}</div></div>`;$('cetakDlg').style.display='block';
+  const o=$('cetakDlg').querySelector('.pili.on');if(o)o.scrollIntoView({block:'center'})});
+const kartuKunci=(t,k='Ada di isi lengkap. Ketuk untuk membuka.')=>`<button class="card kunci" data-kunci><span class="ki">${IKUNCI}</span><span class="tx"><b>${t}</b><span class="sub">${k}</span></span><span class="chev">›</span></button>`;
 if(SATU){const qk=new URLSearchParams(location.search).get('kode');if(qk){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
   setTimeout(async()=>{const m=await pakaiKode(qk);bukaKunci(!m);if(m){$('kdIn').value=qk;$('kdMsg').textContent=PESAN_KODE[m]}else segarKunci()},700)}}
 function hitungIsi(){let f=(SERING.en||[]).length;FASE.forEach(x=>ACTS.forEach(a=>f+=((x.data[a.id]||{}).en||[]).length));return {frasa:f,pola:Object.keys(POLA).length,lagu:LAGU.filter(x=>x.l==='en').length,cerita:CERITA.length,naskah:NASKAH.length,kosa:KOSA.length}}
@@ -1246,7 +1293,7 @@ function baris(p,l){
 function kartuTarget(L){const n=ls.get('bahasaAyah.tgn'),tg=Object.values(S.logs).map(d=>d.tgl).sort();if((n&&n>hk())||!tg.length||tg[0]>hkOf(7))return '';
   const rata=(l,a)=>[...Array(7)].reduce((s,_,i)=>s+famMin(hkOf(a+i),l),0)/7;
   for(const l of L){const k=rata(l,1),lalu=rata(l,8),t=tgt(l);if(k>=t*.6||(lalu>0&&k>lalu*1.05))continue;
-    return `<div class="card warn"><div style="margin-bottom:8px">${LANG[l].nm} rata-rata ${Math.round(k)} menit sehari minggu ini, targetnya ${t}. Tambah satu kegiatan, atau turunkan target kalau terlalu berat. ${prBtn('P3')}${l!==L[0]?prBtn('P8'):''}</div><button class="lnk" data-go="vPlan">Ubah target</button> <button class="lnk" data-tgn>Oke</button></div>`}return ''}
+    return `<div class="card warn"><div style="margin-bottom:8px">${LANG[l].nm} rata-rata ${Math.round(k)} menit sehari minggu ini, targetnya ${t}. Tambah satu kegiatan, atau turunkan target kalau terlalu berat.&nbsp;${prBtn('P3')}${l!==L[0]?prBtn('P8'):''}</div><button class="lnk" data-go="vPlan">Ubah target</button> <button class="lnk" data-tgn>Oke</button></div>`}return ''}
 document.addEventListener('click',e=>{if(e.target.closest('[data-tgn]')){ls.set('bahasaAyah.tgn',tambahHari(hk(),7));renderHome();return}
   const b=e.target.closest('[data-plh]');if(b){const [a,i]=b.dataset.plh.split('|');plK[a]=+i;dMode='pola';buka(a)}});
 // 5. kata hari ini untuk "Ganti katanya"
@@ -1281,15 +1328,15 @@ function renderKegiatan(){const vl=vlNow();
 function renderBelajar(){
   const L=famLangs(),nLt=antrean().length,tm=TEMA[temaMinggu()],K=S.kata||{};
   const nU=L.reduce((s,l)=>s+Object.values(K[l]||{}).filter(v=>v==='ucap').length,0);
-  $('belajar').innerHTML=liRow('vLatih','latih','Latihan ortu',(nLt?nLt+' kartu hari ini · ':'')+'5 menit sehari supaya frasa hafal','en')
-    +(L.includes('en')?liRow('vKosa','kata','Kosakata pengasuhan',KOSA.length+' istilah bayi: gumoh, bedong, cegukan, …','en'):'')
-    +liRow('vTema','tema','Tema minggu ini',tm.nm+' · '+tm.kata.length+' kata','de')
+  $('belajar').innerHTML='<div><h2>Latihan untukmu</h2><div class="lst">'+liRow('vLatih','latih','Latihan ortu',(nLt?nLt+' kartu hari ini · ':'')+'5 menit sehari supaya frasa hafal','en')
+    +(L.includes('en')?liRow('vKosa','susu','Kosakata pengasuhan',KOSA.length+' istilah bayi: gumoh, bedong, cegukan, …','en'):'')
+    +(L.some(l=>NAIK[l])?liRow('vNaik','riset','Ayah naik level',`Tata bahasa Jerman untuk bicara ke anak · ${Object.values((S.plan.naik||{}).de||{}).filter(v=>v==='selesai').length} dari ${NAIK.de.length} unit`,'de'):'')
+    +liRow('vTanggap','tanggap','Pelatih tanggapan','Kalau anak menjawab pakai bahasa Indonesia','en')
+    +liRow('vCari','cari','Cari tahu bareng','Saat kamu belum tahu nama sesuatu','ar')
+    +'</div></div><div><h2>Bersama anak</h2><div class="lst">'+liRow('vTema','tema','Tema minggu ini',tm.nm+' · '+tm.kata.length+' kata','de')
     +liRow('vCerita','buku','Baca bersama',CERITA.length+' cerita bergambar, bisa dicetak','en')
     +liRow('vLagu','lagu','Lagu & sajak',LAGU.filter(x=>L.includes(x.l)).length+' lagu tradisional','ar')
-    +(L.some(l=>NAIK[l])?liRow('vNaik','riset','Ayah naik level',`Tata bahasa Jerman untuk bicara ke anak · ${Object.values((S.plan.naik||{}).de||{}).filter(v=>v==='selesai').length} dari ${NAIK.de.length} unit`,'de'):'')
-    +liRow('vCari','kata','Cari tahu bareng','Saat kamu belum tahu nama sesuatu','ar')
-    +liRow('vTanggap','tanggap','Pelatih tanggapan','Kalau anak menjawab pakai bahasa Indonesia','en')
-    +liRow('vKata','kata','Kata pertama anak',nU+' kata sudah diucap','de');
+    +liRow('vKata','kata','Kata pertama anak',nU+' kata sudah diucap','de')+'</div></div>';
 }
 function renderProgres(){
   const L=logLangs(),LA=famLangs(),hs=[...Array(7)].map((_,i)=>hkOf(6-i)),K=S.kata||{};
@@ -1465,17 +1512,17 @@ function plJumlah(P){return P.grup.reduce((s,[g,,W])=>s+W.reduce((a,w)=>a+P.pola
 function catatanKata(w,l){if(l!=='de')return '';const n=w[4],o={m:`Kata "der". Saat jadi sasaran kata kerja (diambil, dicari, dipakai), berubah jadi "den ${n}".`,f:`Kata "die". Saat jadi sasaran kata kerja (diambil, dicari, dipakai), tetap "die ${n}".`,n:`Kata "das". Saat jadi sasaran kata kerja (diambil, dicari, dipakai), tetap "das ${n}".`,p:`Kata jamak. Artikelnya "die", dan "ist" jadi "sind".`}[w[6]];
   return `<p class="sub" style="margin:10px 0 0"><b style="color:var(--ink)">${esc(BENTUK[w[6]].d[0]+' '+n)}</b> · ${o}</p>`}
 function renderPola(){const P=POLA[aktif.id],l=aktifL,{g,w,w2}=plPilih(P),tk=plTkNow();let n=-1;
-  $('dPola').innerHTML=`<p class="sub" style="margin:12px 0 0">Pilih satu kata, semua kalimat ikut berubah. ${prBtn('P20')}</p>${catUsia(aktif.id)}
-    ${grupPola(aktif.id).map(([,nm,W])=>`<h2>${nm}</h2><div class="plk">${W.map(x=>{n++;const on=x===w;return `<button class="lnk" data-plk="${n}" aria-pressed="${on}" style="${on?`background:${LANG[l].c};border-color:${LANG[l].c};color:#fff`:''}">${esc(x[0])}</button>`}).join('')}</div>`).join('')}
+  $('dPola').innerHTML=`<p class="sub" style="margin:12px 0 0">Pilih satu kata, semua kalimat ikut berubah.&nbsp;${prBtn('P20')}</p>${catUsia(aktif.id)}
+    ${grupPola(aktif.id).map(([,nm,W])=>`<h2>${nm}</h2><div class="plk geser">${W.map(x=>{n++;const on=x===w;return `<button class="lnk" data-plk="${n}" aria-pressed="${on}" style="${on?`background:${LANG[l].c};border-color:${LANG[l].c};color:#fff`:''}">${esc(x[0])}</button>`}).join('')}</div>`).join('')}
     ${catatanKata(w,l)}
-    <h2>Ucapkan berurutan ${prBtn('P21')}</h2><p class="sub" style="margin:0 0 8px">Beri jeda supaya anak sempat menoleh atau menjawab.</p>
+    <h2>Ucapkan berurutan&nbsp;${prBtn('P21')}</h2><p class="sub" style="margin:0 0 8px">Beri jeda supaya anak sempat menoleh atau menjawab.</p>
     <div class="card">${P.urut[g].filter(t=>!(t[5]||[]).includes(w[0])).map(t=>barisPola(isiPola(t,l,w,w2),l)).join('')}</div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px"><h2 style="margin:0">Variasi kalimat</h2><button class="lnk" data-plk="${((plK[aktif.id]||0)+1)%(n+1)}">Kata lain ›</button></div><div class="seg" role="group" aria-label="Panjang kalimat">${PTK.map((t,i)=>`<button class="${i===tk?'on':''}" data-pltk="${i}" aria-pressed="${i===tk}">${t}</button>`).join('')}</div>
     <p class="sub" style="margin:8px 0">Pilih sesuai kemampuanmu, bukan usia anak.</p>
     <div class="card">${P.pola.filter(p=>p[0]===tk&&p[1]===g&&!(p[7]||[]).includes(w[0])&&polaBoleh(aktif.id,p)).map(p=>barisPola(isiPola(p.slice(2),l,w,w2),l)).join('')}</div>`}
 document.addEventListener('click',e=>{let x;if(!aktif)return;
   if(x=e.target.closest('[data-dm]')){if(x.dataset.dm==='pola'&&polaKunci(aktif.id)){bukaKunci();return}dMode=x.dataset.dm;stopLagu();isiDetail();return}
-  if(x=e.target.closest('[data-plk]')){plK[aktif.id]=+x.dataset.plk;renderPola();return}
+  if(x=e.target.closest('[data-plk]')){const G=()=>[...document.querySelectorAll('#dPola .geser')],p=G().map(y=>y.scrollLeft);plK[aktif.id]=+x.dataset.plk;renderPola();G().forEach((y,i)=>{y.scrollLeft=p[i]||0;const o=y.querySelector('[aria-pressed=true]');if(o&&(o.offsetLeft-y.offsetLeft<y.scrollLeft||o.offsetLeft-y.offsetLeft+o.offsetWidth>y.scrollLeft+y.clientWidth-30))y.scrollLeft=o.offsetLeft-y.offsetLeft-16});return}
   if(x=e.target.closest('[data-pltk]')){plTk=+x.dataset.pltk;renderPola()}});
 function isiDetail(){
   const id=aktif.id,l=aktifL,fs=faseNow(),ada=!!POLA[id]&&l!=='ar',nA=nsAda(id,l),md=modeNow(),ns=nA&&md==='naskah',pl=!ns&&ada&&md==='pola'&&!polaKunci(id),akt=ns?'naskah':pl?'pola':'frasa';
@@ -1484,7 +1531,7 @@ function isiDetail(){
   ['dFase','dTips','dList'].forEach(k=>$(k).hidden=pl||ns);$('dFase').style.display=pl||ns?'none':'flex';$('dPola').hidden=!(pl||ns);if(pl)renderPola();if(ns)renderNaskah();
   $('dTag').outerHTML=`<span id="dTag">${tag(l)}</span>`;
   $('dFase').innerHTML=FASE.map(f=>`<button class="lnk" data-fase="${f.id}" style="${f.id===fs?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}">${f.nm}</button>`).join('');
-  const tp=fs===1?aktif.tips:fs===2?TIPS2:fs===3?TIPS3:TIPS4;const tx=[...tp.map(t=>t[0]),KUNCI[l]],pid=[...new Set([...tp.map(t=>t[1]),'P5'])];$('dTips').innerHTML=`<details class="tipsbox"><summary><span>${tx[0]}</span><span class="more">Tips lain</span></summary><ul>${tx.slice(1).map((t,i,a)=>`<li>${t}${i===a.length-1?' '+pid.map(prBtn).join(''):''}</li>`).join('')}</ul></details>`;
+  const tp=fs===1?aktif.tips:fs===2?TIPS2:fs===3?TIPS3:TIPS4;const tx=[...tp.map(t=>t[0]),KUNCI[l]],pid=[...new Set([...tp.map(t=>t[1]),'P5'])];$('dTips').innerHTML=`<details class="tipsbox"><summary><span>${tx[0]}</span><span class="more">Tips lain</span></summary><ul>${tx.slice(1).map((t,i,a)=>`<li>${t}${i===a.length-1?'&nbsp;'+pid.map(prBtn).join(''):''}</li>`).join('')}</ul></details>`;
   const fa=frasa(fs,id,l),fr=boleh(fa,GRATIS.frasa);$('dList').innerHTML=fa.length>fr.length?fr.map(p=>baris(p,l)).join('')+kartuKunci(`${fa.length-fr.length} frasa lagi untuk usia ${FASE[fs-1].nm}`):fr.length?fr.map(p=>baris(p,l)).join(''):`<p class="sub">Frasa bahasa ${LANG[l].nm} untuk fase ini belum tersedia. Pakai fase sebelumnya atau kolom "Cara bilang…?" di Kegiatan.</p>`;
   if(id==='umum'&&SERING[l])$('dList').innerHTML+=`<h2 style="margin:18px 0 4px">Sering dibutuhkan</h2><p class="sub" style="margin:0">Untuk segala usia, di kegiatan apa pun.</p>`+boleh(SERING[l],GRATIS.frasa).map(p=>baris(p,l)).join('')+(terkunci()?kartuKunci(`${SERING[l].length-GRATIS.frasa} frasa lagi`):'');
 }
@@ -1506,21 +1553,19 @@ function nsPutar(){if(nsMain){nsStop();return}
     const [n,t]=L[i++],el=document.querySelector(`[data-nsl="${n}"]`);if(el){el.classList.add('on');el.scrollIntoView({block:'nearest',behavior:'smooth'})}
     const u=tk.u=new SpeechSynthesisUtterance(t);u.lang=v.lang;u.voice=v;u.rate=.85;u.onend=()=>setTimeout(lanjut,450);u.onerror=()=>{if(nsMain===tk)nsStop()};ss.speak(u)};lanjut()}
 function renderNaskah(){nsStop();const D=nsDaftar(aktif.id),n=nsNow(),kc=nsKunci(n),kv=[...new Set(n.t.filter(Boolean).flatMap(p=>[...p[0].matchAll(/\|(\d+)\}/g)].map(m=>+m[1])))];
-  $('dPola').innerHTML=`<p class="sub" style="margin:12px 0 10px">Cerita sambung untuk sekitar 1 menit. Ketuk kata bergaris untuk artinya, dan ubah sesukamu. ${prBtn('P3')}${prBtn('P6')}</p>
-    <div class="plk">${D.map((x,i)=>`<button class="lnk" data-nsk="${i}" aria-pressed="${x===n}" style="${x===n?`background:${LANG.en.c};border-color:${LANG.en.c};color:#fff`:''}">${esc(x.j)}${nsKunci(x)?' '+IKUNCI.replace(/18/g,'13'):''}</button>`).join('')}</div>
-    ${nsNanti(aktif.id)?`<p class="sub" style="margin:8px 0 0">${nsNanti(aktif.id)} naskah lagi muncul saat ia lebih besar.${usiaBulan()===null?' <button class="lnk" data-go="vProfil">Isi tanggal lahir</button>':''}</p>`:''}
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 0 8px"><h2 style="margin:0">${esc(n.j)}</h2><span class="sub" style="white-space:nowrap">${n.b[0]}–${n.b[1]} bulan</span></div>`
+  $('dPola').innerHTML=`<p class="sub" style="margin:12px 0 0">Cerita sambung untuk sekitar 1 menit. Ketuk kata bergaris untuk artinya, dan ubah sesukamu.&nbsp;${prBtn('P3')}${prBtn('P6')}</p>
+    <div class="duo">`+pilihan('nsk','Situasi',D.map(x=>({t:x.j,s:`${x.b[0]}–${x.b[1]} bulan`,r:`${x.b[0]}–${x.b[1]} bln`,on:x===n,k:nsKunci(x)})),nsNanti(aktif.id)?`<p class="sub pilek">${nsNanti(aktif.id)} naskah lagi muncul saat ia lebih besar.${usiaBulan()===null?' <button class="lnk" data-go="vProfil">Isi tanggal lahir</button>':''}</p>`:'')+`<div><h2 class="lebar">${esc(n.j)}</h2>`
    +(kc?kartuKunci(`${NASKAH.filter(nsKunci).length} naskah obrolan`):`
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="lnk" id="nsPutar">▶ Putar</button>${nsKata?'':`<button class="lnk" data-nsa>${nsArti?'Tutup arti':'Lihat arti'}</button>`}<button class="lnk" data-nsq>${nsKata?'Lihat naskah':'Tanpa teks'}</button></div>`
+    <div class="bar3"><button class="lnk" id="nsPutar">▶ Putar</button>${nsKata?'':`<button class="lnk" data-nsa>${nsArti?'Tutup arti':'Lihat arti'}</button>`}<button class="lnk" data-nsq>${nsKata?'Lihat naskah':'Tanpa teks'}</button></div>`
    +(nsKata?`<div class="card"><b>Ceritakan dengan kalimatmu sendiri</b><p class="sub" style="margin:4px 0 12px">Bicaralah sekitar 1 menit ke si kecil. Ini kata bantunya:</p><div class="plk">${kv.map(i=>`<button class="lnk" data-kv="${i}">${esc(KOSA[i][0])}</button>`).join('')}</div></div>`
     :`<div class="card">${n.t.map((p,i)=>p?`<div class="ph nsl" data-nsl="${i}"><button class="play" style="background:${LANG.en.c}" data-say="${esc(nsBersih(p[0]))}" data-l="en" aria-label="Putar">▶</button><div><div class="t" lang="en">${nsTeks(p[0])}</div>${nsArti?`<div class="a">${esc(p[1])}</div>`:''}</div></div>`:'<div class="nsj">beri jeda, lihat responsnya</div>').join('')}</div>`)
-   +`<p class="sub" style="margin:10px 0 0">Kata sulitnya ikut muncul di Latihan ortu. <button class="lnk" data-go="vKosa">Lihat semua kosakata</button></p>`)}
+   +`<p class="sub" style="margin:10px 0 0">Kata sulitnya ikut muncul di Latihan ortu. <button class="lnk" data-go="vKosa">Lihat semua kosakata</button></p>`)+'</div></div>'}
 const kosaBaris=e=>`<div class="ph"><button class="play" style="background:${LANG.en.c}" data-say="${esc(e[0])}" data-l="en" aria-label="Putar">▶</button><div style="flex:1"><div class="t">${esc(e[0])}</div><div class="l">${esc(e[1])}</div><div class="a">${esc(e[2])}</div>${kosaContoh(e[3],e[4])}</div></div>`;
 const kosaContoh=(t,a)=>`<div class="ktx"><button class="kv" style="text-decoration:none;text-align:left" data-say="${esc(t)}" data-l="en">${esc(t)}</button><div class="sub">${esc(a)}</div></div>`;
 function bukaKosa(i){const e=KOSA[i];$('cetakDlg').innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg-in"><div class="crt"><h2 id="dlgT" style="margin:0">Arti kata</h2><button class="lnk" data-dlgx aria-label="Tutup">✕</button></div>${kosaBaris(e)}</div></div>`;$('cetakDlg').style.display='block'}
 function renderKosa(){if(!KOSA_GRUP.includes(ksG))ksG=KOSA_GRUP[0];const G=KOSA.filter(e=>e[5]===ksG),B=boleh(G,GRATIS.kosa);
-  $('ksGrup').innerHTML=KOSA_GRUP.map((g,i)=>`<button class="lnk" data-ksg="${i}" aria-pressed="${g===ksG}" style="${g===ksG?`background:${LANG.en.c};border-color:${LANG.en.c};color:#fff`:''}">${esc(g)}</button>`).join('');
-  $('ksList').innerHTML=B.map(kosaBaris).join('')+(B.length<G.length?kartuKunci(`${G.length-B.length} kata lagi`):'')}
+  $('ksBody').innerHTML=pilihan('ksg','Kelompok kata',KOSA_GRUP.map(g=>({t:g,s:KOSA.filter(e=>e[5]===g).length+' kata',on:g===ksG})))
+    +`<div><h2 class="lebar">${esc(ksG)}</h2><div class="card">${B.map(kosaBaris).join('')}</div>${B.length<G.length?kartuKunci(`${G.length-B.length} kata lagi`):''}</div>`}
 // Beranda untuk ortu yang sudah lancar: satu naskah per hari, bergantian.
 function barisNaskahHari(){if(S.plan.lv!=='lancar'||faseNow()!==1)return '';const b=bulanPola(),D=NASKAH.map((n,i)=>[n,i]).filter(([n])=>S.plan.map[n.a]==='en'&&!nsKunci(n)&&b>=n.b[0]&&b<n.b[1]);if(!D.length)return '';
   const h=Math.floor((new Date(hk()+'T12:00')-new Date('2026-01-01T12:00'))/864e5),[n,i]=D[h*7%D.length];
@@ -1528,9 +1573,9 @@ function barisNaskahHari(){if(S.plan.lv!=='lancar'||faseNow()!==1)return '';cons
 document.addEventListener('click',e=>{let x;
   if(x=e.target.closest('[data-kv]')){bukaKosa(+x.dataset.kv);return}
   if(x=e.target.closest('[data-nsh]')){const n=NASKAH[+x.dataset.nsh];nsK[n.a]=n.j;dMode='naskah';buka(n.a,'en');return}
-  if(x=e.target.closest('[data-ksg]')){ksG=KOSA_GRUP[+x.dataset.ksg];renderKosa();return}
+  if(x=e.target.closest('[data-ksg]')){ksG=KOSA_GRUP[+x.dataset.ksg];renderKosa();pilSelesai();return}
   if(!aktif)return;
-  if(x=e.target.closest('[data-nsk]')){const n=nsDaftar(aktif.id)[+x.dataset.nsk];if(nsKunci(n)){bukaKunci();return}nsK[aktif.id]=n.j;nsKata=false;renderNaskah();return}
+  if(x=e.target.closest('[data-nsk]')){const n=nsDaftar(aktif.id)[+x.dataset.nsk];if(nsKunci(n)){bukaKunci();return}nsK[aktif.id]=n.j;nsKata=false;renderNaskah();pilSelesai();return}
   if(e.target.closest('#nsPutar')){nsPutar();return}
   if(e.target.closest('[data-nsa]')){nsArti=!nsArti;ls.set('bahasaAyah.nsArti',nsArti?'1':'0');renderNaskah();return}
   if(e.target.closest('[data-nsq]')){nsKata=!nsKata;renderNaskah()}});
@@ -1612,14 +1657,14 @@ function renderJalur(){
     <button class="lnk" data-rek="${i}">${rek.i===i?'■ Berhenti':'Rekam suaraku'}</button>
     ${rek.url[i]?`<button class="lnk" data-rekp="${i}">Putar suaraku</button>`:''}</div>`;
   $('jlBody').innerHTML=`<div class="card" style="margin-top:4px"><b>Langsung pakai hari ini</b>
-    <ol class="sub" style="margin:8px 0 0;padding-left:18px"><li>Tepat sebelum ${nm}, tekan ▶ sekali (atau Dengar pelan).</li><li>Langsung ucapkan ke anak sambil menatapnya. Salah lafal tidak apa-apa. ${prBtn('P6')}</li><li>Ulangi tiga frasa yang sama sepanjang minggu. Minggu depan ganti tiga frasa baru.</li></ol></div>
-    <h2>Frasa minggu ini ${prBtn('P5')}</h2><div class="card">${ini.map((x,i)=>row(x,i)).join('')}<div class="sub" id="jlMsg">Rekam suaramu kalau sempat, lalu bandingkan dengan contohnya.</div></div>
+    <ol class="sub" style="margin:8px 0 0;padding-left:18px"><li>Tepat sebelum ${nm}, tekan ▶ sekali (atau Dengar pelan).</li><li>Langsung ucapkan ke anak sambil menatapnya. Salah lafal tidak apa-apa.&nbsp;${prBtn('P6')}</li><li>Ulangi tiga frasa yang sama sepanjang minggu. Minggu depan ganti tiga frasa baru.</li></ol></div>
+    <h2>Frasa minggu ini&nbsp;${prBtn('P5')}</h2><div class="card">${ini.map((x,i)=>row(x,i)).join('')}<div class="sub" id="jlMsg">Rekam suaramu kalau sempat, lalu bandingkan dengan contohnya.</div></div>
     <button class="btn" style="background:${ok?'var(--ok)':'var(--pri)'};width:100%;margin-top:14px" data-jlok ${ok?'disabled':''}>${ok?'✓ Sudah diucapkan ke anak hari ini':'Sudah kuucapkan ke anak hari ini'}</button>
     <p class="sub" style="margin-top:6px">Titik di atas = hari kamu mengucapkannya, 7 hari terakhir.</p>
     ${lalu.length?`<h2>Tetap pakai dari minggu lalu</h2><div class="card">${lalu.map(x=>baris(x,l)).join('')}</div>`:''}
     <div class="card" style="margin-top:14px"><b>Ketemu benda yang kamu belum tahu namanya?</b><p class="sub" style="margin:4px 0 8px">Jadikan kesempatan mencari tahu bareng anak.</p><button class="lnk" data-go="vCari">Buka Cari tahu bareng</button></div>
-    <h2>Yang realistis</h2><div class="card sub">Dengan beberapa menit sehari yang rutin, wajar kalau anak mulai paham kalimat rutin di rumah dan menyebut nama benda serta kegiatan sederhana. Makin banyak menit dan makin jauh kamu ikut belajar, makin jauh hasilnya. ${prBtn('P3')}${prBtn('P5')}</div>
-    <div class="card sub" style="margin-top:10px"><b style="color:var(--ink)">Bahasa Indonesia tetap penting.</b> Banyak ngobrol hangat dengan anak (bertanya, menunggu jawaban, menanggapi) membantu perkembangan bahasanya, dalam bahasa apa pun. ${prBtn('P6')}${prBtn('P19')}</div>
+    <h2>Yang realistis</h2><div class="card sub">Dengan beberapa menit sehari yang rutin, wajar kalau anak mulai paham kalimat rutin di rumah dan menyebut nama benda serta kegiatan sederhana. Makin banyak menit dan makin jauh kamu ikut belajar, makin jauh hasilnya.&nbsp;${prBtn('P3')}${prBtn('P5')}</div>
+    <div class="card sub" style="margin-top:10px"><b style="color:var(--ink)">Bahasa Indonesia tetap penting.</b> Banyak ngobrol hangat dengan anak (bertanya, menunggu jawaban, menanggapi) membantu perkembangan bahasanya, dalam bahasa apa pun.&nbsp;${prBtn('P6')}${prBtn('P19')}</div>
     `;
 }
 document.addEventListener('click',e=>{
@@ -1643,9 +1688,9 @@ function renderCari(){const L=famLangs().length?famLangs():['en'];if(!L.includes
   $('ctL').innerHTML=L.map(l=>`<option value="${l}" ${l===ctL?'selected':''}>${LANG[l].nm}</option>`).join('');
   const P=CARI[ctL],st=(n,t,p)=>`<div style="margin-top:${n>1?14:0}px"><b>${n}. ${t}</b></div>${p?baris(p,ctL):''}`;
   $('ctLangkah').innerHTML=st(1,'Akui dengan santai',P[0])+st(2,'Ajak bertanya bersama',P[1])
-    +`<div style="margin-top:14px"><b>3. Cari bareng</b></div><p class="sub" style="margin:4px 0 0">Ketik di kolom bawah sambil tetap menunjuk bendanya. Biarkan anak melihat kamu mencari, lalu kembali menatap bendanya, bukan layarnya. ${prBtn('P1')}</p>`
+    +`<div style="margin-top:14px"><b>3. Cari bareng</b></div><p class="sub" style="margin:4px 0 0">Ketik di kolom bawah sambil tetap menunjuk bendanya. Biarkan anak melihat kamu mencari, lalu kembali menatap bendanya, bukan layarnya.&nbsp;${prBtn('P1')}</p>`
     +st(4,'Sebut sambil menunjuk',P[2])+st(5,'Ajak anak menirukan',P[3])
-    +`<p class="sub" style="margin:10px 0 0">Pakai kata barunya lagi hari ini dan besok, setiap kali anak melihat benda itu. ${prBtn('P10')}${ctL==='de'?' Kata benda Jerman punya der/die/das; kalau ragu, sebut kata bendanya saja dulu.':''}</p>`;
+    +`<p class="sub" style="margin:10px 0 0">Pakai kata barunya lagi hari ini dan besok, setiap kali anak melihat benda itu.&nbsp;${prBtn('P10')}${ctL==='de'?' Kata benda Jerman punya der/die/das; kalau ragu, sebut kata bendanya saja dulu.':''}</p>`;
   cariKata();
 }
 function cariKata(){const q=$('ctQ').value.trim(),ql=q.toLowerCase(),l=ctL;if(q.length<2){$('ctHasil').innerHTML='';return}
@@ -1669,7 +1714,7 @@ Jika kata tidak pantas untuk anak, kosongkan "kata" dan jelaskan di "catatan".
 Balas hanya JSON: {"kata":"...","lafal":"...","kalimat":"...","kalimat_lafal":"...","catatan":""}`;
   try{const v=await sm.json(prompt,{modelTier:'default'})||{},T=x=>typeof x==='string'?x.slice(0,120):'';
     out.innerHTML=(T(v.kata)?`<div class="card" style="margin-top:8px">${baris([T(v.kata),T(v.lafal),q],l)}${T(v.kalimat)?baris([T(v.kalimat),T(v.kalimat_lafal),'Kalimat untuk menunjuk'],l):''}</div>`:'')
-      +(T(v.catatan)?`<p class="sub">${esc(T(v.catatan))}</p>`:'')+`<p class="sub">Dibuat AI, belum dicek penutur asli. ${prBtn('P5')}</p>`;btn.remove();
+      +(T(v.catatan)?`<p class="sub">${esc(T(v.catatan))}</p>`:'')+`<p class="sub">Dibuat AI, belum dicek penutur asli.&nbsp;${prBtn('P5')}</p>`;btn.remove();
   }catch(x){btn.disabled=false;btn.textContent='Coba lagi';out.innerHTML='<p class="sub">AI belum bisa menjawab. Coba lagi.</p>'}
 });
 
@@ -1686,10 +1731,10 @@ function renderNaik(){if(!NAIK[nkL]){setTimeout(()=>go('vHome'));return}const U=
       <div class="card" style="margin-top:12px"><b>Pakai ke anak minggu ini</b><p class="sub" style="margin:4px 0 0">${esc(u.tugas)}</p></div>
       ${s0?'':`<button class="btn" style="background:var(--pri);width:100%;margin-top:14px" data-nkst="aktif">Pelajari: masukkan ke Latihan ortu</button>`}
       <button class="btn" style="background:${s0==='selesai'?'var(--ok)':'var(--mute)'};width:100%;margin-top:8px" data-nkst="${s0==='selesai'?'aktif':'selesai'}">${s0==='selesai'?'✓ Selesai (ketuk untuk membuka lagi)':'Tandai sudah kukuasai'}</button>
-      <p class="sub" style="margin-top:8px">${s0?'Lima contoh unit ini ada di Latihan ortu, didahulukan dari kartu lain.':'Setelah dipelajari, lima contohnya muncul di Latihan ortu dengan jadwal ulang berjarak.'} ${prBtn('P16')}${prBtn('P17')}</p>`;
+      <p class="sub" style="margin-top:8px">${s0?'Lima contoh unit ini ada di Latihan ortu, didahulukan dari kartu lain.':'Setelah dipelajari, lima contohnya muncul di Latihan ortu dengan jadwal ulang berjarak.'}&nbsp;${prBtn('P16')}${prBtn('P17')}</p>`;
     scrollTo(0,0);return}
   const grup=lv=>U.map((u,i)=>[u,i]).filter(([u])=>u.lv===lv).map(([u,i])=>`<button class="li" data-nk="${i}"><span class="ic" style="background:${st[i]==='selesai'?'var(--ok)':LANG[nkL].bg};color:${st[i]==='selesai'?'#fff':LANG[nkL].fg};font-weight:700">${st[i]==='selesai'?'✓':i+1}</span><span class="tx"><b>${esc(u.nm)}</b><span class="sub">${st[i]==='aktif'?'Sedang dipelajari':st[i]==='selesai'?'Sudah dikuasai':i<tN?'Disarankan untuk usia anakmu sekarang':'Nanti'}</span></span><span class="chev">›</span></button>`).join('');
-  $('nkBody').innerHTML=`<h1>Ayah naik level</h1><p class="sub">Anak makin besar, kalimatnya makin panjang. Naikkan bahasa Jermanmu selangkah di depan anak. ${prBtn('P5')}</p>
+  $('nkBody').innerHTML=`<h1>Ayah naik level</h1><p class="sub">Anak makin besar, kalimatnya makin panjang. Naikkan bahasa Jermanmu selangkah di depan anak.&nbsp;${prBtn('P5')}</p>
     <div class="card" style="margin-top:10px"><div class="sub">${bl===null||bl<0?'Usia anak belum diisi':'Anak '+bl+' bulan'} · target levelmu sekarang</div>
     <div class="fig1" style="margin-top:2px"><b style="font-size:44px">${tLv}</b><span class="sub">unit 1–${tN}</span></div>
     <div style="height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px"><i style="display:block;height:100%;border-radius:9px;background:var(--ok);width:${Math.min(100,sel/tN*100)}%"></i></div><div class="sub" style="margin-top:6px">${sel} dari ${tN} unit target sudah dikuasai${sel>=tN?'. Kamu selangkah di depan anak.':''}</div></div>
@@ -1703,8 +1748,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-nk]');if(n
 let tmIdx=null;
 function renderTema(){
   if(tmIdx===null)tmIdx=temaMinggu();const T=TEMA[tmIdx],L=famLangs(),a=ACTS.find(x=>x.id===T.act);
-  $('tmJudul').textContent=`Tema ${tmIdx+1}: ${T.nm}`;
-  $('tmSub').textContent=(tmIdx===temaMinggu()?'Tema minggu ini. ':'')+'Ulangi tiap hari, di kegiatan apa pun.';
+  $('tmPil').innerHTML=pilihan('tmi','Tema',TEMA.map((x,i)=>({t:x.nm,s:`Tema ${i+1} dari ${TEMA.length}${i===temaMinggu()?' · minggu ini':''}`,r:i===temaMinggu()?'minggu ini':'',on:i===tmIdx})));$('tmJudul').textContent=T.nm;
   $('tmKata').innerHTML=T.kata.map(k=>{const w=KATA_ID[k];return `<div class="row"><span>${w[1]}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${L.map(l=>{const x=kataL(w,l);return `<button class="lnk" data-say="${esc(x)}" data-l="${l}" style="background:${LANG[l].bg};color:${LANG[l].fg};border-color:transparent">▶ ${x}</button>`}).join('')}</span></div>`}).join('');
   $('tmIde').innerHTML=`<div>${T.ide}</div>${a&&S.plan.map[a.id]?`<button class="lnk" data-act="${a.id}" style="margin-top:10px">Buka frasa ${a.nm}</button>`:''}`;
   const ci=CERITA.findIndex(c=>c.tema===T.nm);
@@ -1712,7 +1756,7 @@ function renderTema(){
   const lg=LAGU.filter(s=>T.lagu.includes(s.id)&&L.includes(s.l));
   $('tmLagu').innerHTML=lg.length?lg.map(lipatLagu).join(''):'<p class="sub">Tidak ada lagu khusus minggu ini; pakai lagu favorit dari halaman Lagu.</p>';
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b){tmIdx=(tmIdx+ +b.dataset.tm+12)%12;renderTema();scrollTo(0,0)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tmi]');if(b){tmIdx=+b.dataset.tmi;renderTema();pilSelesai()}});
 
 // ---- lagu ----
 // yt = video yang pemiliknya mengizinkan penyematan (dicek 15 Des 2026). Dimuat hanya setelah ▶ ditekan. Di artifact iframe diblokir: tautan keluar.
@@ -1727,10 +1771,10 @@ function embedDari(u){let m;u=String(u||'').trim();
   return null}
 function bersihLaguku(a){return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x.j==='string'&&WRN[x.l]&&embedDari(x.u)).slice(0,50).map(x=>({id:String(x.id||'').slice(0,20)||hash(x.u),j:x.j.slice(0,60),l:x.l,u:embedDari(x.u).url}))}
 function renderLagu(){const L=famLangs();if(lgFil&&!L.includes(lgFil))lgFil='';
-  const chip=(a,at,cur)=>`<div style="display:flex;gap:6px;flex-wrap:wrap">${a.map(x=>`<button class="lnk" data-${at}="${x[0]}" style="padding:8px 10px;${x[0]===cur?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}">${x[1]}</button>`).join('')}</div>`;
+  const chip=(a,at,cur)=>`<div class="geser" style="display:flex;gap:6px">${a.map(x=>`<button class="lnk" data-${at}="${x[0]}" style="padding:8px 10px;${x[0]===cur?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}">${x[1]}</button>`).join('')}</div>`;
   const ada=LAGU.filter(s=>L.includes(s.l)&&(!lgFil||s.l===lgFil));
   $('lgFil').innerHTML=(L.length>1?chip([['','Semua bahasa'],...L.map(l=>[l,LANG[l].nm])],'lgf',lgFil):'')+chip([['','Semua'],...KLG],'lgk',lgKat);
-  $('lgList').innerHTML=ada.filter(s=>!lgKat||s.k===lgKat).map(lipatLagu).join('');
+  const pk=ada.filter(s=>!lgKat||s.k===lgKat),kc=pk.filter(laguKunci);$('lgList').innerHTML=pk.filter(s=>!laguKunci(s)).map(lipatLagu).join('')+(kc.length?kartuKunci(kc.length+' lagu lagi',kc.map(s=>s.j).join(' · ')):'');
   const ku=bersihLaguku(S.laguku).filter(x=>LANG[x.l]&&(!lgFil||x.l===lgFil));
   $('lgKu').innerHTML=ku.map(x=>{const e=embedDari(x.u);return `<details class="card lg"><summary>${tblPutar(x.u,x.j)}<b>${esc(x.j)}</b>${tag(x.l)}</summary><div class="lgEmb"></div><div class="bd"><a class="lnk" href="${esc(e.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Buka di ${e.jenis} ↗</a> <button class="lnk" data-lgdel="${esc(x.id)}" aria-label="Hapus ${esc(x.j)}">Hapus</button></div></details>`}).join('');
   $('lgL').innerHTML=(L.length?L:Object.keys(LANG)).map(l=>`<option value="${l}">${LANG[l].nm}</option>`).join('');
@@ -1799,7 +1843,7 @@ function renderMulai(){
   let h='';
   if(mlStep===0)h=`<div class="jb jb-big" aria-hidden="true">${SJ.wave}</div><h1 class="ml-h">Halo! Ayo ajak anak bicara bahasa ${SATU?'Inggris':'asing'}, walau kamu belum fasih.</h1>
     <p class="ml-p">Bahasa Kedua memberi frasa siap ucap untuk kegiatan sehari-hari: mandi, makan, main, tidur. Kamu yang bicara ke anak; app hanya contekan dan pencatat.</p>
-    <div class="card" style="margin-bottom:14px"><b>Kenapa bukan video untuk anak?</b><div class="sub" style="margin-top:4px">Bayi belajar bunyi bahasa dari orang yang bicara langsung, bukan dari layar. ${prBtn('P1')}</div></div>
+    <div class="card" style="margin-bottom:14px"><b>Kenapa bukan video untuk anak?</b><div class="sub" style="margin-top:4px">Bayi belajar bunyi bahasa dari orang yang bicara langsung, bukan dari layar.&nbsp;${prBtn('P1')}</div></div>
     <button class="btn" style="background:var(--pri);width:100%" data-ml="1">Mulai</button>`;
   if(mlStep===1)h=`<h1 class="ml-h">Kenalan dulu</h1><p class="ml-p">Nama dipakai untuk membedakan catatan tiap orang di keluarga. Tanggal lahir anak menentukan frasa yang cocok dengan usianya.</p>
     <div class="card"><div class="row"><span>Kamu</span>${segPeran()}</div><div class="row"><label for="mlNama">Panggilan kamu</label><input id="mlNama" maxlength="20" style="width:150px" value="${esc(nama)}"></div>
@@ -1808,28 +1852,28 @@ function renderMulai(){
     <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="2">Lanjut</button>`;
   if(mlStep===2)h=`<h1 class="ml-h">Seberapa bisa kamu bahasa ${SATU?'Inggris':'asingnya'}?</h1><p class="ml-p">Jujur saja. App menyesuaikan langkah awalnya.</p>
     ${[['nol','Belum bisa sama sekali','Langsung praktik: 3 frasa seminggu, diucapkan ke anak saat main.'],['dasar','Bisa kalimat sederhana','Langsung pakai frasa siap ucap, latihan 5 menit sehari.'],['lancar','Lancar','Frasa jadi ide; tambah obrolan bebas sebanyak mungkin.']].map(o=>`<button class="card opt ${S.plan.lv===o[0]?'on':''}" data-mll="${o[0]}"><b>${o[1]}</b><div class="sub">${o[2]}</div></button>`).join('')}
-    ${S.plan.lv==='nol'?`<div class="card sub" style="margin-bottom:10px"><b style="color:var(--ink)">Yang realistis:</b> dengan beberapa menit sehari yang rutin, anak mulai akrab dengan kalimat yang sama tiap hari. Paham lebih banyak dan ikut menyebut kata butuh menit yang lebih banyak juga. ${prBtn('P3')}${prBtn('P5')} Ngobrol hangat dalam bahasa Indonesia tetap penting. ${prBtn('P19')}</div>`:''}
+    ${S.plan.lv==='nol'?`<div class="card sub" style="margin-bottom:10px"><b style="color:var(--ink)">Yang realistis:</b> dengan beberapa menit sehari yang rutin, anak mulai akrab dengan kalimat yang sama tiap hari. Paham lebih banyak dan ikut menyebut kata butuh menit yang lebih banyak juga.&nbsp;${prBtn('P3')}${prBtn('P5')} Ngobrol hangat dalam bahasa Indonesia tetap penting.&nbsp;${prBtn('P19')}</div>`:''}
     <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="3" ${S.plan.lv?'':'disabled'}>Lanjut</button>`;
   if(mlStep===3){if(!mlLangs)mlLangs=S.plan.langs.length?S.plan.langs.slice():['en'];if(S.plan.lv==='nol'&&!S.plan.langs.length)mlLangs=['en']}
-  if(mlStep===3&&SATU){mlLangs=['en'];h=`<h1 class="ml-h">Satu orang, satu bahasa</h1><p class="ml-p">Cara ini disebut OPOL (<i>one person, one language</i>): tiap orang tua konsisten memakai satu bahasa ke anak. ${prBtn('P4')}</p>
+  if(mlStep===3&&SATU){mlLangs=['en'];h=`<h1 class="ml-h">Satu orang, satu bahasa</h1><p class="ml-p">Cara ini disebut OPOL (<i>one person, one language</i>): tiap orang tua konsisten memakai satu bahasa ke anak.&nbsp;${prBtn('P4')}</p>
     <div class="card"><div class="row"><span>Kamu ke anak</span><b>Inggris</b></div><div class="row"><span>Pasanganmu ke anak</span><b style="text-align:right">bahasanya sendiri</b></div><div class="row"><span>Kamu dan pasangan</span><b style="text-align:right">seperti biasa</b></div></div>
-    <p class="sub">Belum cukup untuk seharian? Mulai dari satu kegiatan, lalu tambah pelan-pelan. Yang penting anak sering mendengar langsung darimu. ${prBtn('P3')}</p>
+    <p class="sub">Belum cukup untuk seharian? Mulai dari satu kegiatan, lalu tambah pelan-pelan. Yang penting anak sering mendengar langsung darimu.&nbsp;${prBtn('P3')}</p>
     <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="4">Lanjut</button>`}
-  else if(mlStep===3)h=`<h1 class="ml-h">Bahasa apa yang mau dibiasakan?</h1><p class="ml-p">${S.plan.lv==='nol'?'Untuk pemula, mulai dari satu bahasa dulu. Bahasa kedua bisa ditambah nanti di Pengaturan → Rencana bahasa.':'Pilih bahasanya, tekan Tambah bahasa kalau lebih dari satu. Pembagian per kegiatan bisa diubah kapan saja di Pengaturan → Rencana bahasa.'} ${prBtn('P4')}</p>
+  else if(mlStep===3)h=`<h1 class="ml-h">Bahasa apa yang mau dibiasakan?</h1><p class="ml-p">${S.plan.lv==='nol'?'Untuk pemula, mulai dari satu bahasa dulu. Bahasa kedua bisa ditambah nanti di Pengaturan → Rencana bahasa.':'Pilih bahasanya, tekan Tambah bahasa kalau lebih dari satu. Pembagian per kegiatan bisa diubah kapan saja di Pengaturan → Rencana bahasa.'}&nbsp;${prBtn('P4')}</p>
     <div class="card">${mlLangs.map((l,i)=>`<div class="row"><span class="sub">Bahasa ${i+1}</span><span style="display:flex;gap:6px;align-items:center"><select data-mlb="${i}" aria-label="Bahasa ${i+1}">${Object.keys(LANG).filter(x=>x===l||!mlLangs.includes(x)).map(x=>`<option value="${x}" ${x===l?'selected':''}>${LANG[x].nm}</option>`).join('')}</select>${mlLangs.length>1?`<button class="lnk" data-mlbdel="${i}" aria-label="Hapus bahasa ${LANG[l].nm}">✕</button>`:''}</span></div>`).join('')}
     ${mlLangs.length<Object.keys(LANG).length?`<button class="lnk" id="mlbAdd" style="margin-top:10px">+ Tambah bahasa</button>`:''}</div>
     <p class="sub">${(()=>{const pr=rencanaDari(mlLangs),nm=l=>ACT_IDS.filter(id=>pr.map[id]===l).map(id=>ACTS.find(a=>a.id===id).nm.toLowerCase());return mlLangs.length>1?mlLangs.slice(1).map(l=>`${LANG[l].nm}: ${nm(l).join(', ')}.`).join(' ')+` ${LANG[mlLangs[0]].nm}: kegiatan lainnya.`:`Semua kegiatan dalam bahasa ${LANG[mlLangs[0]].nm}.`})()}</p>
     ${S.plan.lv==='nol'&&mlLangs.length>1?`<p class="sub" style="color:var(--warn-fg)">Untuk pemula, satu bahasa dulu lebih ringan. Bahasa kedua bisa ditambah nanti.</p>`:''}
-    ${mlLangs.length>=3?`<p class="sub" style="color:var(--warn-fg)">Tiga bahasa membuat porsi tiap bahasa makin kecil. Bahasa yang jarang didengar mudah jadi pasif. ${prBtn('P3')}${prBtn('P8')}</p>`:''}
+    ${mlLangs.length>=3?`<p class="sub" style="color:var(--warn-fg)">Tiga bahasa membuat porsi tiap bahasa makin kecil. Bahasa yang jarang didengar mudah jadi pasif.&nbsp;${prBtn('P3')}${prBtn('P8')}</p>`:''}
     <button class="btn" style="background:var(--pri);width:100%;margin-top:6px" data-ml="4">Lanjut</button>`;
   if(mlStep===4)h=`<h1 class="ml-h">Cara pakai setiap hari</h1>
     ${S.plan.lv==='nol'?`<ol class="howto card"><li><span>Tiap minggu ada <b>3 frasa</b> di Beranda. Dengar sekali sebelum main, lalu langsung ucapkan ke anak.</span></li>
-    <li><span>Salah lafal tidak apa-apa. Ulangi frasa yang sama sepanjang minggu. ${prBtn('P6')}</span></li>
-    <li><span>Selesai, tekan <b>Selesai & catat</b> di Kegiatan. Menitnya masuk ke Beranda dan Progres. ${prBtn('P3')}</span></li>
+    <li><span>Salah lafal tidak apa-apa. Ulangi frasa yang sama sepanjang minggu.&nbsp;${prBtn('P6')}</span></li>
+    <li><span>Selesai, tekan <b>Selesai & catat</b> di Kegiatan. Menitnya masuk ke Beranda dan Progres.&nbsp;${prBtn('P3')}</span></li>
     <li><span>Anak menunjuk benda yang kamu belum tahu namanya? Buka <b>Cari tahu bareng</b> di Kegiatan.</span></li></ol>`:`<ol class="howto card"><li><span>Saat mandi, makan, atau main, buka <b>Kegiatan</b>, pilih kegiatannya, lalu tekan <b>Mulai sesi</b>.</span></li>
     <li><span>Ucapkan frasanya langsung ke anak sambil menatapnya. Tekan ▶ kalau ingin mendengar contoh lafalnya dulu.</span></li>
-    <li><span>Selesai, tekan <b>Selesai & catat</b>. Menitnya masuk ke Beranda dan Progres. ${prBtn('P3')}</span></li>
-    <li><span>Luangkan 5 menit untuk <b>Latihan ortu</b> supaya frasa makin hafal. ${prBtn('P16')}</span></li></ol>`}
+    <li><span>Selesai, tekan <b>Selesai & catat</b>. Menitnya masuk ke Beranda dan Progres.&nbsp;${prBtn('P3')}</span></li>
+    <li><span>Luangkan 5 menit untuk <b>Latihan ortu</b> supaya frasa makin hafal.&nbsp;${prBtn('P16')}</span></li></ol>`}
     <div class="card" style="margin-top:12px"><b>Pasang di layar HP</b><div class="sub" style="margin-top:4px">Android (Chrome): menu ⋮ → Tambahkan ke layar utama. iPhone (Safari): tombol Bagikan → Tambah ke Layar Utama. Setelah itu app bisa dibuka tanpa internet.</div></div>
     <button class="btn" style="background:var(--pri);width:100%;margin-top:14px" data-ml="done">Masuk ke Beranda</button>`;
   $('mlBody').innerHTML=st+h;
@@ -1914,8 +1958,8 @@ function renderCerita(){
     <div class="pgdot">${H.map((_,i)=>`<i class="${i===crPg?'on':i<crPg?'ok':''}"></i>`).join('')}</div>
     ${gb&&h.gi!==null?`<div class="crg crbig" role="img" aria-label="Gambar halaman ${crPg+1}">${gb[h.gi]}</div>`:`<div class="crg crbig crkos">Halaman tambahan: ceritakan dengan kata-katamu sendiri</div>`}
     <div class="crtx">${baris([t[0],t[1],p.id],crL)}</div>
-    ${md==='bayi'&&h.n?`<div class="card" style="margin-top:10px;background:${LANG[crL].bg};border-color:transparent"><div class="sub" style="color:${LANG[crL].fg};font-weight:700">Tunjuk & namai · ${esc(h.n.id)} ${prBtn('P10')}</div><div class="sub">Tunjuk gambarnya atau bendanya, ucapkan pelan dan jelas, lalu tunggu anak melihat. Ulangi 2–3 kali.</div>${baris([h.n[crL][0],h.n[crL][1],''],crL)}</div>`
-    :`<div class="card" style="margin-top:10px;background:${LANG[crL].bg};border-color:transparent"><div class="sub" style="color:${LANG[crL].fg};font-weight:700">Tanya anak · ${CROWD[q.k]} ${prBtn('P14')}</div><div class="sub">${q.id}</div>${baris([qt[0],qt[1],'Tunggu jawabannya, puji, lalu ulangi dengan lebih lengkap.'],crL)}</div>`}
+    ${md==='bayi'&&h.n?`<div class="card" style="margin-top:10px;background:${LANG[crL].bg};border-color:transparent"><div class="sub" style="color:${LANG[crL].fg};font-weight:700">Tunjuk & namai · ${esc(h.n.id)}&nbsp;${prBtn('P10')}</div><div class="sub">Tunjuk gambarnya atau bendanya, ucapkan pelan dan jelas, lalu tunggu anak melihat. Ulangi 2–3 kali.</div>${baris([h.n[crL][0],h.n[crL][1],''],crL)}</div>`
+    :`<div class="card" style="margin-top:10px;background:${LANG[crL].bg};border-color:transparent"><div class="sub" style="color:${LANG[crL].fg};font-weight:700">Tanya anak · ${CROWD[q.k]}&nbsp;${prBtn('P14')}</div><div class="sub">${q.id}</div>${baris([qt[0],qt[1],'Tunggu jawabannya, puji, lalu ulangi dengan lebih lengkap.'],crL)}</div>`}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="lnk" data-crp="-1" ${crPg?'':'disabled'}>‹ Sebelumnya</button>${crPg<H.length-1?'<button class="lnk" data-crp="1">Berikutnya ›</button>':'<button class="lnk" data-crlist>Selesai ✓</button>'}</div>`;
 }
 // pop-up cetak
@@ -1989,7 +2033,7 @@ function renderTanggap(){
     ['Menebak dalam bahasa target','Anak cukup menjawab ya atau tidak, sambil mendengar kalimatnya dalam bahasa target.',null,'P9'],
     ['Mengulang lalu memperluas','Ulangi maksud anak dalam bahasa target dan tambah satu-dua kata.',null,'P11'],
     ['Melanjutkan atau ikut pindah bahasa','Tidak apa-apa sesekali, tapi kalau jadi kebiasaan, anak belajar bahwa bahasa Indonesia sudah cukup.',null,'P9']
-  ].map((s,i)=>`<div class="prin"><b>${i+1}. ${s[0]} ${prBtn(s[3])}</b><div class="f">${s[1]}</div>${s[2]?baris(s[2],l):''}</div>`).join('');
+  ].map((s,i)=>`<div class="prin"><b>${i+1}. ${s[0]}&nbsp;${prBtn(s[3])}</b><div class="f">${s[1]}</div>${s[2]?baris(s[2],l):''}</div>`).join('');
   $('tgList').innerHTML=boleh(TANGGAP,GRATIS.tanggap).map((t,i)=>`<div class="card" style="margin-bottom:10px"><b>“${t[0]}”</b>${t[9]?`<p class="sub" style="color:var(--warn-fg)">${t[9]}</p>`:''}
     <div class="sub" style="margin-top:6px">Menebak</div>${baris([tgRow(t,i,l)[0],tgRow(t,i,l)[1],''],l)}
     <div class="sub">Mengulang & memperluas</div>${baris([tgRow(t,i,l)[2],tgRow(t,i,l)[3],''],l)}</div>`).join('')+(terkunci()?kartuKunci(`${TANGGAP.length-GRATIS.tanggap} contoh lagi`):'');
@@ -2015,7 +2059,7 @@ Balas hanya JSON: {"tebak":{"teks":"","lafal":""},"perluas":{"teks":"","lafal":"
     const row=(x,j)=>ok(x)?`<div class="sub" style="margin-top:6px">${j}</div>`+baris([x.teks.slice(0,200),String(x.lafal||'').slice(0,200),''],l):'';
     out.innerHTML=row(v&&v.tebak,'Menebak')+row(v&&v.perluas,'Mengulang & memperluas')
       +(v&&typeof v.catatan==='string'&&v.catatan?`<p class="sub" style="color:var(--warn-fg)">${esc(v.catatan.slice(0,300))}</p>`:'')
-      +`<p class="sub">Dibuat AI dan belum dicek penutur asli. ${prBtn('P5')}</p>`;
+      +`<p class="sub">Dibuat AI dan belum dicek penutur asli.&nbsp;${prBtn('P5')}</p>`;
   }catch(x){out.innerHTML=`<p class="sub">${x&&x.code==='rate_limited'?'Terlalu sering. Coba lagi sebentar lagi.':'AI belum bisa menjawab. Coba lagi.'}</p>`}
   btn.disabled=false;btn.textContent='Minta saran tanggapan (AI)';
 });
@@ -2085,7 +2129,7 @@ function renderPlan(){
   const all=Object.keys(LANG);
   $('bhsList').innerHTML=p.langs.map((l,i)=>`<div class="row"><span class="sub">Bahasa ${i+1}</span><span style="display:flex;gap:6px;align-items:center"><select data-bhs="${i}" aria-label="Bahasa ${i+1}">${all.filter(x=>x===l||!p.langs.includes(x)).map(x=>`<option value="${x}" ${x===l?'selected':''}>${LANG[x].nm}</option>`).join('')}</select>${p.langs.length>1?`<button class="lnk" data-bhsdel="${i}" aria-label="Hapus bahasa ${LANG[l].nm}">✕</button>`:''}</span></div>`).join('')
     +(p.langs.length<all.length?`<button class="lnk" id="bhsAdd" style="margin-top:10px">+ Tambah bahasa</button>`:'')
-    +(p.langs.length>=3?`<p class="sub" style="margin:10px 0 0;color:var(--warn-fg)">Tiga bahasa dari satu orang membuat porsi tiap bahasa makin kecil, padahal jumlah dengar per bahasa menentukan kemampuan anak, dan bahasa yang jarang didengar mudah jadi pasif: anak paham tapi tidak menjawab. Bisa, asal target menit tiap bahasa tetap terpenuhi. ${prBtn('P3')}${prBtn('P8')}</p>`:'');
+    +(p.langs.length>=3?`<p class="sub" style="margin:10px 0 0;color:var(--warn-fg)">Tiga bahasa dari satu orang membuat porsi tiap bahasa makin kecil, padahal jumlah dengar per bahasa menentukan kemampuan anak, dan bahasa yang jarang didengar mudah jadi pasif: anak paham tapi tidak menjawab. Bisa, asal target menit tiap bahasa tetap terpenuhi.&nbsp;${prBtn('P3')}${prBtn('P8')}</p>`:'');
   const multi=p.langs.length>1;
   $('mapH').style.display=$('map').style.display=multi?'':'none';
   $('mapInfo').innerHTML=!p.langs.length?'':multi?`<p class="sub">Kamu memakai ${p.langs.length} bahasa. Supaya mudah diingat anak dan kamu, beri tiap kegiatan satu bahasa tetap, misalnya mandi selalu bahasa ${LANG[p.langs[1]].nm}.</p>${p.langs.filter(l=>!Object.values(p.map).includes(l)).map(l=>`<p class="sub" style="color:var(--warn-fg)">Bahasa ${LANG[l].nm} belum dipakai di kegiatan mana pun. Pilih di bawah.</p>`).join('')}`
@@ -2168,7 +2212,7 @@ Balas hanya JSON: {"hasil":[{"bahasa":"en","teks":"...","lafal":"..."}],"catatan
     const H=(v&&Array.isArray(v.hasil)?v.hasil:[]).filter(h=>h&&L.includes(h.bahasa)&&typeof h.teks==='string').slice(0,4);
     out.innerHTML=(H.length?`<div class="card" style="margin-top:8px">${H.map(h=>baris([h.teks.slice(0,200),String(h.lafal||'').slice(0,200),'Maksud: '+kal],h.bahasa)).join('')}</div>`:'')
       +(v&&typeof v.catatan==='string'&&v.catatan?`<p class="sub">${esc(v.catatan.slice(0,300))}</p>`:'')
-      +`<p class="sub">Dibuat AI dan belum dicek penutur asli; dengarkan suaranya dan pakai bila terasa wajar. ${prBtn('P5')}</p>`;
+      +`<p class="sub">Dibuat AI dan belum dicek penutur asli; dengarkan suaranya dan pakai bila terasa wajar.&nbsp;${prBtn('P5')}</p>`;
     btn.remove();
   }catch(x){
     btn.disabled=false;btn.textContent='Coba lagi';
